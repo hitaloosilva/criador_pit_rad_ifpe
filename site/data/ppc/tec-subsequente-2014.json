@@ -1,0 +1,203 @@
+{
+  "ppc_id": "tec-subsequente-2014",
+  "curso_nome": "Técnico em Informática para a Internet - Subsequente",
+  "curso_chave": "Técnico em Informática para a Internet - Subsequente",
+  "campus": "Belo Jardim",
+  "resolucao": "não identificada",
+  "ano_aprovacao": 2014,
+  "fonte": "PPC-Subsequente_2014.1.pdf",
+  "semanas_letivas": 20,
+  "unidade_ch_pdf": "hora-relógio",
+  "componentes": [
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 1º período; 2 aula(s)/sem; 40 h/a"
+    },
+    {
+      "nome": "Matemática Aplicada",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 1º período; 2 aula(s)/sem; 40 h/a"
+    },
+    {
+      "nome": "Lógica de Programação 1",
+      "periodo": 1,
+      "ch_total_horas": 49.8,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 1º período; 3 aula(s)/sem; 60 h/a"
+    },
+    {
+      "nome": "Eletricidade e Eletrônica Básica",
+      "periodo": 1,
+      "ch_total_horas": 49.8,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 1º período; 3 aula(s)/sem; 60 h/a"
+    },
+    {
+      "nome": "Organização, Instalação e Manutenção de Computadores I",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 1º período; 2 aula(s)/sem; 40 h/a"
+    },
+    {
+      "nome": "Sistemas Operacionais",
+      "periodo": 1,
+      "ch_total_horas": 49.8,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 1º período; 3 aula(s)/sem; 60 h/a"
+    },
+    {
+      "nome": "Língua Inglesa",
+      "periodo": 2,
+      "ch_total_horas": 33.2,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 2º período; 2 aula(s)/sem; 40 h/a"
+    },
+    {
+      "nome": "Ética Profissional",
+      "periodo": 2,
+      "ch_total_horas": 16.6,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 2º período; 1 aula(s)/sem; 20 h/a"
+    },
+    {
+      "nome": "Segurança do Trabalho",
+      "periodo": 2,
+      "ch_total_horas": 16.6,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 2º período; 1 aula(s)/sem; 20 h/a"
+    },
+    {
+      "nome": "Lógica de Programação 2",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 2º período; 4 aula(s)/sem; 80 h/a"
+    },
+    {
+      "nome": "Organização, Instalação e Manutenção de Computadores II",
+      "periodo": 2,
+      "ch_total_horas": 49.8,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 2º período; 3 aula(s)/sem; 60 h/a"
+    },
+    {
+      "nome": "Banco de Dados",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 2º período; 4 aula(s)/sem; 80 h/a"
+    },
+    {
+      "nome": "Empreendedorismo",
+      "periodo": 3,
+      "ch_total_horas": 33.2,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 3º período; 2 aula(s)/sem; 40 h/a"
+    },
+    {
+      "nome": "Linguagem de Programação I",
+      "periodo": 3,
+      "ch_total_horas": 83,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 3º período; 5 aula(s)/sem; 100 h/a"
+    },
+    {
+      "nome": "Redes de Computadores",
+      "periodo": 3,
+      "ch_total_horas": 49.8,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 3º período; 3 aula(s)/sem; 60 h/a"
+    },
+    {
+      "nome": "Administração de Redes de Computadores I",
+      "periodo": 3,
+      "ch_total_horas": 83,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 3º período; 5 aula(s)/sem; 100 h/a"
+    },
+    {
+      "nome": "Linguagem de Programação II",
+      "periodo": 4,
+      "ch_total_horas": 83,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 4º período; 5 aula(s)/sem; 100 h/a"
+    },
+    {
+      "nome": "Introdução a Engenharia de Software",
+      "periodo": 4,
+      "ch_total_horas": 49.8,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 4º período; 3 aula(s)/sem; 60 h/a"
+    },
+    {
+      "nome": "Administração de Redes de Computadores II",
+      "periodo": 4,
+      "ch_total_horas": 83,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 4º período; 5 aula(s)/sem; 100 h/a"
+    },
+    {
+      "nome": "Projeto, Gerência e Segurança de Redes",
+      "periodo": 4,
+      "ch_total_horas": 49.8,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 22,
+      "observacao": "semestral; 4º período; 3 aula(s)/sem; 60 h/a"
+    }
+  ],
+  "notas_extracao": [
+    "Matriz 4.5 (p. 22): CH de cada componente em h/a (C.H h/a) e h/r (C.H h/r); ch_total_horas = C.H h/r, unidade hora-relógio; periodicidade semestral (observacao).",
+    "ch_semanal = null: a matriz traz 'aulas semanais' (hora-aula de 50 min), não horas semanais; aulas/sem e h/a estão em observacao.",
+    "Somas verificadas: 1º a 4º períodos = 249,0 / 249,0 / 249,0 / 265,6 h/r (total 1.012,6 h/r) e 300/300/300/320 h/a (1.220 h/a), batendo com o texto (seção 4.3/4.5) e com o PDF.",
+    "Resolução não identificada no PDF: status 'Aguardando autorização do conselho superior' e campo de resolução em branco.",
+    "Nenhum componente de estágio, TCC ou extensão na matriz; 'Carga horária prática profissional' = '-' na identificação. Todos os componentes listados como 'obrigatorio' (a matriz não indica optativos).",
+    "Ignorados: dependências, ementas (com CH repetidas em cada ementa, conferidas e coincidentes com a matriz), desenho curricular e cronogramas.",
+    "Nomes com quebra de linha no PDF ('Organização, Instalação e Manutenção de Computadores I/II', 'Administração de Redes de Computadores I/II') reconstruídos.",
+    "Ano de início 2014.1; ano_aprovacao=2014 conforme solicitado; semanas letivas = 20 (semestral)."
+  ]
+}

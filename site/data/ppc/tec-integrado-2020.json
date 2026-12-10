@@ -1,0 +1,476 @@
+{
+  "ppc_id": "tec-integrado-2020",
+  "curso_nome": "Técnico em Informática para a Internet - Integrado",
+  "curso_chave": "Técnico em Informática para a Internet - Integrado",
+  "campus": "Belo Jardim",
+  "resolucao": "não identificada",
+  "ano_aprovacao": 2020,
+  "fonte": "PPC-Integrado_2020.pdf",
+  "semanas_letivas": 40,
+  "unidade_ch_pdf": "hora-relógio",
+  "componentes": [
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 1,
+      "ch_total_horas": 99.6,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 3 aula(s)/sem"
+    },
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 2,
+      "ch_total_horas": 99.6,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 3 aula(s)/sem"
+    },
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 3,
+      "ch_total_horas": 99.6,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 3 aula(s)/sem"
+    },
+    {
+      "nome": "Arte",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Língua Espanhola (Opcional)",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "optativo",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem; componente optativo/facultativo, excluído da CH total mínima"
+    },
+    {
+      "nome": "Língua Espanhola (Opcional)",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "optativo",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem; componente optativo/facultativo, excluído da CH total mínima"
+    },
+    {
+      "nome": "Língua Inglesa",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Língua Inglesa",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Língua Inglesa",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Educação Física",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Educação Física",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Educação Física",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Matemática",
+      "periodo": 1,
+      "ch_total_horas": 132.8,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 4 aula(s)/sem"
+    },
+    {
+      "nome": "Matemática",
+      "periodo": 2,
+      "ch_total_horas": 132.8,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 4 aula(s)/sem"
+    },
+    {
+      "nome": "Matemática",
+      "periodo": 3,
+      "ch_total_horas": 132.8,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 4 aula(s)/sem"
+    },
+    {
+      "nome": "Biologia",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Biologia",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Biologia",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Física",
+      "periodo": 1,
+      "ch_total_horas": 99.6,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 3 aula(s)/sem"
+    },
+    {
+      "nome": "Física",
+      "periodo": 2,
+      "ch_total_horas": 99.6,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 3 aula(s)/sem"
+    },
+    {
+      "nome": "Física",
+      "periodo": 3,
+      "ch_total_horas": 99.6,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 3 aula(s)/sem"
+    },
+    {
+      "nome": "Química",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Química",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Química",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "História",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "História",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "História",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Geografia",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Geografia",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Geografia",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Filosofia",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Filosofia",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Filosofia",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Sociologia",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Sociologia",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Sociologia",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Lógica de Programação",
+      "periodo": 1,
+      "ch_total_horas": 132.8,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 4 aula(s)/sem"
+    },
+    {
+      "nome": "Eletricidade e Eletrônica Básica",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Organização, Instalação e Manutenção de Computadores",
+      "periodo": 1,
+      "ch_total_horas": 99.6,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 3 aula(s)/sem"
+    },
+    {
+      "nome": "Introdução à Metodologia Científica",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 1º ano; 1 aula(s)/sem"
+    },
+    {
+      "nome": "Sistemas Operacionais",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Redes de Computadores",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
+    },
+    {
+      "nome": "Banco de Dados",
+      "periodo": 2,
+      "ch_total_horas": 99.6,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 3 aula(s)/sem"
+    },
+    {
+      "nome": "Linguagem de Programação I",
+      "periodo": 2,
+      "ch_total_horas": 99.6,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 3 aula(s)/sem"
+    },
+    {
+      "nome": "Ética Profissional",
+      "periodo": 2,
+      "ch_total_horas": 33.2,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 2º ano; 1 aula(s)/sem"
+    },
+    {
+      "nome": "Administração, Projeto, Gerência e Segurança de Redes",
+      "periodo": 3,
+      "ch_total_horas": 199.2,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 6 aula(s)/sem"
+    },
+    {
+      "nome": "Linguagem de Programação II",
+      "periodo": 3,
+      "ch_total_horas": 99.6,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 3 aula(s)/sem"
+    },
+    {
+      "nome": "Introdução a Engenharia de Software",
+      "periodo": 3,
+      "ch_total_horas": 33.2,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 1 aula(s)/sem"
+    },
+    {
+      "nome": "Empreendedorismo",
+      "periodo": 3,
+      "ch_total_horas": 33.2,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 1 aula(s)/sem"
+    },
+    {
+      "nome": "Segurança do Trabalho",
+      "periodo": 3,
+      "ch_total_horas": 33.2,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 40,
+      "observacao": "anual; série 3º ano; 1 aula(s)/sem"
+    }
+  ],
+  "notas_extracao": [
+    "Matriz 9.4 (p. 40): valores em h/r anuais por série (colunas 1º/2º/3º); cada linha de componente gerou um registro por série; ch_total_horas = CH anual da série em h/r.",
+    "ch_semanal = null: a matriz traz 'aulas semanais' (hora-aula de 50 min), não horas semanais; o número de aulas/sem está em observacao.",
+    "Língua Espanhola (Opcional): tipo 'optativo'; soma de 2º e 3º anos NÃO entra no total 3751,6 h/r (2656 de formação geral exclui a espanhola; subtotais anuais 929,6 a incluem). CH de 2º ano 1228,4 e 3º 1261,6 batem somente sem a espanhola.",
+    "Matriz 9.4 traz o subtotal 3º ano da Formação Geral como '929,' (truncado no PDF); inferido 929,6 pela soma dos componentes e pelo total 2656.",
+    "Carga horária total mínima obrigatória: 3751,6 h/r (= 4520 h/a declarados na identificação). Verificado: soma de formação geral 2656 + formação profissional 1095,6.",
+    "Resolução não identificada no PDF. A identificação cita 'Resolução CS Nº 02 de 20/01/2012' (autorização do curso/matriz de 2012, anterior a este PPC) e 'Resolução IFPE/CONSUP nº 85/2011'; não atribuí à versão 2020.",
+    "Prática profissional: texto diz que será desenvolvida conforme Organização Acadêmica art. 103; não há componente de estágio/TCC/extensão na matriz 9.4; nenhum registro tipo estagio/tcc/extensao criado.",
+    "Ignorados: dependências/pré-requisitos, ementas e cargas horárias de ementário (itens 11), Desenho Curricular e observações gerais.",
+    "Os nomes Organização, Instalação e Manutenção de Computadores e Administração, Projeto, Gerência e Segurança de Redes ocupam duas linhas no PDF; nomes reconstruídos.",
+    "Campus e ano: o cabeçalho traz 'Início do curso/Matriz Curricular 2012' e 'Matriz Curricular substituída 2012' — a matriz 9.4 é a informada no PDF; ano_aprovacao=2020 conforme solicitado.",
+    "Disciplina 'Organização, Instalação e Manutenção de Computadores' e 'Administração...' marcadas como disciplinas-fator no PDF (observação), sem alteração de tipo."
+  ]
+}

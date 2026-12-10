@@ -1,0 +1,485 @@
+{
+  "ppc_id": "es-368-2026",
+  "curso_nome": "Bacharelado em Engenharia de Software",
+  "curso_chave": "Engenharia de Software",
+  "campus": "Belo Jardim",
+  "resolucao": "Resolução CONSUP/IFPE nº 368, de 8 de outubro de 2026",
+  "ano_aprovacao": 2026,
+  "fonte": "Resolução CONSUP - IFPE Nº 368, de 8 de outubro de 2026.pdf - Conselho Superior IFPE.pdf",
+  "semanas_letivas": 20,
+  "unidade_ch_pdf": "hora-relógio",
+  "componentes": [
+    {
+      "nome": "Língua Inglesa I",
+      "periodo": 1,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 54,
+      "observacao": "Código IT1. Pré-requisito: Não há. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Ética, Normas e Postura Profissional",
+      "periodo": 1,
+      "ch_total_horas": 30,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 54,
+      "observacao": "Código ENP. Pré-requisito: Não há. Créditos 2; 40 h/a = 30 h/r (matriz). Ficha (Apêndice A): T=1 P=1 (soma 2 semanal), créditos 2, 40 h/a, 30 h/r."
+    },
+    {
+      "nome": "Geometria Analítica",
+      "periodo": 1,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 54,
+      "observacao": "Código GEA. Pré-requisito: Não há. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Fundamentos de Programação",
+      "periodo": 1,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 54,
+      "observacao": "Código FPG. Pré-requisito: Não há. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Fundamentos Matemáticos",
+      "periodo": 1,
+      "ch_total_horas": 45,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 54,
+      "observacao": "Código FMA. Pré-requisito: Não há. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=3 P=0 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
+    },
+    {
+      "nome": "Comunicação e Expressão",
+      "periodo": 1,
+      "ch_total_horas": 45,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 54,
+      "observacao": "Código COE. Pré-requisito: Não há. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 3, 60 h/a, 45 h/r. Ficha inconsistente: T+P=4 mas créditos=3."
+    },
+    {
+      "nome": "Introdução à Engenharia de Software",
+      "periodo": 1,
+      "ch_total_horas": 30,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 54,
+      "observacao": "Código IES. Pré-requisito: Não há. Créditos 2; 40 h/a = 30 h/r (matriz). Ficha (Apêndice A): T=2 P=0 (soma 2 semanal), créditos 2, 40 h/a, 30 h/r."
+    },
+    {
+      "nome": "Língua Inglesa II",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 54,
+      "observacao": "Código IT2. Pré-requisito: IT1. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Cálculo I",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código CA1. Pré-requisito: FMA. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Programação Imperativa",
+      "periodo": 2,
+      "ch_total_horas": 75,
+      "ch_semanal": 5,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código PIM. Pré-requisito: FPG e FMA. Créditos 5; 100 h/a = 75 h/r (matriz). Ficha (Apêndice A): T=1 P=4 (soma 5 semanal), créditos 5, 100 h/a, 75 h/r."
+    },
+    {
+      "nome": "Matemática Discreta",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código MAD. Pré-requisito: Não há. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Álgebra Linear",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código ALG. Pré-requisito: GEA. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Processos de Desenvolvimento de Software",
+      "periodo": 2,
+      "ch_total_horas": 30,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código PDS. Pré-requisito: IES. Créditos 2; 40 h/a = 30 h/r (matriz). Ficha (Apêndice A): T=1 P=1 (soma 2 semanal), créditos 2, 40 h/a, 30 h/r."
+    },
+    {
+      "nome": "Metodologia Científica",
+      "periodo": 2,
+      "ch_total_horas": 45,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código MCT. Pré-requisito: COE. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=3 P=0 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
+    },
+    {
+      "nome": "Língua Inglesa III",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código IT3. Pré-requisito: IT2. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Programação Orientada a Objetos",
+      "periodo": 3,
+      "ch_total_horas": 75,
+      "ch_semanal": 5,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código POO. Pré-requisito: PIM. Créditos 5; 100 h/a = 75 h/r (matriz). Ficha (Apêndice A): T=2 P=3 (soma 5 semanal), créditos 3, 100 h/a, 75 h/r. CONFLITO matriz x ficha (ver notas)."
+    },
+    {
+      "nome": "Estatística e Probabilidade Aplicada",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código EPA. Pré-requisito: CA1 e MAD. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Banco de Dados",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código BDD. Pré-requisito: PIM e MAD. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Engenharia de Requisitos",
+      "periodo": 3,
+      "ch_total_horas": 45,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código ENR. Pré-requisito: PDS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
+    },
+    {
+      "nome": "Cálculo II",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código CA2. Pré-requisito: CA1. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Empreendedorismo e Inovação",
+      "periodo": 3,
+      "ch_total_horas": 45,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código EMI. Pré-requisito: PDS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
+    },
+    {
+      "nome": "Algoritmos e Estruturas de Dados",
+      "periodo": 4,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código AED. Pré-requisito: POO. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Projeto de Banco de Dados",
+      "periodo": 4,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código PBD. Pré-requisito: BDD. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Programação para Internet",
+      "periodo": 4,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 55,
+      "observacao": "Código PIN. Pré-requisito: POO. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Análise e Projeto de Software",
+      "periodo": 4,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código APS. Pré-requisito: POO e ENR. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Interação Humano-Computador",
+      "periodo": 4,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código IHC. Pré-requisito: POO. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Organização e Arquitetura de Computadores",
+      "periodo": 4,
+      "ch_total_horas": 45,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código OAC. Pré-requisito: PIM. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
+    },
+    {
+      "nome": "Sistemas Operacionais",
+      "periodo": 5,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código SOP. Pré-requisito: AED. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Arquitetura de Software",
+      "periodo": 5,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código AES. Pré-requisito: APS. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Programação para Dispositivos Móveis",
+      "periodo": 5,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código PDM. Pré-requisito: PIN. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Redes de Computadores",
+      "periodo": 5,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código RED. Pré-requisito: OAC. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Qualidade de Software",
+      "periodo": 5,
+      "ch_total_horas": 45,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código QLD. Pré-requisito: APS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
+    },
+    {
+      "nome": "Gerência de Projetos de Software",
+      "periodo": 5,
+      "ch_total_horas": 45,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código GPS. Pré-requisito: PDS e APS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
+    },
+    {
+      "nome": "Economia para Engenharia de Software",
+      "periodo": 6,
+      "ch_total_horas": 45,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código ECO. Pré-requisito: GPS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
+    },
+    {
+      "nome": "Gerência de Configuração e Mudança",
+      "periodo": 6,
+      "ch_total_horas": 45,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código GCM. Pré-requisito: AES. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r. CONFLITO matriz x ficha (ver notas)."
+    },
+    {
+      "nome": "Sistemas Paralelos e Distribuídos",
+      "periodo": 6,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código SDI. Pré-requisito: SOP e RED. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Infraestrutura de TI para Sistemas na Internet",
+      "periodo": 6,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código ISI. Pré-requisito: RED. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Segurança e Auditoria de Sistemas",
+      "periodo": 6,
+      "ch_total_horas": 45,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código SAS. Pré-requisito: SDI. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=1 P=2 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
+    },
+    {
+      "nome": "Verificação e Validação de Software",
+      "periodo": 6,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 56,
+      "observacao": "Código VVS. Pré-requisito: APS. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=3 P=1 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Metodologia de Pesquisa I",
+      "periodo": 7,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "tcc",
+      "pagina_pdf": 57,
+      "observacao": "Código TC1. Pré-requisito: MCT. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Inteligência Artificial e Computacional",
+      "periodo": 7,
+      "ch_total_horas": 45,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 57,
+      "observacao": "Código IAC. Pré-requisito: AED. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=1 P=2 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
+    },
+    {
+      "nome": "Optativa",
+      "periodo": 7,
+      "ch_total_horas": 45,
+      "ch_semanal": null,
+      "tipo": "optativo",
+      "pagina_pdf": 57,
+      "observacao": "Vaga de optativa da matriz (Quadro 8); ch 60 h/a = 45 h/r; pré-requisito 'Verificar Quadro 11'. Componente a ser escolhido no catálogo de optativos (1.9.6)."
+    },
+    {
+      "nome": "Optativa",
+      "periodo": 7,
+      "ch_total_horas": 45,
+      "ch_semanal": null,
+      "tipo": "optativo",
+      "pagina_pdf": 57,
+      "observacao": "Vaga de optativa da matriz (Quadro 8); ch 60 h/a = 45 h/r; pré-requisito 'Verificar Quadro 11'. Componente a ser escolhido no catálogo de optativos (1.9.6)."
+    },
+    {
+      "nome": "Optativa",
+      "periodo": 7,
+      "ch_total_horas": 45,
+      "ch_semanal": null,
+      "tipo": "optativo",
+      "pagina_pdf": 57,
+      "observacao": "Vaga de optativa da matriz (Quadro 8); ch 60 h/a = 45 h/r; pré-requisito 'Verificar Quadro 11'. Componente a ser escolhido no catálogo de optativos (1.9.6)."
+    },
+    {
+      "nome": "Optativa",
+      "periodo": 7,
+      "ch_total_horas": 45,
+      "ch_semanal": null,
+      "tipo": "optativo",
+      "pagina_pdf": 57,
+      "observacao": "Vaga de optativa da matriz (Quadro 8); ch 60 h/a = 45 h/r; pré-requisito 'Verificar Quadro 11'. Componente a ser escolhido no catálogo de optativos (1.9.6)."
+    },
+    {
+      "nome": "Metodologia de Pesquisa II",
+      "periodo": 8,
+      "ch_total_horas": 60,
+      "ch_semanal": 4,
+      "tipo": "tcc",
+      "pagina_pdf": 57,
+      "observacao": "Código TC2. Pré-requisito: TC1. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
+    },
+    {
+      "nome": "Optativa",
+      "periodo": 8,
+      "ch_total_horas": 45,
+      "ch_semanal": null,
+      "tipo": "optativo",
+      "pagina_pdf": 57,
+      "observacao": "Vaga de optativa da matriz (Quadro 9); ch 60 h/a = 45 h/r; pré-requisito 'Verificar Quadro 11'. Componente a ser escolhido no catálogo de optativos (1.9.6)."
+    },
+    {
+      "nome": "Optativa",
+      "periodo": 8,
+      "ch_total_horas": 45,
+      "ch_semanal": null,
+      "tipo": "optativo",
+      "pagina_pdf": 57,
+      "observacao": "Vaga de optativa da matriz (Quadro 9); ch 60 h/a = 45 h/r; pré-requisito 'Verificar Quadro 11'. Componente a ser escolhido no catálogo de optativos (1.9.6)."
+    },
+    {
+      "nome": "Optativa",
+      "periodo": 8,
+      "ch_total_horas": 45,
+      "ch_semanal": null,
+      "tipo": "optativo",
+      "pagina_pdf": 57,
+      "observacao": "Vaga de optativa da matriz (Quadro 9); ch 60 h/a = 45 h/r; pré-requisito 'Verificar Quadro 11'. Componente a ser escolhido no catálogo de optativos (1.9.6)."
+    },
+    {
+      "nome": "Optativa",
+      "periodo": 8,
+      "ch_total_horas": 45,
+      "ch_semanal": null,
+      "tipo": "optativo",
+      "pagina_pdf": 57,
+      "observacao": "Vaga de optativa da matriz (Quadro 9); ch 60 h/a = 45 h/r; pré-requisito 'Verificar Quadro 11'. Componente a ser escolhido no catálogo de optativos (1.9.6)."
+    },
+    {
+      "nome": "Optativa",
+      "periodo": 8,
+      "ch_total_horas": 45,
+      "ch_semanal": null,
+      "tipo": "optativo",
+      "pagina_pdf": 57,
+      "observacao": "Vaga de optativa da matriz (Quadro 9); ch 60 h/a = 45 h/r; pré-requisito 'Verificar Quadro 11'. Componente a ser escolhido no catálogo de optativos (1.9.6)."
+    }
+  ],
+  "notas_extracao": [
+    "Fonte da matriz: Anexo, item 1.9.5 'Matriz Curricular – 2026.1' (Quadros 2–9, pp. 54–58 do PDF). Valores de h/r (hora-relógio) usados como ch_total_horas; h/a constam na observação.",
+    "Cabeçalho da matriz declara carga horária total de 3.203 h/r e 3.966 h/a; o Quadro 10 declara 3.205 h/r e a soma dos quadros é 2.685 h/r (núcleo+optativos) + 320 (extensão) + 200 (AC) = 3.205 h/r. Divergência de 2 h/r e de h/a (soma dos quadros 3.580 h/a) não resolvida; registrada sem alteração.",
+    "Quadro 1 indica 51 componentes curriculares; os quadros 2–9 listam 51 linhas (42 obrigatórios, incl. TC1 e TC2, + 9 vagas de optativa). Confere.",
+    "Quadro 11 (optativos, 1.9.6) lista 14 componentes com 3 créditos/45 h/r cada (630 h/r), mas a linha 'Total' informa 33 créditos e 495 h/r (equivale a 11). Não incluí o catálogo como componentes (não tem período fixo); as 9 vagas 'Optativa' dos Quadros 8–9 foram incluídas com tipo 'optativo'. Catálogo com período indicado nas fichas: LIB, TAP1, TAP2, TAB, FIS, CAN, TAR, TISI, TAI, ETCC, PPS, CFS = 7/8; AMA e TACI = 8.",
+    "Unidade: quadros usam h/a e h/r; ch_total_horas é hora-relógio (h/r). Fichas (Apêndice A) rotulam a carga semanal como 'H/R', mas T+P × semanas letivas (20) = h/a (ex.: IT1 4×20=80 h/a), então ch_semanal foi preenchido com T+P como número declarado e a unidade foi indicada na observação.",
+    "semanas_letivas = 20, declarado no cabeçalho da matriz ('SEMANAS LETIVAS: 20').",
+    "Práticas Curriculares de Extensão (320 h/r) e Atividades Complementares (200 h/r) constam no Quadro 10 e no Quadro 14–15, mas não são listadas como componentes na matriz; não foram incluídas. Estágio: não há componente de estágio na matriz (estágio supervisionado é opcional a partir do 4º período, texto do PPC).",
+    "Conflitos matriz x ficha (Apêndice A): GCM – matriz (Quadro 6, p. 56) 3 cr/60 h/a/45 h/r vs ficha (p. 254) 4 cr/80 h/a/60 h/r; mantido o valor da matriz em ch_total_horas. POO – só os créditos divergem (matriz 5; ficha 3, com T+P=5); horas iguais (100 h/a/75 h/r).",
+    "Ficha de COE (p. 187): T=2 P=2 somam 4, mas créditos = 3 e 60 h/a/45 h/r; mantido valor da matriz.",
+    "Nomes de componentes da matriz preservados como publicados; códigos (ex.: IT1, GEA) usados apenas para cruzar com as fichas e registrados em observacao.",
+    "Ignorados (não são componentes): referências bibliográficas, ementas, acervo, Quadros 12 (equivalência), 16–37 (coordenação, corpo docente, infraestrutura, acervo)."
+  ]
+}

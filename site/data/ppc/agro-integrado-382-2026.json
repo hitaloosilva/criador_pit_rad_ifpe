@@ -1,0 +1,463 @@
+{
+  "ppc_id": "agro-integrado-382-2026",
+  "curso_nome": "Técnico em Agropecuária Integrado ao Ensino Médio",
+  "curso_chave": "Técnico em Agropecuária Integrado ao Ensino Médio",
+  "campus": "Belo Jardim",
+  "resolucao": "Resolução CONSUP/IFPE nº 382, de 24 de novembro de 2026",
+  "ano_aprovacao": 2026,
+  "fonte": "RESOLUÇÃO CONSUP-IFPE Nº 382, de 24 de novembro de 2026 - Conselho Superior IFPE.pdf",
+  "semanas_letivas": 40,
+  "unidade_ch_pdf": "hora-relógio",
+  "componentes": [
+    {
+      "nome": "Artes",
+      "periodo": 1,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 120 h/r (160 h/a); código ART; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Artes",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 120 h/r (160 h/a); código ART; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Educação Física",
+      "periodo": 1,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 180 h/r (240 h/a); código EDF; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Educação Física",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 180 h/r (240 h/a); código EDF; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Educação Física",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 3º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 180 h/r (240 h/a); código EDF; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Língua Espanhola",
+      "periodo": 3,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 3º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 90 h/r (120 h/a); código ESP; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Língua Inglesa",
+      "periodo": 1,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 120 h/r (160 h/a); código ING; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Língua Inglesa",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 120 h/r (160 h/a); código ING; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 1,
+      "ch_total_horas": 120,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 4 h/a; CH da série 120 h/r (160 h/a) derivada de 4 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 300 h/r (400 h/a); código POR; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 2,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 300 h/r (400 h/a); código POR; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 3,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 3º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 300 h/r (400 h/a); código POR; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Filosofia",
+      "periodo": 1,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 150 h/r (200 h/a); código FIL; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Filosofia",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 3º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 150 h/r (200 h/a); código FIL; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Geografia",
+      "periodo": 1,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 180 h/r (240 h/a); código GEO; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Geografia",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 180 h/r (240 h/a); código GEO; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Geografia",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 3º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 180 h/r (240 h/a); código GEO; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "História",
+      "periodo": 1,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 180 h/r (240 h/a); código HIS; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "História",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 180 h/r (240 h/a); código HIS; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "História",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 3º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 180 h/r (240 h/a); código HIS; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Sociologia",
+      "periodo": 2,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 150 h/r (200 h/a); código SOC; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Sociologia",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 3º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 150 h/r (200 h/a); código SOC; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Química",
+      "periodo": 1,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 210 h/r (280 h/a); código QUI; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Química",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 210 h/r (280 h/a); código QUI; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Química",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 3º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 210 h/r (280 h/a); código QUI; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Física",
+      "periodo": 1,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 210 h/r (280 h/a); código FIS; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Física",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 210 h/r (280 h/a); código FIS; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Física",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 3º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 210 h/r (280 h/a); código FIS; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Biologia",
+      "periodo": 1,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 210 h/r (280 h/a); código BIO; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Biologia",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 210 h/r (280 h/a); código BIO; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Biologia",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 3º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 210 h/r (280 h/a); código BIO; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Matemática",
+      "periodo": 1,
+      "ch_total_horas": 120,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 4 h/a; CH da série 120 h/r (160 h/a) derivada de 4 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 300 h/r (400 h/a); código MAT; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Matemática",
+      "periodo": 2,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 300 h/r (400 h/a); código MAT; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Matemática",
+      "periodo": 3,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 3º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 300 h/r (400 h/a); código MAT; núcleo: Formação Geral Básica"
+    },
+    {
+      "nome": "Avicultura e Cunicultura",
+      "periodo": 1,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 90 h/r (120 h/a); código AVI; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Educação ambiental e Segurança no Trabalho",
+      "periodo": 1,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 60 h/r (80 h/a); código EAS; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Informática Básica (Educação Digital)",
+      "periodo": 1,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 60 h/r (80 h/a); código INF; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Olericultura",
+      "periodo": 1,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 1º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 90 h/r (120 h/a); código OLE; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Apicultura e Suinocultura",
+      "periodo": 2,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 90 h/r (120 h/a); código API; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Construções e Instalações Rurais",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 60 h/r (80 h/a); código CON; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Culturas Anuais",
+      "periodo": 2,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 45,
+      "observacao": "anual; 2º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 90 h/r (120 h/a); código CUL; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Irrigação e Drenagem",
+      "periodo": 2,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 46,
+      "observacao": "anual; 2º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 90 h/r (120 h/a); código IRR; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Mecanização e Novas Tecnologias Agrícolas",
+      "periodo": 2,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 46,
+      "observacao": "anual; 2º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 90 h/r (120 h/a); código MEC; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Topografia e Novas Tecnologias",
+      "periodo": 2,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 46,
+      "observacao": "anual; 2º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 60 h/r (80 h/a); código TOP; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Bovinocultura e Equinocultura",
+      "periodo": 3,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 46,
+      "observacao": "anual; 3º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 90 h/r (120 h/a); código BOV; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Fruticultura",
+      "periodo": 3,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 46,
+      "observacao": "anual; 3º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 90 h/r (120 h/a); código FRU; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Gestão Inovação e Empreendedorismo",
+      "periodo": 3,
+      "ch_total_horas": 60,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 46,
+      "observacao": "anual; 3º ano; CH semanal 2 h/a; CH da série 60 h/r (80 h/a) derivada de 2 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 60 h/r (80 h/a); código GIE; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Ovinocaprinocultura e Produção de Forragem",
+      "periodo": 3,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 46,
+      "observacao": "anual; 3º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 90 h/r (120 h/a); código OVI; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Projeto Integrador",
+      "periodo": 3,
+      "ch_total_horas": 90,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 46,
+      "observacao": "anual; 3º ano; CH semanal 3 h/a; CH da série 90 h/r (120 h/a) derivada de 3 h/a × 40 semanas (30 h/r por h/a semanal); CH total do componente no quadro: 90 h/r (120 h/a); código PRO; núcleo: Formação Profissional e Técnica (Itinerário Formativo)"
+    },
+    {
+      "nome": "Estágio Supervisionado Não Obrigatório",
+      "periodo": null,
+      "ch_total_horas": 150,
+      "ch_semanal": null,
+      "tipo": "estagio",
+      "pagina_pdf": 46,
+      "observacao": "Linha separada abaixo do subtotal, sem série/ano indicado; unidade não rotulada na linha (assumida hora-relógio, coerente com a coluna CH TOTAL h/r); não somada ao total 3.600 h/r pelo quadro, que já fecha em 2400+1200"
+    }
+  ],
+  "notas_extracao": [
+    "Quadro 2 (Matriz Curricular, pdf pp. 45-46): as colunas 1º, 2º e 3º são CH SEMANAL em hora-aula (h/a); o total anual (h/a) = semanal × 40 semanas letivas, confirmado por TOTAL GERAL 40/41/39 h/a semanais = 4800 h/a = 3600 h/r.",
+    "Conversão: 1 h/a = 45 min; 3600 h/r = 4800 h/a (fator 0,75). ch_total_horas por linha = CH DA SÉRIE em hora-relógio (semanal × 30). Cada componente anual aparece uma linha por série, por isso a soma das linhas de um mesmo nome é igual à CH total impressa no quadro; não some as linhas sem agrupar por nome.",
+    "unidade_ch_pdf = hora-relógio (h/r é a unidade do CH TOTAL do quadro); ch_semanal está em hora-aula (h/a), registrado na observação.",
+    "Regime anual, 3 séries; semanas_letivas = 40 (declarado no cabeçalho do quadro). Ignorado: texto '50 disciplinas' (item 1.8.4): o quadro tem 28 componentes distintos (13 de Formação Geral Básica + 15 de Formação Profissional e Técnica), ou 48 ofertas por série; não resolvido.",
+    "Estágio Supervisionado Não Obrigatório (150, unidade não rotulada, sem série): incluído com periodo null, tipo estagio; o quadro não diz se entra nas 3600 h/r. Pode ser h/a ou h/r — não convertido.",
+    "Pré-requisitos: o item 1.8.4 afirma que o Quadro 02 dispõe de pré-requisitos, mas o quadro não tem coluna de pré-requisitos; nenhum pré-requisito foi extraído.",
+    "Itinerário formativo (técnico) e Projeto Integrador foram registrados como tipo obrigatorio, com a área descrita em observacao; o quadro não os rotula como 'outro'. Não há componentes de extensão nem TCC na matriz; atividades de extensão são citadas em texto geral (1.8.6) e não entraram."
+  ]
+}

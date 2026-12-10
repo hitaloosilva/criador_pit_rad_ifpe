@@ -1,0 +1,582 @@
+{
+  "ppc_id": "agroind-integrado-2016",
+  "curso_nome": "Técnico em Agroindústria Integrado ao Ensino Médio",
+  "curso_chave": "Técnico em Agroindústria Integrado ao Ensino Médio",
+  "campus": "Belo Jardim",
+  "resolucao": "Resolução nº 29 de 24 de janeiro de 2011 do CONSUP ad referendum - aprovação da matriz do Curso de Agroindústria",
+  "ano_aprovacao": 2016,
+  "fonte": "PPC-Agroindustria-Integrado_2016.pdf",
+  "semanas_letivas": 40,
+  "unidade_ch_pdf": "hora-relógio",
+  "componentes": [
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 1,
+      "ch_total_horas": 99.6,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 298.8 h/r",
+      "ch_total_componente_curso": 298.8
+    },
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 2,
+      "ch_total_horas": 99.6,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 298.8 h/r",
+      "ch_total_componente_curso": 298.8
+    },
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 3,
+      "ch_total_horas": 99.6,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 298.8 h/r",
+      "ch_total_componente_curso": 298.8
+    },
+    {
+      "nome": "Informática",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": 1,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 1 aula(s)/sem (h/a); CH total do componente no curso: 33.2 h/r",
+      "ch_total_componente_curso": 33.2
+    },
+    {
+      "nome": "Introdução à Metodologia Científica",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": 1,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 1 aula(s)/sem (h/a); CH total do componente no curso: 33.2 h/r",
+      "ch_total_componente_curso": 33.2
+    },
+    {
+      "nome": "Arte",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 66.4 h/r",
+      "ch_total_componente_curso": 66.4
+    },
+    {
+      "nome": "Língua Inglesa",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Língua Inglesa",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Língua Inglesa",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Língua Espanhola (opcional)",
+      "periodo": 2,
+      "ch_total_horas": null,
+      "ch_semanal": 2,
+      "tipo": "optativo",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: None h/r",
+      "ch_total_componente_curso": null
+    },
+    {
+      "nome": "Língua Espanhola (opcional)",
+      "periodo": 3,
+      "ch_total_horas": null,
+      "ch_semanal": 2,
+      "tipo": "optativo",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: None h/r",
+      "ch_total_componente_curso": null
+    },
+    {
+      "nome": "Educação Física",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Educação Física",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Educação Física",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Sociologia",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Sociologia",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Sociologia",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Filosofia",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Filosofia",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Filosofia",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Geografia",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Geografia",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Geografia",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "História",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "História",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "História",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Ética Profissional",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 66.4 h/r",
+      "ch_total_componente_curso": 66.4
+    },
+    {
+      "nome": "Gestão e Empreendimentos Agroindustriais",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 66.4 h/r",
+      "ch_total_componente_curso": 66.4
+    },
+    {
+      "nome": "Segurança do Trabalho",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": 1,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 1 aula(s)/sem (h/a); CH total do componente no curso: 33.2 h/r",
+      "ch_total_componente_curso": 33.2
+    },
+    {
+      "nome": "Biologia",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Biologia",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Biologia",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Química",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Química",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Química",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Física",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Física",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Física",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 199.2 h/r",
+      "ch_total_componente_curso": 199.2
+    },
+    {
+      "nome": "Matemática",
+      "periodo": 1,
+      "ch_total_horas": 99.6,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 298.8 h/r",
+      "ch_total_componente_curso": 298.8
+    },
+    {
+      "nome": "Matemática",
+      "periodo": 2,
+      "ch_total_horas": 99.6,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 298.8 h/r",
+      "ch_total_componente_curso": 298.8
+    },
+    {
+      "nome": "Matemática",
+      "periodo": 3,
+      "ch_total_horas": 99.6,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 298.8 h/r",
+      "ch_total_componente_curso": 298.8
+    },
+    {
+      "nome": "Educação Ambiental e Resíduos Agroindustriais",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": 1,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 1 aula(s)/sem (h/a); CH total do componente no curso: 33.2 h/r",
+      "ch_total_componente_curso": 33.2
+    },
+    {
+      "nome": "Química dos Alimentos",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 66.4 h/r",
+      "ch_total_componente_curso": 66.4
+    },
+    {
+      "nome": "Microbiologia dos Alimentos",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 66.4 h/r",
+      "ch_total_componente_curso": 66.4
+    },
+    {
+      "nome": "Nutrição",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": 1,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 1 aula(s)/sem (h/a); CH total do componente no curso: 33.2 h/r",
+      "ch_total_componente_curso": 33.2
+    },
+    {
+      "nome": "Análise Físico-Química de Alimentos",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 66.4 h/r",
+      "ch_total_componente_curso": 66.4
+    },
+    {
+      "nome": "Análise Microbiológica de Alimentos",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 66.4 h/r",
+      "ch_total_componente_curso": 66.4
+    },
+    {
+      "nome": "Análise Sensorial",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 66.4 h/r",
+      "ch_total_componente_curso": 66.4
+    },
+    {
+      "nome": "Segurança Alimentar",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 66.4 h/r",
+      "ch_total_componente_curso": 66.4
+    },
+    {
+      "nome": "Conservação de Alimentos",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 66.4 h/r",
+      "ch_total_componente_curso": 66.4
+    },
+    {
+      "nome": "Tecnologia no Processamento de Produtos Lácteos",
+      "periodo": 3,
+      "ch_total_horas": 166.0,
+      "ch_semanal": 5,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 5 aula(s)/sem (h/a); CH total do componente no curso: 166 h/r",
+      "ch_total_componente_curso": 166
+    },
+    {
+      "nome": "Tecnologia no Processamento de Frutas e Hortaliças",
+      "periodo": 3,
+      "ch_total_horas": 99.6,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 99.6 h/r",
+      "ch_total_componente_curso": 99.6
+    },
+    {
+      "nome": "Tecnologia no Processamento de Produtos Cárneos",
+      "periodo": 3,
+      "ch_total_horas": 99.6,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 99.6 h/r",
+      "ch_total_componente_curso": 99.6
+    },
+    {
+      "nome": "Tecnologia no Processamento de Massas Alimentícias",
+      "periodo": 3,
+      "ch_total_horas": 99.6,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 3º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 99.6 h/r",
+      "ch_total_componente_curso": 99.6
+    },
+    {
+      "nome": "Tecnologia no Processamento de Saneantes",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 66.4 h/r",
+      "ch_total_componente_curso": 66.4
+    },
+    {
+      "nome": "Estágio Curricular Supervisionado",
+      "periodo": null,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "estagio",
+      "pagina_pdf": 26,
+      "observacao": "CH total do estágio (linha 'Estágio Curricular Supervisionado' da matriz); sem série indicada"
+    }
+  ],
+  "notas_extracao": [
+    "Matriz 7.4 (pág. 26) está em imagem (não extraível por texto); transcrita visualmente e conferida: soma h/a = 4.520, h/r = 3.751,6 e aulas/sem 35/38/40 batem com a matriz impressa (aulas/sem excluem a optativa).",
+    "Língua Espanhola (opcional): CH impressa como traço (-); ch_total_horas = null. Aulas/sem 2 em 2º e 3º ano.",
+    "Coluna 'periodo' = primeira série em que o componente aparece (1º, 2º ou 3º ano); o regime é anual seriado. Componentes presentes em várias séries têm CH total do curso (h/a) na observação.",
+    "ch_total_horas em hora-relógio (h/r) conforme coluna C.H h/r; h/a original na observação. ch_semanal = aulas por semana (h/a) quando constante entre séries, senão null.",
+    "Estágio Curricular Supervisionado (200 h/r) incluído com periodo null (não há série indicada). Não há TCC na matriz.",
+    "Resolução: 'III- Resolução nº 29 de 24 de janeiro de 2011 do CONSUP ad referendum - aprovação da matriz do Curso de Agroindústria' (seção 'VI – Resoluções de Aprovação da matriz', texto do PDF). Sumário menciona 'Subsequente' em título, provável erro de cópia.",
+    "Ano de implantação da matriz: 2012 (PPC 2016, item 25). ano_aprovacao=2016 conforme instrução. Ignorados: Planos de Ensino, Portaria de Nomeação, ementas, referências e dependências.",
+    "NORMALIZADO: uma linha por componente x série. Aulas/sem por série transcritas da matriz 7.4 (pág. 26, imagem) e conferidas contra o total de aulas 35/38/40. CH por série = aulas × 33,2 h/r. ch_total_componente_curso guarda o total do curso."
+  ]
+}

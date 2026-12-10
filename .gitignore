@@ -1,0 +1,11 @@
+# trabalho intermediário e dados pessoais (não publicar)
+.work/
+Pit_*.xlsx
+.readxlsx.py
+docentes/
+2026.2/
+*.pdf
+site/public/
+site/resources/
+site/node_modules/
+site/.hugo_build.lock

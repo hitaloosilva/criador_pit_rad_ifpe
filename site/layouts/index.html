@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Site.Title }}</title>
+  <meta name="description" content="{{ .Site.Params.descricao }}">
+  <link rel="icon" type="image/png" href="{{ "img/favicon-32x32.png" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/app.css" | relURL }}">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <img src="{{ "img/ifpe.png" | relURL }}" alt="IFPE – Instituto Federal de Educação, Ciência e Tecnologia de Pernambuco">
+    <h1>PIT e RAD <small>Docentes · Campus Belo Jardim</small></h1>
+  </div>
+  <nav id="nav">
+    <button data-view="inicio" class="ativo">Início</button>
+    <button data-view="editor">PIT</button>
+    <button data-view="validacao">Validação</button>
+    <button data-view="rad">RAD</button>
+    <button data-view="ppc">PPCs</button>
+    <button data-view="portarias">Portarias</button>
+    <button data-view="horario">Horário</button>
+  </nav>
+</header>
+<main id="app">
+  <noscript>Esta aplicação precisa de JavaScript habilitado.</noscript>
+</main>
+<footer class="rodape">Dados armazenados somente neste navegador. Exporte o backup regularmente.</footer>
+
+<script id="ppc-data" type="application/json">{{ .Site.Data.ppc | jsonify | safeJS }}</script>
+<script id="norm-data" type="application/json">{{ .Site.Data.normatizacao | jsonify | safeJS }}</script>
+<script src="{{ "vendor/xlsx.full.min.js" | relURL }}"></script>
+<script src="{{ "js/app.js" | relURL }}"></script>
+</body>
+</html>

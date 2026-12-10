@@ -1,0 +1,237 @@
+{
+  "ppc_id": "agroind-subsequente-2019",
+  "curso_nome": "Técnico em Agroindústria Subsequente",
+  "curso_chave": "Técnico em Agroindústria Subsequente",
+  "campus": "Belo Jardim",
+  "resolucao": "Resolução nº 29 de 24 de janeiro de 2011 do CONSUP ad referendum - aprovação da matriz do Curso de Agroindústria Subsequente",
+  "ano_aprovacao": 2019,
+  "fonte": "PPC-Agroindustria-Subsequente_2019.pdf",
+  "semanas_letivas": 20,
+  "unidade_ch_pdf": "hora-relógio",
+  "componentes": [
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 1,
+      "ch_total_horas": 50,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 1º módulo; 60 h/a"
+    },
+    {
+      "nome": "Informática",
+      "periodo": 1,
+      "ch_total_horas": 33.33,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 1º módulo; 40 h/a"
+    },
+    {
+      "nome": "Introdução à Metodologia Científica",
+      "periodo": 2,
+      "ch_total_horas": 33.33,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 2º módulo; 40 h/a"
+    },
+    {
+      "nome": "Sociologia do Trabalho",
+      "periodo": 1,
+      "ch_total_horas": 33.33,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 1º módulo; 40 h/a"
+    },
+    {
+      "nome": "Ética Profissional",
+      "periodo": 3,
+      "ch_total_horas": 33.33,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 3º módulo; 40 h/a"
+    },
+    {
+      "nome": "Segurança do Trabalho",
+      "periodo": 1,
+      "ch_total_horas": 33.33,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 1º módulo; 40 h/a"
+    },
+    {
+      "nome": "Gestão e Empreendimentos Agroindustriais",
+      "periodo": 2,
+      "ch_total_horas": 66.66,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 2º módulo; 80 h/a"
+    },
+    {
+      "nome": "Educação Ambiental e Resíduos Agroindustriais",
+      "periodo": 1,
+      "ch_total_horas": 33.33,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 1º módulo; 40 h/a"
+    },
+    {
+      "nome": "Química dos Alimentos",
+      "periodo": 1,
+      "ch_total_horas": 50,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 1º módulo; 60 h/a"
+    },
+    {
+      "nome": "Microbiologia dos Alimentos",
+      "periodo": 1,
+      "ch_total_horas": 50,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 1º módulo; 60 h/a"
+    },
+    {
+      "nome": "Nutrição",
+      "periodo": 1,
+      "ch_total_horas": 33.33,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 1º módulo; 40 h/a"
+    },
+    {
+      "nome": "Análise Físico-Química de Alimentos",
+      "periodo": 2,
+      "ch_total_horas": 83.33,
+      "ch_semanal": 5,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 2º módulo; 100 h/a"
+    },
+    {
+      "nome": "Análise Microbiológica de Alimentos",
+      "periodo": 2,
+      "ch_total_horas": 66.66,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 2º módulo; 80 h/a"
+    },
+    {
+      "nome": "Análise Sensorial",
+      "periodo": 1,
+      "ch_total_horas": 33.33,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 1º módulo; 40 h/a"
+    },
+    {
+      "nome": "Segurança Alimentar",
+      "periodo": 2,
+      "ch_total_horas": 66.66,
+      "ch_semanal": 4,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 2º módulo; 80 h/a"
+    },
+    {
+      "nome": "Conservação de Alimentos",
+      "periodo": 1,
+      "ch_total_horas": 50,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 1º módulo; 60 h/a"
+    },
+    {
+      "nome": "Tecnologia na Obtenção do Leite",
+      "periodo": 2,
+      "ch_total_horas": 33.33,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 2º módulo; 40 h/a"
+    },
+    {
+      "nome": "Controle de Qualidade e Legislação de Processamento de Produtos Lácteos",
+      "periodo": 2,
+      "ch_total_horas": 33.33,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 2º módulo; 40 h/a"
+    },
+    {
+      "nome": "Tecnologia no Processamento de Produtos Lácteos",
+      "periodo": 3,
+      "ch_total_horas": 83.33,
+      "ch_semanal": 5,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 3º módulo; 100 h/a"
+    },
+    {
+      "nome": "Tecnologia no Processamento de Frutas e Hortaliças",
+      "periodo": 3,
+      "ch_total_horas": 100,
+      "ch_semanal": 6,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 3º módulo; 120 h/a"
+    },
+    {
+      "nome": "Tecnologia no Processamento de Produtos Cárneos",
+      "periodo": 3,
+      "ch_total_horas": 100,
+      "ch_semanal": 6,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 3º módulo; 120 h/a"
+    },
+    {
+      "nome": "Tecnologia no Processamento de Massas Alimentícias",
+      "periodo": 3,
+      "ch_total_horas": 100,
+      "ch_semanal": 6,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 3º módulo; 120 h/a"
+    },
+    {
+      "nome": "Tecnologia no Processamento de Saneantes",
+      "periodo": 2,
+      "ch_total_horas": 33.33,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 25,
+      "observacao": "semestral; 2º módulo; 40 h/a"
+    },
+    {
+      "nome": "Estágio Curricular Supervisionado",
+      "periodo": null,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "estagio",
+      "pagina_pdf": 25,
+      "observacao": "CH de estágio (linha da matriz); sem módulo indicado"
+    }
+  ],
+  "notas_extracao": [
+    "Matriz 1.8.4 (pág. 25) é texto extraível; semestral, 20 semanas, h/a de 50 min.",
+    "A matriz é intitulada '2011.1' e a implantação é 2011 (itens 25 e 1.8.4); o texto (pág. 12 e parecer 6.4 item 6.d) afirma que a matriz de 2011 foi mantida sem alteração no PPC de 2019. ano_aprovacao=2019 conforme instrução.",
+    "C.H h/a é a carga do semestre (ex.: 3 aulas/sem × 20 semanas = 60 h/a). ch_total_horas em hora-relógio (C.H h/r, valores com decimais como 33,33 e 83,33 transcritos).",
+    "Totais conferidos: aulas/sem 24/25/25; h/a 480/500/500 = 1.480; h/r 1.233,27; com estágio 200 = 1.433,27.",
+    "Estágio Curricular Supervisionado (200 h/r) incluído com periodo null (não há módulo indicado). Não há TCC na matriz.",
+    "Resolução: 'Resolução nº 29 de 24 de janeiro de 2011 do CONSUP ad referendum - aprovação da matriz do Curso de Agroindústria Subsequente' (sumário item 6.3)."
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "ppc_id": "agro-subsequente-2020",
+  "curso_nome": "Técnico em Agropecuária Subsequente",
+  "curso_chave": "Técnico em Agropecuária Subsequente",
+  "campus": "Belo Jardim",
+  "resolucao": "Resolução IFPE/CONSUP nº 85/2011 (citada em 1.4 Situação do Curso; não confirmada como aprovação deste PPC 2020)",
+  "ano_aprovacao": 2020,
+  "fonte": "PPC-Agropecuaria-Subsequente_2020.pdf",
+  "semanas_letivas": 20,
+  "unidade_ch_pdf": "hora-relógio",
+  "componentes": [
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 1,
+      "ch_total_horas": 33.3,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 1; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+    },
+    {
+      "nome": "Informática",
+      "periodo": 1,
+      "ch_total_horas": 33.3,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 1; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+    },
+    {
+      "nome": "Introd. à Metodologia Científica",
+      "periodo": 2,
+      "ch_total_horas": 33.3,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 2; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+    },
+    {
+      "nome": "Sociologia Rural",
+      "periodo": 4,
+      "ch_total_horas": 33.3,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 4; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+    },
+    {
+      "nome": "Gestão do Negócio Agrícola",
+      "periodo": 3,
+      "ch_total_horas": 66.7,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 3; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+    },
+    {
+      "nome": "Segurança do Trabalho",
+      "periodo": 1,
+      "ch_total_horas": 33.3,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 1; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+    },
+    {
+      "nome": "Agroecologia",
+      "periodo": 4,
+      "ch_total_horas": 33.3,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 4; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+    },
+    {
+      "nome": "Introdução à Agricultura",
+      "periodo": 1,
+      "ch_total_horas": 66.7,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 1; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+    },
+    {
+      "nome": "Matemática",
+      "periodo": 1,
+      "ch_total_horas": 33.3,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 1; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+    },
+    {
+      "nome": "Introdução à Zootecnia",
+      "periodo": 1,
+      "ch_total_horas": 66.7,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 1; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+    },
+    {
+      "nome": "Olericultura",
+      "periodo": 2,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 2; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Fruticultura",
+      "periodo": 4,
+      "ch_total_horas": 66.7,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 4; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+    },
+    {
+      "nome": "Silvicultura",
+      "periodo": 4,
+      "ch_total_horas": 33.3,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 4; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+    },
+    {
+      "nome": "Culturas Anuais",
+      "periodo": 3,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 3; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Mecanização Agrícola",
+      "periodo": 1,
+      "ch_total_horas": 66.7,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 1; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+    },
+    {
+      "nome": "Irrigação e Drenagem",
+      "periodo": 3,
+      "ch_total_horas": 66.7,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 3; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+    },
+    {
+      "nome": "Construções e Instalações Rurais",
+      "periodo": 2,
+      "ch_total_horas": 33.3,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 2; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+    },
+    {
+      "nome": "Topografia",
+      "periodo": 2,
+      "ch_total_horas": 66.7,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 2; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+    },
+    {
+      "nome": "Zootecnia 1",
+      "periodo": 2,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 2; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Zootecnia 2",
+      "periodo": 3,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 3; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Zootecnia 3",
+      "periodo": 4,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 4; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Produção Agroindustrial",
+      "periodo": 4,
+      "ch_total_horas": 33.3,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 36,
+      "observacao": "semestral (20 semanas); período 4; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+    },
+    {
+      "nome": "Estágio Curricular Supervisionado",
+      "periodo": null,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "estagio",
+      "pagina_pdf": 36,
+      "observacao": "200 h/r, fora dos períodos; período não indicado na matriz; CH total do curso com estágio: 1500 h/r"
+    }
+  ],
+  "notas_extracao": [
+    "Matriz da seção 2.8.4 é denominada 'MATRIZ CURRICULAR DO CURSO TÉCNICO EM AGROPECUÁRIA 2011.1' (Ano de Implantação da Matriz: 2011; matriz substituída: 2009), apesar de o PPC ser de 2020; extraída como consta no PDF.",
+    "Periodicidade semestral, 20 semanas letivas por período; periodo = 1º a 4º período (módulo/semestre). Cada componente aparece em um único período.",
+    "Unidade: hora-aula de 50 min; colunas h/a e h/r presentes. ch_total_horas usa h/r. Totais do PDF: 1560 h/a e 1300 h/r; soma verificada; estágio 200 h/r; CH total 1500 h/r.",
+    "A linha 'CARGA HORÁRIA SEMANAL (h/a)' (400/400/400/360) é a CH total por período (20 aulas × 20 semanas), não semanal; ch_semanal = null, aulas/sem em observacao.",
+    "Estágio Curricular Supervisionado (200 h/r) está fora dos períodos: periodo = null.",
+    "TCC e extensão não constam na matriz. Ementas, referências, dependências e texto metodológico foram ignorados."
+  ]
+}

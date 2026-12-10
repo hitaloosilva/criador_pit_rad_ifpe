@@ -1,0 +1,19 @@
+{
+  "ppc_id": "musica-2010",
+  "curso_nome": "Licenciatura em Música",
+  "curso_chave": "Licenciatura em Música",
+  "campus": "Belo Jardim",
+  "resolucao": "Resolução nº 34/2011 (Conselho Superior do IFPE; homologa a Resolução nº 08/2011 – CONSUP ad referendum, de 05/04/2011; Reunião Extraordinária de 07/07/2011; em vigor a partir de 2011.1)",
+  "ano_aprovacao": 2010,
+  "fonte": "PPC-Licenciatura-Musica_2010.pdf",
+  "semanas_letivas": null,
+  "unidade_ch_pdf": "hora-relógio",
+  "componentes": [],
+  "notas_extracao": [
+    "MATRIZ NÃO ENCONTRADA: o PDF (10 páginas) contém apenas capa, resolução de homologação (p.1, imagem digitalizada), identificação e sumário. A seção 8.5 'Matriz Curricular' (p.35) e 8.8 'Componentes e Cargas Horárias por Período Letivo' (p.44) e o ANEXO I (Ementário) não estão no arquivo; componentes deixados vazios, sem inventar valores.",
+    "Identificação (p.2-3): CH total 3123,20 H/R; total 3040 H/A; CH prática 400 h; CH atividades acadêmico-científico-culturais 200 h; estágio supervisionado 400 h; integralização mínima 4 e máxima 7 anos; 25 vagas; turno diurno; início 2011.1; 'Reformulação do PPC'.",
+    "Ano: o PDF é datado de dezembro de 2010, mas a resolução que o homologa é de 2011 (ano_aprovacao = 2011). A p.1 é imagem escaneada, lida visualmente.",
+    "Relação com a Res. 76/2013 (CONSUP, aprova PPC de 2013, Campus Belo Jardim): a resolução cita 'ANEXO I' apenas com dados de identificação (sem matriz nem anexo de matriz). Divergências de identificação: CH total 2957,2 H/R e 2840 H/A (vs. 3123,20 e 3040 em 2010); CH prática 799,2 h (vs. 400 h); integralização máxima 8 anos (vs. 7); vagas 30 (vs. 25); turno 'integral matutino e vespertino' (vs. diurno).",
+    "Unidade: o PDF declara 'Carga Horária total (HR)' e 'Total Horas-Aula (HÁ)'; a unidade principal registrada é hora-relógio. Semanas letivas não informadas (null)."
+  ]
+}
