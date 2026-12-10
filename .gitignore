@@ -1,11 +1,13 @@
-# trabalho intermediário e dados pessoais (não publicar)
-.work/
-Pit_*.xlsx
-.readxlsx.py
-docentes/
-2026.2/
+# dados pessoais e insumos locais (não versionar)
+fontes/
+# PDFs de PPCs e resoluções: ficam só localmente em ppcs/
 *.pdf
+# intermediários e builds
 site/public/
 site/resources/
-site/node_modules/
-site/.hugo_build.lock
+.hugo_build.lock
+tests/e2e/node_modules/
+tests/e2e/*.png
+tests/e2e/out.txt
+tests/e2e/.run/
+tests/e2e/.npmcache/

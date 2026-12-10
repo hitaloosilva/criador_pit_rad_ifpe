@@ -577,6 +577,6 @@
     "Estágio Curricular Supervisionado (200 h/r) incluído com periodo null (não há série indicada). Não há TCC na matriz.",
     "Resolução: 'III- Resolução nº 29 de 24 de janeiro de 2011 do CONSUP ad referendum - aprovação da matriz do Curso de Agroindústria' (seção 'VI – Resoluções de Aprovação da matriz', texto do PDF). Sumário menciona 'Subsequente' em título, provável erro de cópia.",
     "Ano de implantação da matriz: 2012 (PPC 2016, item 25). ano_aprovacao=2016 conforme instrução. Ignorados: Planos de Ensino, Portaria de Nomeação, ementas, referências e dependências.",
-    "NORMALIZADO: uma linha por componente x série. Aulas/sem por série transcritas da matriz 7.4 (pág. 26, imagem) e conferidas contra o total de aulas 35/38/40. CH por série = aulas × 33,2 h/r. ch_total_componente_curso guarda o total do curso."
+    "NORMALIZADO: uma linha por componente x série. Aulas/sem por série transcritas da matriz 7.4 (pág. 26 do PDF, imagem) e conferidas contra o total de aulas 35/38/40. CH por série = aulas × 33,2 h/r. ch_total_componente_curso guarda o total do curso."
   ]
 }

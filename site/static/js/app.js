@@ -34,7 +34,8 @@
     try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.pits) return Object.assign({ portarias: [], horario: null }, d); } catch (e) { /* ignora */ }
     return { pits: {}, portarias: [], horario: null, atual: null };
   }
-  function save() { db.atual = cur; localStorage.setItem(KEY, JSON.stringify(db)); }
+  let ultimoSalvo = null;
+  function save() { db.atual = cur; localStorage.setItem(KEY, JSON.stringify(db)); ultimoSalvo = new Date(); }
   function pit() { return cur ? db.pits[cur] : null; }
 
   function proximoSemestre(s) {
@@ -299,14 +300,23 @@
     document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('ativo', b.dataset.view === view));
     const el = $('#app');
     const fn = { inicio: vInicio, editor: vEditor, validacao: vValidacao, rad: vRad, ppc: vPpc, portarias: vPortarias, horario: vHorario }[view] || vInicio;
-    el.innerHTML = (msgGlobal ? `<div class="msg info">${esc(msgGlobal)}</div>` : '') + fn();
+    const salvo = ultimoSalvo ? `<p class="pequeno nao-imprimir">Alterações salvas automaticamente neste navegador às ${ultimoSalvo.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.</p>` : '';
+    el.innerHTML = (msgGlobal ? `<div class="msg info">${esc(msgGlobal)}</div>` : '') + fn() + salvo;
     msgGlobal = '';
   }
   function go(v) { view = v; render(); }
 
   function vInicio() {
     const lista = Object.values(db.pits).sort((a, b) => (b.semestre || '').localeCompare(a.semestre || ''));
-    let html = `<section class="bloco"><h2>Ações</h2>
+    let html = `<section class="bloco"><h2>Como usar</h2>
+      <ol class="pequeno">
+        <li><b>Importar</b> o PIT do semestre anterior (.xlsx). O RAD desse semestre é gerado automaticamente.</li>
+        <li><b>Editar</b> o PIT: aulas (componentes do PPC), apoio ao ensino, pesquisa, extensão e administrativo-pedagógico (Anexo I). Use <i>PIT</i> no menu.</li>
+        <li><b>Validar</b> o grupo docente e os limites da Res. 8/2020 em <i>Validação</i>.</li>
+        <li><b>Preencher o RAD</b> em <i>RAD</i>: relato, comprovação e status de cada atividade.</li>
+        <li><b>Gerar o PIT do próximo semestre</b> com <i>Novo PIT a partir deste</i>, ou exportar .xlsx / backup .json.</li>
+      </ol></section>
+      <section class="bloco"><h2>Ações</h2>
       <button class="primario" data-act="novoPit">+ PIT em branco</button>
       <label class="nao-imprimir"> Importar PIT (.xlsx): <input type="file" accept=".xlsx" data-act="importXlsx"></label>
       <label class="nao-imprimir"> Importar backup (.json): <input type="file" accept=".json" data-act="importJson"></label>
@@ -677,6 +687,18 @@
     aoa.push([], ['VALIDAÇÃO'], ...validar(p).map((m) => [m.nivel, m.msg]));
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'PIT');
+    const rad = p.rad || {};
+    const linhasRad = [['RELATÓRIO DE ATIVIDADES DESENVOLVIDAS', p.semestre], ['Professor(a)', p.professor], [], ['Tipo', 'Atividade', 'C.H. semanal', 'Status', 'Relato e comprovação']];
+    const nome = (x) => (CATID[x.atividadeId] || {}).nome || x.atividade || x.componente || '';
+    const tipos = [['Ensino', p.aulas, 'aula'], ['Apoio ao ensino', p.apoio, 'apoio'], ['Pesquisa e inovação', p.pesquisa, 'pesquisa'], ['Extensão', p.extensao, 'extensao'], ['Administrativo-pedagógico', p.adm, 'adm']];
+    tipos.forEach(([rot, lista, pref]) => lista.forEach((x) => {
+      const r = rad[pref + ':' + x.id] || {};
+      linhasRad.push([rot, nome(x), x.chSemanal, r.status || '', r.relato || '']);
+    }));
+    linhasRad.push([], ['Atividades não previstas no PIT']);
+    (p.naoPrevistas || []).forEach((x) => linhasRad.push(['Não prevista', x.descricao, x.chSemanal, '', x.comprovacao || '']));
+    linhasRad.push([], ['Observações', p.observacoes || '']);
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(linhasRad), 'RAD');
     XLSX.writeFile(wb, `PIT_${(p.professor || 'docente').replace(/\s+/g, '_')}_${p.semestre || ''}.xlsx`);
   }
 

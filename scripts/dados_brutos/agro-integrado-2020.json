@@ -1,0 +1,320 @@
+{
+  "ppc_id": "agro-integrado-2020",
+  "curso_nome": "Técnico em Agropecuária Integrado ao Ensino Médio",
+  "curso_chave": "Técnico em Agropecuária Integrado ao Ensino Médio",
+  "campus": "Belo Jardim",
+  "resolucao": "Resolução IFPE/CONSUP nº 85/2011 (citada em 1.4 Situação do Curso; não confirmada como aprovação deste PPC 2020)",
+  "ano_aprovacao": 2020,
+  "fonte": "PPC-Agropecuaria-Integrado_2020.pdf",
+  "semanas_letivas": 40,
+  "unidade_ch_pdf": "hora-relógio",
+  "componentes": [
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 1,
+      "ch_total_horas": 300,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; séries 1º a 3º; aulas/sem por série (1º/2º/3º): 3/3/3; CH total do componente no curso: 300 h/r (360 h/a)"
+    },
+    {
+      "nome": "Informática",
+      "periodo": 1,
+      "ch_total_horas": 33,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 1º ano; aulas/sem por série (1º/2º/3º): 1/-/-; CH total do componente no curso: 33 h/r (40 h/a)"
+    },
+    {
+      "nome": "Introdução à Metodologia Científica",
+      "periodo": 2,
+      "ch_total_horas": 33,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 2º ano; aulas/sem por série (1º/2º/3º): -/1/-; CH total do componente no curso: 33 h/r (40 h/a)"
+    },
+    {
+      "nome": "Arte",
+      "periodo": 1,
+      "ch_total_horas": 67,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 1º ano; aulas/sem por série (1º/2º/3º): 2/-/-; CH total do componente no curso: 67 h/r (80 h/a)"
+    },
+    {
+      "nome": "Língua Inglesa",
+      "periodo": 1,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; séries 1º a 3º; aulas/sem por série (1º/2º/3º): 2/2/2; CH total do componente no curso: 200 h/r (240 h/a)"
+    },
+    {
+      "nome": "Língua Espanhola*",
+      "periodo": 2,
+      "ch_total_horas": 133,
+      "ch_semanal": null,
+      "tipo": "outro",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; séries 2º e 3º; disciplina extracurricular e facultativa (acrescida à CH total do curso se cursada); aulas/sem (1º/2º/3º): -/2/2; CH total: 133 h/r (160 h/a)"
+    },
+    {
+      "nome": "Educação Física",
+      "periodo": 1,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; séries 1º a 3º; aulas/sem por série (1º/2º/3º): 2/2/2; CH total do componente no curso: 200 h/r (240 h/a)"
+    },
+    {
+      "nome": "Sociologia",
+      "periodo": 1,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; séries 1º a 3º; aulas/sem por série (1º/2º/3º): 2/2/2; CH total do componente no curso: 200 h/r (240 h/a)"
+    },
+    {
+      "nome": "Filosofia",
+      "periodo": 1,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; séries 1º a 3º; aulas/sem por série (1º/2º/3º): 2/2/2; CH total do componente no curso: 200 h/r (240 h/a)"
+    },
+    {
+      "nome": "Geografia",
+      "periodo": 1,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; séries 1º a 3º; aulas/sem por série (1º/2º/3º): 2/2/2; CH total do componente no curso: 200 h/r (240 h/a)"
+    },
+    {
+      "nome": "História",
+      "periodo": 1,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; séries 1º a 3º; aulas/sem por série (1º/2º/3º): 2/2/2; CH total do componente no curso: 200 h/r (240 h/a)"
+    },
+    {
+      "nome": "Gestão do Negócio Agrícola",
+      "periodo": 2,
+      "ch_total_horas": 67,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 2º ano; aulas/sem por série (1º/2º/3º): -/2/-; CH total do componente no curso: 67 h/r (80 h/a)"
+    },
+    {
+      "nome": "Segurança do Trabalho",
+      "periodo": 3,
+      "ch_total_horas": 33,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 3º ano; aulas/sem por série (1º/2º/3º): -/-/1; CH total do componente no curso: 33 h/r (40 h/a)"
+    },
+    {
+      "nome": "Biologia",
+      "periodo": 1,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; séries 1º a 3º; aulas/sem por série (1º/2º/3º): 2/2/2; CH total do componente no curso: 200 h/r (240 h/a)"
+    },
+    {
+      "nome": "Química",
+      "periodo": 1,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; séries 1º a 3º; aulas/sem por série (1º/2º/3º): 2/2/2; CH total do componente no curso: 200 h/r (240 h/a)"
+    },
+    {
+      "nome": "Física",
+      "periodo": 1,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; séries 1º a 3º; aulas/sem por série (1º/2º/3º): 2/2/2; CH total do componente no curso: 200 h/r (240 h/a)"
+    },
+    {
+      "nome": "Agroecologia",
+      "periodo": 1,
+      "ch_total_horas": 300,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; séries 1º a 3º; aulas/sem por série (1º/2º/3º): 3/3/3; CH total do componente no curso: 300 h/r (360 h/a)"
+    },
+    {
+      "nome": "Introdução à Agricultura",
+      "periodo": 1,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 1º ano; aulas/sem por série (1º/2º/3º): 3/-/-; CH total do componente no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Matemática",
+      "periodo": 1,
+      "ch_total_horas": 67,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 1º ano; aulas/sem por série (1º/2º/3º): 2/-/-; CH total do componente no curso: 67 h/r (80 h/a)"
+    },
+    {
+      "nome": "Introdução à Zootecnia",
+      "periodo": 1,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 1º ano; aulas/sem por série (1º/2º/3º): 3/-/-; CH total do componente no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Olericultura",
+      "periodo": 3,
+      "ch_total_horas": 33,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 3º ano; aulas/sem por série (1º/2º/3º): -/-/1; CH total do componente no curso: 33 h/r (40 h/a)"
+    },
+    {
+      "nome": "Fruticultura",
+      "periodo": 2,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 2º ano; aulas/sem por série (1º/2º/3º): -/3/-; CH total do componente no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Silvicultura",
+      "periodo": 3,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 3º ano; aulas/sem por série (1º/2º/3º): -/-/3; CH total do componente no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Culturas Anuais",
+      "periodo": 3,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 3º ano; aulas/sem por série (1º/2º/3º): -/-/3; CH total do componente no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Mecanização Agrícola",
+      "periodo": 2,
+      "ch_total_horas": 67,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 2º ano; aulas/sem por série (1º/2º/3º): -/2/-; CH total do componente no curso: 67 h/r (80 h/a)"
+    },
+    {
+      "nome": "Irrigação e Drenagem",
+      "periodo": 2,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 2º ano; aulas/sem por série (1º/2º/3º): -/3/-; CH total do componente no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Construções e Instalações Rurais",
+      "periodo": 2,
+      "ch_total_horas": 67,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 2º ano; aulas/sem por série (1º/2º/3º): -/2/-; CH total do componente no curso: 67 h/r (80 h/a)"
+    },
+    {
+      "nome": "Topografia",
+      "periodo": 2,
+      "ch_total_horas": 67,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 2º ano; aulas/sem por série (1º/2º/3º): -/2/-; CH total do componente no curso: 67 h/r (80 h/a)"
+    },
+    {
+      "nome": "Zootecnia 1",
+      "periodo": 2,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 2º ano; aulas/sem por série (1º/2º/3º): -/3/-; CH total do componente no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Zootecnia 2",
+      "periodo": 3,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 3º ano; aulas/sem por série (1º/2º/3º): -/-/3; CH total do componente no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Zootecnia 3",
+      "periodo": 3,
+      "ch_total_horas": 100,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 3º ano; aulas/sem por série (1º/2º/3º): -/-/3; CH total do componente no curso: 100 h/r (120 h/a)"
+    },
+    {
+      "nome": "Produção Agroindustrial",
+      "periodo": 3,
+      "ch_total_horas": 67,
+      "ch_semanal": null,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 47,
+      "observacao": "anual seriado; série 3º ano; aulas/sem por série (1º/2º/3º): -/-/2; CH total do componente no curso: 67 h/r (80 h/a)"
+    },
+    {
+      "nome": "Estágio Curricular Supervisionado",
+      "periodo": null,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "estagio",
+      "pagina_pdf": 48,
+      "observacao": "200 h/r, período não indicado na matriz; CH total do curso com estágio: 4100 h/r"
+    }
+  ],
+  "notas_extracao": [
+    "Inconsistência no PDF: as linhas por série somam 35/44/42 aulas/sem (4840 h/a; 4034 h/r) enquanto o total impresso é 35/42/40 (4680 h/a; 3900 h/r). Valores por componente mantidos como impressos (conferidos na renderização da p. 47); totais impressos não reproduzidos.",
+    "Matriz da seção 2.8.4 é denominada 'MATRIZ CURRICULAR DO CURSO TÉCNICO EM AGROPECUÁRIA 2011.1' (Ano de Implantação da Matriz: 2011; matriz substituída: 2009), apesar de o PPC ser de 2020; extraída como consta no PDF.",
+    "A matriz traz CH total por componente no curso (h/a e h/r) e aulas/semana por série; não há CH anual declarada. Cada componente aparece uma vez, com periodo = primeira série em que consta; séries listadas em observacao.",
+    "Unidade: hora-aula de 50 min; colunas h/a e h/r presentes. ch_total_horas usa h/r. Totais do PDF: 4680 h/a e 3900 h/r; soma das linhas NÃO confere com total impresso (ver nota 1); estágio 200 h/r; CH total do curso 4100 h/r.",
+    "Língua Espanhola* (2º e 3º ano) é extracurricular e facultativa: incluída como tipo 'outro'.",
+    "Estágio Curricular Supervisionado (200 h/r) está na matriz sem série: periodo = null.",
+    "TCC e extensão não constam na matriz (menções apenas em texto/ementas, ignoradas). Ementas, referências e dependências foram ignoradas.",
+    "ch_semanal = null: a matriz declara apenas o total de aulas semanais por série (35/42/40 h/a), não por componente."
+  ]
+}

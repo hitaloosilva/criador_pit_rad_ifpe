@@ -1,0 +1,319 @@
+{
+  "ppc_id": "agroind-integrado-2016",
+  "curso_nome": "Técnico em Agroindústria Integrado ao Ensino Médio",
+  "curso_chave": "Técnico em Agroindústria Integrado ao Ensino Médio",
+  "campus": "Belo Jardim",
+  "resolucao": "Resolução nº 29 de 24 de janeiro de 2011 do CONSUP ad referendum - aprovação da matriz do Curso de Agroindústria",
+  "ano_aprovacao": 2016,
+  "fonte": "PPC-Agroindustria-Integrado_2016.pdf",
+  "semanas_letivas": 40,
+  "unidade_ch_pdf": "hora-relógio",
+  "componentes": [
+    {
+      "nome": "Língua Portuguesa",
+      "periodo": 1,
+      "ch_total_horas": 298.8,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; séries 1º a 3º ano; 360 h/a (total do componente no curso)"
+    },
+    {
+      "nome": "Informática",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": 1,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 1º ano; 40 h/a"
+    },
+    {
+      "nome": "Introdução à Metodologia Científica",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": 1,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 1º ano; 40 h/a"
+    },
+    {
+      "nome": "Arte",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 1º ano; 80 h/a"
+    },
+    {
+      "nome": "Língua Inglesa",
+      "periodo": 1,
+      "ch_total_horas": 199.2,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; séries 1º a 3º ano; 240 h/a (total do componente no curso)"
+    },
+    {
+      "nome": "Língua Espanhola (opcional)",
+      "periodo": 2,
+      "ch_total_horas": null,
+      "ch_semanal": 2,
+      "tipo": "optativo",
+      "pagina_pdf": 26,
+      "observacao": "anual; séries 2º ano e 3º ano; CH não informada (traço na matriz); optativo"
+    },
+    {
+      "nome": "Educação Física",
+      "periodo": 1,
+      "ch_total_horas": 199.2,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; séries 1º a 3º ano; 240 h/a (total do componente no curso)"
+    },
+    {
+      "nome": "Sociologia",
+      "periodo": 1,
+      "ch_total_horas": 199.2,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; séries 1º a 3º ano; 240 h/a (total do componente no curso)"
+    },
+    {
+      "nome": "Filosofia",
+      "periodo": 1,
+      "ch_total_horas": 199.2,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; séries 1º a 3º ano; 240 h/a (total do componente no curso)"
+    },
+    {
+      "nome": "Geografia",
+      "periodo": 1,
+      "ch_total_horas": 199.2,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; séries 1º a 3º ano; 240 h/a (total do componente no curso)"
+    },
+    {
+      "nome": "História",
+      "periodo": 1,
+      "ch_total_horas": 199.2,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; séries 1º a 3º ano; 240 h/a (total do componente no curso)"
+    },
+    {
+      "nome": "Ética Profissional",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 2º ano; 80 h/a"
+    },
+    {
+      "nome": "Gestão e Empreendimentos Agroindustriais",
+      "periodo": 3,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 3º ano; 80 h/a"
+    },
+    {
+      "nome": "Segurança do Trabalho",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": 1,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 1º ano; 40 h/a"
+    },
+    {
+      "nome": "Biologia",
+      "periodo": 1,
+      "ch_total_horas": 199.2,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; séries 1º a 3º ano; 240 h/a (total do componente no curso)"
+    },
+    {
+      "nome": "Química",
+      "periodo": 1,
+      "ch_total_horas": 199.2,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; séries 1º a 3º ano; 240 h/a (total do componente no curso)"
+    },
+    {
+      "nome": "Física",
+      "periodo": 1,
+      "ch_total_horas": 199.2,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; séries 1º a 3º ano; 240 h/a (total do componente no curso)"
+    },
+    {
+      "nome": "Matemática",
+      "periodo": 1,
+      "ch_total_horas": 298.8,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; séries 1º a 3º ano; 360 h/a (total do componente no curso)"
+    },
+    {
+      "nome": "Educação Ambiental e Resíduos Agroindustriais",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": 1,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 1º ano; 40 h/a"
+    },
+    {
+      "nome": "Química dos Alimentos",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 2º ano; 80 h/a"
+    },
+    {
+      "nome": "Microbiologia dos Alimentos",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 1º ano; 80 h/a"
+    },
+    {
+      "nome": "Nutrição",
+      "periodo": 1,
+      "ch_total_horas": 33.2,
+      "ch_semanal": 1,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 1º ano; 40 h/a"
+    },
+    {
+      "nome": "Análise Físico-Química de Alimentos",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 2º ano; 80 h/a"
+    },
+    {
+      "nome": "Análise Microbiológica de Alimentos",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 2º ano; 80 h/a"
+    },
+    {
+      "nome": "Análise Sensorial",
+      "periodo": 1,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 1º ano; 80 h/a"
+    },
+    {
+      "nome": "Segurança Alimentar",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 2º ano; 80 h/a"
+    },
+    {
+      "nome": "Conservação de Alimentos",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 2º ano; 80 h/a"
+    },
+    {
+      "nome": "Tecnologia no Processamento de Produtos Lácteos",
+      "periodo": 3,
+      "ch_total_horas": 166,
+      "ch_semanal": 5,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 3º ano; 200 h/a"
+    },
+    {
+      "nome": "Tecnologia no Processamento de Frutas e Hortaliças",
+      "periodo": 3,
+      "ch_total_horas": 99.6,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 3º ano; 120 h/a"
+    },
+    {
+      "nome": "Tecnologia no Processamento de Produtos Cárneos",
+      "periodo": 3,
+      "ch_total_horas": 99.6,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 3º ano; 120 h/a"
+    },
+    {
+      "nome": "Tecnologia no Processamento de Massas Alimentícias",
+      "periodo": 3,
+      "ch_total_horas": 99.6,
+      "ch_semanal": 3,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 3º ano; 120 h/a"
+    },
+    {
+      "nome": "Tecnologia no Processamento de Saneantes",
+      "periodo": 2,
+      "ch_total_horas": 66.4,
+      "ch_semanal": 2,
+      "tipo": "obrigatorio",
+      "pagina_pdf": 26,
+      "observacao": "anual; série 2º ano; 80 h/a"
+    },
+    {
+      "nome": "Estágio Curricular Supervisionado",
+      "periodo": null,
+      "ch_total_horas": 200,
+      "ch_semanal": null,
+      "tipo": "estagio",
+      "pagina_pdf": 26,
+      "observacao": "CH total do estágio (linha 'Estágio Curricular Supervisionado' da matriz); sem série indicada"
+    }
+  ],
+  "notas_extracao": [
+    "Matriz 7.4 (pág. 26) está em imagem (não extraível por texto); transcrita visualmente e conferida: soma h/a = 4.520, h/r = 3.751,6 e aulas/sem 35/38/40 batem com a matriz impressa (aulas/sem excluem a optativa).",
+    "Língua Espanhola (opcional): CH impressa como traço (-); ch_total_horas = null. Aulas/sem 2 em 2º e 3º ano.",
+    "Coluna 'periodo' = primeira série em que o componente aparece (1º, 2º ou 3º ano); o regime é anual seriado. Componentes presentes em várias séries têm CH total do curso (h/a) na observação.",
+    "ch_total_horas em hora-relógio (h/r) conforme coluna C.H h/r; h/a original na observação. ch_semanal = aulas por semana (h/a) quando constante entre séries, senão null.",
+    "Estágio Curricular Supervisionado (200 h/r) incluído com periodo null (não há série indicada). Não há TCC na matriz.",
+    "Resolução: 'III- Resolução nº 29 de 24 de janeiro de 2011 do CONSUP ad referendum - aprovação da matriz do Curso de Agroindústria' (seção 'VI – Resoluções de Aprovação da matriz', texto do PDF). Sumário menciona 'Subsequente' em título, provável erro de cópia.",
+    "Ano de implantação da matriz: 2012 (PPC 2016, item 25). ano_aprovacao=2016 conforme instrução. Ignorados: Planos de Ensino, Portaria de Nomeação, ementas, referências e dependências."
+  ]
+}

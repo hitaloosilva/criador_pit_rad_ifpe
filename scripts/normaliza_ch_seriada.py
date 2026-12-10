@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Normaliza PPCs integrados (anuais seriados) para uma linha por componente x série.
 
-Entrada: JSONs originais em .work/ppc_raw/ (ch_total_horas = CH total do componente no curso).
+Entrada: JSONs originais em scripts/dados_brutos/ (ch_total_horas = CH total do componente no curso).
 Saída: site/data/ppc/<id>.json com ch_total_horas = CH do componente na série (h/r),
 periodo = série (1, 2, 3) e ch_total_componente_curso preservado para conferência.
 
 Regras:
 - agro-integrado-2020: aulas/sem por série vêm da observação do PPC; a CH total do
   componente é dividida proporcionalmente às aulas de cada série (preserva o total impresso).
-- agroind-integrado-2016: aulas/sem por série transcritas da matriz 7.4 (pág. 26, imagem).
+- agroind-integrado-2016: aulas/sem por série transcritas da matriz 7.4 (pág. 26 do PDF, imagem).
   CH por série = aulas × 33,2 h/r (40 semanas × 50 min = 33,2 h/r por aula semanal),
   conferido contra os totais impressos.
 Estágio e componentes sem série permanecem como estão.
@@ -16,7 +16,7 @@ Estágio e componentes sem série permanecem como estão.
 import json, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-RAW = ROOT / ".work" / "ppc_raw"
+RAW = ROOT / "scripts" / "dados_brutos"
 OUT = ROOT / "site" / "data" / "ppc"
 
 # Transcrição da matriz 7.4 (agroindústria 2016): nome -> (aulas 1º, 2º, 3º)
@@ -110,14 +110,9 @@ def main():
     print("agroind-2016 aulas/sem por série (sem optativa):", s)
     d["componentes"] = comps
     d["notas_extracao"] = d.get("notas_extracao", []) + [
-        "NORMALIZADO: uma linha por componente x série. Aulas/sem por série transcritas da matriz 7.4 (pág. 26, imagem) e conferidas contra o total de aulas 35/38/40. CH por série = aulas × 33,2 h/r. ch_total_componente_curso guarda o total do curso."]
+        "NORMALIZADO: uma linha por componente x série. Aulas/sem por série transcritas da matriz 7.4 (pág. 26 do PDF, imagem) e conferidas contra o total de aulas 35/38/40. CH por série = aulas × 33,2 h/r. ch_total_componente_curso guarda o total do curso."]
     (OUT / "agroind-integrado-2016.json").write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # --- musica-2010: ano do documento e nota de resolução ---
-    m = OUT / "musica-2010.json"
-    dm = json.loads(m.read_text(encoding="utf-8"))
-    dm["ano_aprovacao"] = 2010
-    m.write_text(json.dumps(dm, ensure_ascii=False, indent=2), encoding="utf-8")
     print("ok")
 
 if __name__ == "__main__":

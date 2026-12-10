@@ -1,0 +1,14 @@
+{
+  "name": "pit-rad-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Teste de ponta a ponta: importa o PIT .xlsx no site compilado",
+  "scripts": {
+    "editar": "node editar.js",
+    "horario": "node horario.js",
+    "test": "node editar.js && node horario.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}
