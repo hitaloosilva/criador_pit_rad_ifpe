@@ -16,7 +16,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 40; créditos: 2; pré-requisito: Não há"
+      "observacao": "h/a: 40; créditos: 2; pré-requisito: Não há",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Ética, Normas e Postura Profissional",
@@ -25,7 +26,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 40; créditos: 2; pré-requisito: Não há"
+      "observacao": "h/a: 40; créditos: 2; pré-requisito: Não há",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Matemática Discreta",
@@ -34,7 +36,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: Não há"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: Não há",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Sistemas Digitais",
@@ -43,7 +46,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: Não há"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: Não há",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Introdução à Programação",
@@ -52,7 +56,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 120; créditos: 6; pré-requisito: Não há"
+      "observacao": "h/a: 120; créditos: 6; pré-requisito: Não há",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Comunicação e Expressão",
@@ -61,7 +66,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: Não há"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: Não há",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Introdução à Engenharia de Software",
@@ -70,7 +76,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: Não há"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: Não há",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Língua Inglesa II",
@@ -79,7 +86,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 40; créditos: 2; pré-requisito: IT1"
+      "observacao": "h/a: 40; créditos: 2; pré-requisito: IT1",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Cálculo Aplicado à Informática",
@@ -88,7 +96,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 120; créditos: 6; pré-requisito: MTD"
+      "observacao": "h/a: 120; créditos: 6; pré-requisito: MTD",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Algoritmos e Estrutura de Dados",
@@ -97,7 +106,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 120; créditos: 6; pré-requisito: INP"
+      "observacao": "h/a: 120; créditos: 6; pré-requisito: INP",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Processo de Software",
@@ -106,7 +116,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: IES"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: IES",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Introdução a Geometria Analítica e Álgebra Linear",
@@ -115,7 +126,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 120; créditos: 6; pré-requisito: MTD"
+      "observacao": "h/a: 120; créditos: 6; pré-requisito: MTD",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Organização e Arquitetura de Computadores",
@@ -124,7 +136,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: SID"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: SID",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Língua Inglesa III",
@@ -133,7 +146,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 40; créditos: 2; pré-requisito: IT2"
+      "observacao": "h/a: 40; créditos: 2; pré-requisito: IT2",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Programação Orientada a Objetos",
@@ -142,7 +156,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 120; créditos: 6; pré-requisito: AED"
+      "observacao": "h/a: 120; créditos: 6; pré-requisito: AED",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Estatística e Probabilidade Aplicada",
@@ -151,7 +166,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: CAI"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: CAI",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Sistemas Operacionais",
@@ -160,7 +176,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: OAC"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: OAC",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Banco de Dados I",
@@ -169,7 +186,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: MTD"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: MTD",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Engenharia de Requisitos",
@@ -178,7 +196,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRS"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRS",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Metodologia Científica",
@@ -187,7 +206,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 1,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: Não há"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: Não há",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Língua Inglesa IV",
@@ -196,7 +216,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 40; créditos: 2; pré-requisito: IT3"
+      "observacao": "h/a: 40; créditos: 2; pré-requisito: IT3",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Redes de Computadores I",
@@ -205,7 +226,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: SOP"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: SOP",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Desenvolvimento WEB",
@@ -214,7 +236,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 120; créditos: 6; pré-requisito: AED"
+      "observacao": "h/a: 120; créditos: 6; pré-requisito: AED",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Economia para Engenharia de Software",
@@ -223,7 +246,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: ENR"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: ENR",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Projeto de Software",
@@ -232,7 +256,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRS"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRS",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Interação Humano Computador",
@@ -241,7 +266,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: COE"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: COE",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Banco de Dados II",
@@ -250,7 +276,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: BD1"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: BD1",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Língua Inglesa V",
@@ -259,7 +286,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 40; créditos: 2; pré-requisito: IT4"
+      "observacao": "h/a: 40; créditos: 2; pré-requisito: IT4",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Redes de Computadores II",
@@ -268,7 +296,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: RC1"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: RC1",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Gerência de Projetos de Software",
@@ -277,7 +306,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PJS"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PJS",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Modelagem de Processos de Negócios",
@@ -286,7 +316,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: EES"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: EES",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Arquitetura de Software",
@@ -295,7 +326,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PJS"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PJS",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Programação para Dispositivos Móveis",
@@ -304,7 +336,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 120; créditos: 6; pré-requisito: POO"
+      "observacao": "h/a: 120; créditos: 6; pré-requisito: POO",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Padrões de Projeto de Software OO",
@@ -313,7 +346,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PJS"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PJS",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Língua Inglesa VI",
@@ -322,7 +356,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 40; créditos: 2; pré-requisito: IT5"
+      "observacao": "h/a: 40; créditos: 2; pré-requisito: IT5",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Verificação e Validação de Software",
@@ -331,7 +366,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 120; créditos: 6; pré-requisito: GPS"
+      "observacao": "h/a: 120; créditos: 6; pré-requisito: GPS",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Gerência de Configuração e Mudança",
@@ -340,7 +376,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: GPS"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: GPS",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Projeto Integrador",
@@ -349,7 +386,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 120; créditos: 6; pré-requisito: PJS"
+      "observacao": "h/a: 120; créditos: 6; pré-requisito: PJS",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Qualidade de Software",
@@ -358,7 +396,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: GPS"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: GPS",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Sistemas Pararelos e Distribuídos",
@@ -367,7 +406,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PJS"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PJS",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Metodologia da Pesquisa I",
@@ -376,7 +416,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 120; créditos: 6; pré-requisito: PRI"
+      "observacao": "h/a: 120; créditos: 6; pré-requisito: PRI",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Empreendedorismo e Inovação",
@@ -385,7 +426,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: Não há"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: Não há",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Segurança e Auditoria de Sistemas",
@@ -394,7 +436,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: SPD"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: SPD",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Engenharia de Software Educacional",
@@ -403,25 +446,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: IES"
-    },
-    {
-      "nome": "Optativa",
-      "periodo": 7,
-      "ch_total_horas": 60,
-      "ch_semanal": null,
-      "tipo": "optativo",
-      "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI"
-    },
-    {
-      "nome": "Optativa",
-      "periodo": 7,
-      "ch_total_horas": 60,
-      "ch_semanal": null,
-      "tipo": "optativo",
-      "pagina_pdf": 2,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: IES",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Metodologia da Pesquisa II",
@@ -430,7 +456,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: TC1"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: TC1",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Eng. de Software para Desenvolvimento de Jogos",
@@ -439,7 +466,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: IES"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: IES",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Introdução aos Sistemas Inteligentes",
@@ -448,25 +476,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI"
-    },
-    {
-      "nome": "Optativa",
-      "periodo": 8,
-      "ch_total_horas": 60,
-      "ch_semanal": null,
-      "tipo": "optativo",
-      "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI"
-    },
-    {
-      "nome": "Optativa",
-      "periodo": 8,
-      "ch_total_horas": 60,
-      "ch_semanal": null,
-      "tipo": "optativo",
-      "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Libras",
@@ -475,7 +486,8 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Tópicos Avançados em Programação I",
@@ -484,7 +496,8 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Tópicos Avançados em Programação II",
@@ -493,7 +506,8 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Tópicos Avançados em Banco de Dados I",
@@ -502,7 +516,8 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Tópicos Avançados em Banco de Dados II",
@@ -511,7 +526,8 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Tópicos Avançados em Redes de Computadores I",
@@ -520,7 +536,8 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Tópicos Avançados em Redes de Computadores II",
@@ -529,7 +546,8 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Tópicos Avançados em IHC I",
@@ -538,7 +556,8 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Tópicos Avançados em IHC II",
@@ -547,7 +566,8 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 3,
-      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído"
+      "observacao": "h/a: 80; créditos: 4; pré-requisito: PRI; catálogo de optativas (Quadro 11), sem período atribuído",
+      "ch_extensao": 0.0
     }
   ],
   "notas_extracao": [
@@ -559,5 +579,6 @@
     "Ambiguidade: a integralização exige no mínimo 5 componentes optativos, mas a matriz tem 4 vagas 'Optativa' (240 h/r). Não foi possível resolver na fonte.",
     "Pré-requisitos são siglas (IT1…IT5, MTD, INP, IES, SID, AED, CAI, OAC, PRS, SOP, ENR, COE, BD1, RC1, PJS, EES, POO, GPS, PRI, SPD, TC1) sem legenda na fonte; mantidos como grafados. 'Não há' é texto literal do quadro.",
     "Resolução não identificada na fonte (campo mantido conforme o pedido). Não há tipo estágio, TCC ou extensão identificado como linha própria; 'Metodologia da Pesquisa I/II' e 'Projeto Integrador' foram classificados como obrigatorio. Sem ch_semanal na fonte (null). Página PDF: p.1 (quadros 2-4), p.2 (5-8), p.3 (9, 10, 11)."
-  ]
+  ],
+  "minutos_hora_aula": 45
 }

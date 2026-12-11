@@ -73,17 +73,28 @@
       apoio: s(p.apoio, 'chSemanal'), pesquisa: s(p.pesquisa, 'chSemanal'),
       extensao: s(p.extensao, 'chSemanal'), adm: s(p.adm, 'chSemanal')
     };
+    t.extensaoAulas = p.aulas.reduce((x, a) => x + num(a.chExtensao), 0);
     t.total = t.aulas + t.prep + t.apoio + t.pesquisa + t.extensao + t.adm;
     return t;
   }
   function regimeTotal(reg) { return reg === '20h' ? 20 : 40; }
   function ppcList() { return Object.keys(PPC).map((k) => PPC[k]).sort((a, b) => a.curso_nome.localeCompare(b.curso_nome) || b.ano_aprovacao - a.ano_aprovacao); }
   function ppcPorId(id) { return PPC[id]; }
-  function chSemanalPadrao(comp, ppc) {
-    const anual = /anual/i.test(comp.observacao || '');
-    const w = anual ? 40 : (ppc.semanas_letivas || 20);
-    return r2(num(comp.ch_total_horas) / w);
+  // Semanas letivas do componente: anual (seriado) = 40; semestral = semanas declaradas no PPC (padrão 20)
+  function semanasDe(comp, ppc) {
+    return /anual/i.test(comp.observacao || '') ? 40 : (ppc.semanas_letivas || 20);
   }
+  // Converte a CH do PPC (hora-relógio) em valores semanais e em aulas, usando a minutagem da hora-aula do curso
+  function autoCH(comp, ppc) {
+    const w = semanasDe(comp, ppc);
+    const min = ppc.minutos_hora_aula || 60;
+    const chTotal = num(comp.ch_total_horas);
+    const chSemanal = r2(chTotal / w);
+    const chExt = r2(num(comp.ch_extensao) / w);
+    const aulas = r2(chSemanal * 60 / min);
+    return { chTotal: chTotal, chSemanal: chSemanal, chPrep: chSemanal, chExtensao: chExt, aulas: aulas, minutos: min };
+  }
+  function chSemanalPadrao(comp, ppc) { return autoCH(comp, ppc).chSemanal; }
 
   function grupoSugerido(p) {
     if (p.funcaoReitoria) return 'VI';
@@ -116,9 +127,15 @@
       else add('ok', `C.H. de aulas ${fmt(T.aulas)} h/sem dentro da faixa ${l.min}–${l.max} h/sem (grupo ${p.grupo}, ${p.regime}).`);
     }
     if (Math.abs(T.prep - T.aulas) > 0.01) add('alerta', `Preparação de aulas (${fmt(T.prep)}) difere das aulas (${fmt(T.aulas)}). Art. 4º §1º exige 1 h de preparação para cada hora de aula.`);
+    // optativas: o nome genérico "Optativa" não pode repetir no mesmo período
+    const optPorPeriodo = {};
+    p.aulas.forEach((a) => { if (/^optativa\b/i.test(String(a.componente || '').trim())) { const k = String(a.periodo || '-'); optPorPeriodo[k] = (optPorPeriodo[k] || 0) + 1; } });
+    Object.keys(optPorPeriodo).forEach((k) => { if (optPorPeriodo[k] > 1) add('erro', `Há ${optPorPeriodo[k]} disciplinas "Optativa" no mesmo período (${k}). Escolha o componente nomeado do catálogo.`); });
     // componentes repetidos
     const vistos = {};
     p.aulas.forEach((a) => { const k = a.ppcId + '|' + nt(a.componente) + '|' + a.periodo; if (vistos[k]) add('alerta', `Componente repetido: ${a.componente}.`); vistos[k] = 1; });
+    // extensão curricularizada já está dentro das aulas (não somar de novo)
+    if (T.extensaoAulas > 0) add('info', `Extensão curricularizada nas aulas: ${fmt(T.extensaoAulas)} h/sem (já incluída na C.H. das aulas; não somar em Extensão).`);
     // total do PIT
     const total = regimeTotal(p.regime);
     if (Math.abs(T.total - total) > 0.01) add(T.total > total ? 'erro' : 'alerta', `Total do PIT ${fmt(T.total)} h/sem; o regime ${p.regime} exige ${total} h/sem (Art. 19 §1º).`);
@@ -336,6 +353,7 @@
           <button data-act="copiar" data-id="${p.id}" title="Gera um PIT novo com base neste">Novo PIT a partir deste</button>
           <button data-act="radAbrir" data-id="${p.id}">RAD</button>
           <button data-act="xlsx" data-id="${p.id}">Exportar .xlsx</button>
+          <button data-act="texto" data-id="${p.id}" title="Texto para colar no SEI">Texto (SEI)</button>
           <button class="perigo" data-act="excluir" data-id="${p.id}">Excluir</button>
         </div></div>`;
     }).join('') + '</div></section>';
@@ -368,7 +386,7 @@
 
     // aulas
     html += `<section class="bloco"><h2>Aulas (componentes curriculares dos PPCs)</h2>
-      <table><thead><tr><th>Curso / PPC (ano de aprovação)</th><th>Componente</th><th>Período</th><th>CH total (h)</th><th>CH semanal</th><th>Preparação</th><th></th></tr></thead><tbody>`;
+      <table><thead><tr><th>Curso / PPC (ano de aprovação)</th><th>Componente</th><th>Período</th><th>CH total (h-relógio)</th><th>CH semanal (h-relógio)</th><th>Preparação</th><th>Extensão</th><th></th></tr></thead><tbody>`;
     p.aulas.forEach((a, i) => { html += aulaRow(a, i); });
     html += `</tbody></table>
       <div style="margin-top:6px"><button data-act="addAula">+ Aula</button></div></section>`;
@@ -399,13 +417,21 @@
     return html;
   }
 
+  // Preenche a aula com os valores do PPC (horas do componente, aulas/semana e extensão)
+  function aplicaComponente(a, c, pp) {
+    const v = autoCH(c, pp);
+    a.componente = c.nome; a.periodo = c.periodo == null ? '' : c.periodo; a.tipo = c.tipo;
+    a.chTotal = v.chTotal; a.chSemanal = v.chSemanal; a.chPrep = v.chPrep; a.chExtensao = v.chExtensao;
+    a.aulasSemana = v.aulas; a.minutosHoraAula = v.minutos; a.curso = pp.curso_nome; a.anoPPC = pp.ano_aprovacao;
+  }
+
   function aulaRow(a, i) {
     const ppcSel = ppcList().map((pp) => `<option value="${pp.ppc_id}" ${a.ppcId === pp.ppc_id ? 'selected' : ''}>${esc(pp.curso_nome)} — ${pp.ano_aprovacao} (${esc(pp.resolucao)})</option>`).join('');
     let compSel = '';
     const pp = ppcPorId(a.ppcId);
     if (pp) {
       compSel = `<select data-lista="aulas" data-i="${i}" data-f="componente" data-act="setComp">` +
-        pp.componentes.map((c) => `<option value="${esc(c.nome)}" data-periodo="${esc(c.periodo)}" ${nt(a.componente) === nt(c.nome) && String(a.periodo) === String(c.periodo) ? 'selected' : ''}>${esc(c.nome)} (${c.periodo}º)</option>`).join('') + '</select>';
+        pp.componentes.map((c) => `<option value="${esc(c.nome)}" data-periodo="${esc(c.periodo == null ? '' : c.periodo)}" ${nt(a.componente) === nt(c.nome) && String(a.periodo == null ? '' : a.periodo) === String(c.periodo == null ? '' : c.periodo) ? 'selected' : ''}>${esc(c.nome)}${c.periodo == null ? ' (optativo)' : ' (' + c.periodo + 'º)'}</option>`).join('') + '</select>';
     } else {
       compSel = `<input data-lista="aulas" data-i="${i}" data-f="componente" value="${esc(a.componente)}" placeholder="componente">`;
     }
@@ -413,10 +439,12 @@
       <td><select data-lista="aulas" data-i="${i}" data-f="ppcId" data-act="setPpc"><option value="">— PPC —</option>${ppcSel}</select>
           <div class="pequeno">${esc(a.curso || '')}</div></td>
       <td>${compSel}</td>
-      <td>${esc(a.periodo || '')}</td>
+      <td>${a.periodo === '' || a.periodo == null ? 'optativo' : esc(a.periodo) + 'º'}</td>
       <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chTotal" data-num="1" value="${a.chTotal ? fmt(a.chTotal) : ''}"></td>
-      <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(a.chSemanal)}"></td>
+      <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(a.chSemanal)}">
+          <div class="pequeno">${a.aulasSemana != null ? fmt(a.aulasSemana) + ' aula(s)/sem de ' + (a.minutosHoraAula || '?') + ' min' : 'hora-relógio/sem'}</div></td>
       <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chPrep" data-num="1" value="${fmt(a.chPrep)}"></td>
+      <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chExtensao" data-num="1" value="${fmt(a.chExtensao || 0)}"><div class="pequeno">ext. h/sem</div></td>
       <td><button class="perigo" data-act="del" data-lista="aulas" data-i="${i}">×</button></td></tr>`;
   }
 
@@ -488,7 +516,7 @@
       ${(p.naoPrevistas || []).map((x, i) => `<tr><td><input data-np="${i}" data-f="descricao" value="${esc(x.descricao)}" style="width:100%"></td><td><input class="num" data-np="${i}" data-f="chSemanal" value="${fmt(x.chSemanal)}"></td><td><input data-np="${i}" data-f="comprovacao" value="${esc(x.comprovacao || '')}"></td><td><button class="perigo" data-act="delNP" data-i="${i}">×</button></td></tr>`).join('')}
       </tbody></table><button data-act="addNP">+ Atividade não prevista</button></section>`;
     h += `<section class="bloco"><h2>Complemento / observações</h2><textarea data-k="observacoes">${esc(p.observacoes)}</textarea>
-      <div class="nao-imprimir" style="margin-top:8px"><button class="primario" data-act="print">Imprimir / salvar em PDF</button> <button data-act="xlsx" data-id="${p.id}">Exportar .xlsx</button></div></section>`;
+      <div class="nao-imprimir" style="margin-top:8px"><button class="primario" data-act="print">Imprimir / salvar em PDF</button> <button data-act="xlsx" data-id="${p.id}">Exportar .xlsx</button> <button data-act="texto" data-id="${p.id}">Texto para o SEI (.txt)</button></div></section>`;
     return h;
   }
 
@@ -568,6 +596,7 @@
       else if (act === 'xlsx') { cur = b.dataset.id || cur; save(); exportXlsx(db.pits[cur]); }
       else if (act === 'go') go(b.dataset.view);
       else if (act === 'print') window.print();
+      else if (act === 'texto') { cur = b.dataset.id || cur; save(); exportTexto(db.pits[cur]); }
       else if (act === 'exportJson') exportJson();
       else if (act === 'add' && p) { const l = b.dataset.lista; const novo = l === 'aulas' ? { id: uid(), ppcId: '', curso: '', componente: '', periodo: '', chTotal: 0, chSemanal: 0, chPrep: 0 } : l === 'apoio' ? { id: uid(), atividadeId: '', atividade: '', local: '', portaria: '', chSemanal: 0, nEstudantes: 0 } : { id: uid(), atividadeId: '', atividade: '', portaria: '', inicio: '', fim: '', chSemanal: 0, status: '', relato: '' }; if (l === 'pesquisa' || l === 'extensao') novo.atividade = ''; p[l].push(novo); save(); render(); }
       else if (act === 'addAula' && p) { p.aulas.push({ id: uid(), ppcId: '', curso: '', componente: '', periodo: '', chTotal: 0, chSemanal: 0, chPrep: 0 }); save(); render(); }
@@ -594,12 +623,14 @@
 
       if (t.dataset.act === 'setPpc') { // troca PPC: limpa componente
         const a = p.aulas[+t.dataset.i]; a.ppcId = t.value; const pp = ppcPorId(t.value);
-        if (pp) { a.curso = pp.curso_nome; const c = pp.componentes[0]; if (c) { a.componente = c.nome; a.periodo = c.periodo; a.chTotal = c.ch_total_horas; a.chSemanal = chSemanalPadrao(c, pp); a.chPrep = a.chSemanal; } }
+        if (pp) { a.curso = pp.curso_nome; const c = pp.componentes[0]; if (c) aplicaComponente(a, c, pp); }
         save(); render(); return;
       }
       if (t.dataset.act === 'setComp') {
-        const a = p.aulas[+t.dataset.i]; const pp = ppcPorId(a.ppcId); const c = pp.componentes.find((x) => x.nome === t.value);
-        if (c) { a.componente = c.nome; a.periodo = c.periodo; a.chTotal = c.ch_total_horas; a.chSemanal = chSemanalPadrao(c, pp); a.chPrep = a.chSemanal; }
+        const a = p.aulas[+t.dataset.i]; const pp = ppcPorId(a.ppcId);
+        const opt = t.selectedOptions[0];
+        const c = pp.componentes.find((x) => x.nome === t.value && String(x.periodo == null ? '' : x.periodo) === String(opt.dataset.periodo));
+        if (c) aplicaComponente(a, c, pp);
         save(); render(); return;
       }
       if (t.dataset.act === 'setCat') {
@@ -658,6 +689,59 @@
     const fr = new FileReader();
     fr.onload = () => { try { const d = JSON.parse(fr.result); if (!d.pits) throw new Error('formato'); db = Object.assign({ portarias: [] }, d); save(); msgGlobal = 'Backup restaurado.'; go('inicio'); } catch (e) { alert('Backup inválido.'); } };
     fr.readAsText(file);
+  }
+
+  // Texto simples (UTF-8) do PIT e do RAD, para colar no editor do SEI ou anexar como .txt
+  function textoPitRad(p) {
+    const T = ch(p);
+    const L = [];
+    const nome = (x) => (CATID[x.atividadeId] || {}).nome || x.atividade || x.componente || '';
+    const reg = p.regime === 'DE' ? '40h DE' : p.regime;
+    L.push('PLANO INDIVIDUAL DE TRABALHO E RELATÓRIO DE ATIVIDADES DESENVOLVIDAS');
+    L.push(`Semestre: ${p.semestre || ''}`);
+    L.push(`Campus: ${p.campus || ''}    Coordenação: ${p.coordenacao || ''}`);
+    L.push(`Professor(a): ${p.professor || ''}`);
+    L.push(`Regime de trabalho: ${reg}    Grupo: ${p.grupo}`);
+    L.push('');
+    L.push('1. AULAS (C.H. em horas-relógio por semana)');
+    p.aulas.forEach((a) => L.push(`- ${a.componente} (${a.curso || ''}${a.periodo !== '' && a.periodo != null ? ', ' + a.periodo + 'º período' : ', optativo'}): ${fmt(a.chSemanal)} h/sem; preparação ${fmt(a.chPrep)} h/sem${a.chExtensao ? '; extensão ' + fmt(a.chExtensao) + ' h/sem' : ''}`));
+    L.push(`Subtotal aulas: ${fmt(T.aulas)} h/sem    Preparação: ${fmt(T.prep)} h/sem`);
+    L.push('');
+    L.push('2. ATIVIDADES DE APOIO AO ENSINO');
+    p.apoio.forEach((x) => L.push(`- ${nome(x)} (${x.local || x.portaria || 's/ portaria'}): ${fmt(x.chSemanal)} h/sem`));
+    L.push(`Subtotal: ${fmt(T.apoio)} h/sem`);
+    L.push('');
+    L.push('3. ATIVIDADES DE PESQUISA E INOVAÇÃO');
+    p.pesquisa.forEach((x) => L.push(`- ${nome(x)}: ${fmt(x.chSemanal)} h/sem${x.inicio ? ' (' + dataBR(x.inicio) + ' a ' + dataBR(x.fim) + ')' : ''}`));
+    L.push(`Subtotal: ${fmt(T.pesquisa)} h/sem`);
+    L.push('');
+    L.push('4. ATIVIDADES DE EXTENSÃO');
+    p.extensao.forEach((x) => L.push(`- ${x.atividade || nome(x)} (${x.tipoParticipacao || ''}): ${fmt(x.chSemanal)} h/sem${x.inicio ? ' (' + dataBR(x.inicio) + ' a ' + dataBR(x.fim) + ')' : ''}`));
+    L.push(`Subtotal: ${fmt(T.extensao)} h/sem`);
+    L.push('');
+    L.push('5. ATIVIDADES ADMINISTRATIVO-PEDAGÓGICAS');
+    p.adm.forEach((x) => L.push(`- ${nome(x)} (Portaria: ${x.portaria || 's/ portaria'}): ${fmt(x.chSemanal)} h/sem${x.inicio ? ' (' + dataBR(x.inicio) + ' a ' + dataBR(x.fim) + ')' : ''}`));
+    L.push(`Subtotal: ${fmt(T.adm)} h/sem`);
+    L.push('');
+    L.push(`TOTAL: ${fmt(T.total)} h/sem (regime ${reg})`);
+    L.push('');
+    L.push('RELATO DAS ATIVIDADES (RAD)');
+    const rad = p.rad || {};
+    const relato = (k) => (rad[k] && rad[k].relato) ? rad[k].relato : '—';
+    const status = (k) => (rad[k] && rad[k].status) ? ' [' + rad[k].status + ']' : '';
+    p.aulas.forEach((a) => L.push(`- Ensino: ${a.componente}${status('aula:' + a.id)}: ${relato('aula:' + a.id)}`));
+    [['apoio', p.apoio], ['pesquisa', p.pesquisa], ['extensao', p.extensao], ['adm', p.adm]].forEach(([k, lista]) => lista.forEach((x) => L.push(`- ${nome(x)}${status(k + ':' + x.id)}: ${relato(k + ':' + x.id)}`)));
+    (p.naoPrevistas || []).forEach((x) => L.push(`- Não prevista no PIT: ${x.descricao} (${fmt(x.chSemanal)} h/sem). Comprovação: ${x.comprovacao || '—'}`));
+    L.push('');
+    L.push('OBSERVAÇÕES');
+    L.push(p.observacoes || '—');
+    L.push('');
+    L.push('Documento gerado pela aplicação PIT e RAD (Res. CONSUP/IFPE nº 8/2020).');
+    return L.join('\n');
+  }
+  function exportTexto(p) {
+    if (!p) return;
+    baixar(new Blob([textoPitRad(p)], { type: 'text/plain;charset=utf-8' }), `PIT-RAD_${(p.professor || 'docente').replace(/\s+/g, '_')}_${p.semestre || ''}.txt`);
   }
 
   function exportJson() {

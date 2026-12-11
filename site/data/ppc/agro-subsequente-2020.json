@@ -16,7 +16,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 1; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+      "observacao": "semestral (20 semanas); período 1; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Informática",
@@ -25,7 +26,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 1; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+      "observacao": "semestral (20 semanas); período 1; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Introd. à Metodologia Científica",
@@ -34,7 +36,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 2; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+      "observacao": "semestral (20 semanas); período 2; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Sociologia Rural",
@@ -43,7 +46,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 4; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+      "observacao": "semestral (20 semanas); período 4; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Gestão do Negócio Agrícola",
@@ -52,7 +56,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 3; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+      "observacao": "semestral (20 semanas); período 3; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Segurança do Trabalho",
@@ -61,7 +66,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 1; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+      "observacao": "semestral (20 semanas); período 1; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Agroecologia",
@@ -70,7 +76,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 4; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+      "observacao": "semestral (20 semanas); período 4; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Introdução à Agricultura",
@@ -79,7 +86,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 1; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+      "observacao": "semestral (20 semanas); período 1; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Matemática",
@@ -88,7 +96,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 1; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+      "observacao": "semestral (20 semanas); período 1; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Introdução à Zootecnia",
@@ -97,7 +106,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 1; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+      "observacao": "semestral (20 semanas); período 1; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Olericultura",
@@ -106,7 +116,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 2; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)"
+      "observacao": "semestral (20 semanas); período 2; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Fruticultura",
@@ -115,7 +126,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 4; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+      "observacao": "semestral (20 semanas); período 4; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Silvicultura",
@@ -124,7 +136,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 4; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+      "observacao": "semestral (20 semanas); período 4; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Culturas Anuais",
@@ -133,7 +146,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 3; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)"
+      "observacao": "semestral (20 semanas); período 3; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Mecanização Agrícola",
@@ -142,7 +156,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 1; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+      "observacao": "semestral (20 semanas); período 1; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Irrigação e Drenagem",
@@ -151,7 +166,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 3; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+      "observacao": "semestral (20 semanas); período 3; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Construções e Instalações Rurais",
@@ -160,7 +176,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 2; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+      "observacao": "semestral (20 semanas); período 2; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Topografia",
@@ -169,7 +186,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 2; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)"
+      "observacao": "semestral (20 semanas); período 2; 4 aulas/sem; CH total no curso: 66.7 h/r (80 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Zootecnia 1",
@@ -178,7 +196,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 2; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)"
+      "observacao": "semestral (20 semanas); período 2; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Zootecnia 2",
@@ -187,7 +206,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 3; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)"
+      "observacao": "semestral (20 semanas); período 3; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Zootecnia 3",
@@ -196,7 +216,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 4; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)"
+      "observacao": "semestral (20 semanas); período 4; 6 aulas/sem; CH total no curso: 100 h/r (120 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Produção Agroindustrial",
@@ -205,7 +226,8 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 36,
-      "observacao": "semestral (20 semanas); período 4; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)"
+      "observacao": "semestral (20 semanas); período 4; 2 aulas/sem; CH total no curso: 33.3 h/r (40 h/a)",
+      "ch_extensao": 0.0
     },
     {
       "nome": "Estágio Curricular Supervisionado",
@@ -214,7 +236,8 @@
       "ch_semanal": null,
       "tipo": "estagio",
       "pagina_pdf": 36,
-      "observacao": "200 h/r, fora dos períodos; período não indicado na matriz; CH total do curso com estágio: 1500 h/r"
+      "observacao": "200 h/r, fora dos períodos; período não indicado na matriz; CH total do curso com estágio: 1500 h/r",
+      "ch_extensao": 0.0
     }
   ],
   "notas_extracao": [
@@ -224,5 +247,6 @@
     "A linha 'CARGA HORÁRIA SEMANAL (h/a)' (400/400/400/360) é a CH total por período (20 aulas × 20 semanas), não semanal; ch_semanal = null, aulas/sem em observacao.",
     "Estágio Curricular Supervisionado (200 h/r) está fora dos períodos: periodo = null.",
     "TCC e extensão não constam na matriz. Ementas, referências, dependências e texto metodológico foram ignorados."
-  ]
+  ],
+  "minutos_hora_aula": 50
 }

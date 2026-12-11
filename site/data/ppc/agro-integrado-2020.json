@@ -17,7 +17,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 300 h/r",
-      "ch_total_componente_curso": 300
+      "ch_total_componente_curso": 300,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Língua Portuguesa",
@@ -27,7 +28,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 300 h/r",
-      "ch_total_componente_curso": 300
+      "ch_total_componente_curso": 300,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Língua Portuguesa",
@@ -37,7 +39,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 300 h/r",
-      "ch_total_componente_curso": 300
+      "ch_total_componente_curso": 300,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Informática",
@@ -47,7 +50,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 1 aula(s)/sem (h/a); CH total do componente no curso: 33 h/r",
-      "ch_total_componente_curso": 33
+      "ch_total_componente_curso": 33,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Introdução à Metodologia Científica",
@@ -57,7 +61,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 1 aula(s)/sem (h/a); CH total do componente no curso: 33 h/r",
-      "ch_total_componente_curso": 33
+      "ch_total_componente_curso": 33,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Arte",
@@ -67,7 +72,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 67 h/r",
-      "ch_total_componente_curso": 67
+      "ch_total_componente_curso": 67,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Língua Inglesa",
@@ -77,7 +83,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Língua Inglesa",
@@ -87,7 +94,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Língua Inglesa",
@@ -97,7 +105,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Língua Espanhola*",
@@ -107,7 +116,8 @@
       "tipo": "outro",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 133 h/r",
-      "ch_total_componente_curso": 133
+      "ch_total_componente_curso": 133,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Língua Espanhola*",
@@ -117,7 +127,8 @@
       "tipo": "outro",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 133 h/r",
-      "ch_total_componente_curso": 133
+      "ch_total_componente_curso": 133,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Educação Física",
@@ -127,7 +138,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Educação Física",
@@ -137,7 +149,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Educação Física",
@@ -147,7 +160,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Sociologia",
@@ -157,7 +171,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Sociologia",
@@ -167,7 +182,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Sociologia",
@@ -177,7 +193,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Filosofia",
@@ -187,7 +204,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Filosofia",
@@ -197,7 +215,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Filosofia",
@@ -207,7 +226,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Geografia",
@@ -217,7 +237,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Geografia",
@@ -227,7 +248,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Geografia",
@@ -237,7 +259,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "História",
@@ -247,7 +270,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "História",
@@ -257,7 +281,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "História",
@@ -267,7 +292,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Gestão do Negócio Agrícola",
@@ -277,7 +303,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 67 h/r",
-      "ch_total_componente_curso": 67
+      "ch_total_componente_curso": 67,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Segurança do Trabalho",
@@ -287,7 +314,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 1 aula(s)/sem (h/a); CH total do componente no curso: 33 h/r",
-      "ch_total_componente_curso": 33
+      "ch_total_componente_curso": 33,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Biologia",
@@ -297,7 +325,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Biologia",
@@ -307,7 +336,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Biologia",
@@ -317,7 +347,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Química",
@@ -327,7 +358,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Química",
@@ -337,7 +369,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Química",
@@ -347,7 +380,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Física",
@@ -357,7 +391,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Física",
@@ -367,7 +402,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Física",
@@ -377,7 +413,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 200 h/r",
-      "ch_total_componente_curso": 200
+      "ch_total_componente_curso": 200,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Agroecologia",
@@ -387,7 +424,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 300 h/r",
-      "ch_total_componente_curso": 300
+      "ch_total_componente_curso": 300,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Agroecologia",
@@ -397,7 +435,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 300 h/r",
-      "ch_total_componente_curso": 300
+      "ch_total_componente_curso": 300,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Agroecologia",
@@ -407,7 +446,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 300 h/r",
-      "ch_total_componente_curso": 300
+      "ch_total_componente_curso": 300,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Introdução à Agricultura",
@@ -417,7 +457,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 100 h/r",
-      "ch_total_componente_curso": 100
+      "ch_total_componente_curso": 100,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Matemática",
@@ -427,7 +468,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 67 h/r",
-      "ch_total_componente_curso": 67
+      "ch_total_componente_curso": 67,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Introdução à Zootecnia",
@@ -437,7 +479,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 1º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 100 h/r",
-      "ch_total_componente_curso": 100
+      "ch_total_componente_curso": 100,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Olericultura",
@@ -447,7 +490,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 1 aula(s)/sem (h/a); CH total do componente no curso: 33 h/r",
-      "ch_total_componente_curso": 33
+      "ch_total_componente_curso": 33,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Fruticultura",
@@ -457,7 +501,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 100 h/r",
-      "ch_total_componente_curso": 100
+      "ch_total_componente_curso": 100,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Silvicultura",
@@ -467,7 +512,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 100 h/r",
-      "ch_total_componente_curso": 100
+      "ch_total_componente_curso": 100,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Culturas Anuais",
@@ -477,7 +523,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 100 h/r",
-      "ch_total_componente_curso": 100
+      "ch_total_componente_curso": 100,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Mecanização Agrícola",
@@ -487,7 +534,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 67 h/r",
-      "ch_total_componente_curso": 67
+      "ch_total_componente_curso": 67,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Irrigação e Drenagem",
@@ -497,7 +545,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 100 h/r",
-      "ch_total_componente_curso": 100
+      "ch_total_componente_curso": 100,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Construções e Instalações Rurais",
@@ -507,7 +556,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 67 h/r",
-      "ch_total_componente_curso": 67
+      "ch_total_componente_curso": 67,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Topografia",
@@ -517,7 +567,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 67 h/r",
-      "ch_total_componente_curso": 67
+      "ch_total_componente_curso": 67,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Zootecnia 1",
@@ -527,7 +578,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 2º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 100 h/r",
-      "ch_total_componente_curso": 100
+      "ch_total_componente_curso": 100,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Zootecnia 2",
@@ -537,7 +589,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 100 h/r",
-      "ch_total_componente_curso": 100
+      "ch_total_componente_curso": 100,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Zootecnia 3",
@@ -547,7 +600,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 3 aula(s)/sem (h/a); CH total do componente no curso: 100 h/r",
-      "ch_total_componente_curso": 100
+      "ch_total_componente_curso": 100,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Produção Agroindustrial",
@@ -557,7 +611,8 @@
       "tipo": "obrigatorio",
       "pagina_pdf": 47,
       "observacao": "anual seriado; série 3º ano; 2 aula(s)/sem (h/a); CH total do componente no curso: 67 h/r",
-      "ch_total_componente_curso": 67
+      "ch_total_componente_curso": 67,
+      "ch_extensao": 0.0
     },
     {
       "nome": "Estágio Curricular Supervisionado",
@@ -566,7 +621,8 @@
       "ch_semanal": null,
       "tipo": "estagio",
       "pagina_pdf": 48,
-      "observacao": "200 h/r, período não indicado na matriz; CH total do curso com estágio: 4100 h/r"
+      "observacao": "200 h/r, período não indicado na matriz; CH total do curso com estágio: 4100 h/r",
+      "ch_extensao": 0.0
     }
   ],
   "notas_extracao": [
@@ -579,5 +635,6 @@
     "TCC e extensão não constam na matriz (menções apenas em texto/ementas, ignoradas). Ementas, referências e dependências foram ignoradas.",
     "ch_semanal = null: a matriz declara apenas o total de aulas semanais por série (35/42/40 h/a), não por componente.",
     "NORMALIZADO: ch_total_horas agora é a CH do componente em cada série (h/r), dividida proporcionalmente às aulas/sem por série (observação original). ch_total_componente_curso guarda o total do curso."
-  ]
+  ],
+  "minutos_hora_aula": 50
 }
