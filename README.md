@@ -1,6 +1,6 @@
 # PIT e RAD – Docentes IFPE (Campus Belo Jardim)
 
-Aplicação estática (Hugo) para preencher e calcular o **Plano Individual de Trabalho (PIT)** e o **Relatório de Atividades Desenvolvidas (RAD)**, conforme a Resolução CONSUP/IFPE nº 8/2020. Publicada em GitHub Pages: <https://hitaloosilva.github.io/>.
+Aplicação estática (Hugo) para preencher e calcular o **Plano Individual de Trabalho (PIT)** e o **Relatório de Atividades Desenvolvidas (RAD)**, conforme a Resolução CONSUP/IFPE nº 8/2020. Publicada em GitHub Pages: <https://hitaloosilva.github.io/criador_pit_rad_ifpe/>.
 
 Os dados ficam no navegador de cada docente (localStorage). Não há servidor. Backup e restauração são feitos por arquivo `.json` na própria aplicação.
 

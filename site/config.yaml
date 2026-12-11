@@ -1,7 +1,6 @@
-baseURL: "https://hitaloosilva.github.io/"
+baseURL: "https://hitaloosilva.github.io/criador_pit_rad_ifpe/"
 languageCode: pt-BR
 title: "PIT e RAD - Docentes IFPE"
-relativeURLs: true
 disableKinds: ["taxonomy", "term", "RSS", "sitemap"]
 params:
   descricao: "Preenchimento e cálculo do PIT e do RAD dos docentes do IFPE (Res. CONSUP 8/2020)."
