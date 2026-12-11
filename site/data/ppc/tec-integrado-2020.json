@@ -16,8 +16,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 3 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 3 aula(s)/sem"
     },
     {
       "nome": "Língua Portuguesa",
@@ -26,8 +25,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 3 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 3 aula(s)/sem"
     },
     {
       "nome": "Língua Portuguesa",
@@ -36,8 +34,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 3 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 3 aula(s)/sem"
     },
     {
       "nome": "Arte",
@@ -46,8 +43,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Língua Espanhola (Opcional)",
@@ -56,8 +52,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 2 aula(s)/sem; componente optativo/facultativo, excluído da CH total mínima",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem; componente optativo/facultativo, excluído da CH total mínima"
     },
     {
       "nome": "Língua Espanhola (Opcional)",
@@ -66,8 +61,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 2 aula(s)/sem; componente optativo/facultativo, excluído da CH total mínima",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem; componente optativo/facultativo, excluído da CH total mínima"
     },
     {
       "nome": "Língua Inglesa",
@@ -76,8 +70,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Língua Inglesa",
@@ -86,8 +79,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Língua Inglesa",
@@ -96,8 +88,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Educação Física",
@@ -106,8 +97,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Educação Física",
@@ -116,8 +106,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Educação Física",
@@ -126,8 +115,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Matemática",
@@ -136,8 +124,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 4 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 4 aula(s)/sem"
     },
     {
       "nome": "Matemática",
@@ -146,8 +133,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 4 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 4 aula(s)/sem"
     },
     {
       "nome": "Matemática",
@@ -156,8 +142,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 4 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 4 aula(s)/sem"
     },
     {
       "nome": "Biologia",
@@ -166,8 +151,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Biologia",
@@ -176,8 +160,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Biologia",
@@ -186,8 +169,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Física",
@@ -196,8 +178,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 3 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 3 aula(s)/sem"
     },
     {
       "nome": "Física",
@@ -206,8 +187,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 3 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 3 aula(s)/sem"
     },
     {
       "nome": "Física",
@@ -216,8 +196,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 3 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 3 aula(s)/sem"
     },
     {
       "nome": "Química",
@@ -226,8 +205,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Química",
@@ -236,8 +214,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Química",
@@ -246,8 +223,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
     },
     {
       "nome": "História",
@@ -256,8 +232,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
     },
     {
       "nome": "História",
@@ -266,8 +241,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
     },
     {
       "nome": "História",
@@ -276,8 +250,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Geografia",
@@ -286,8 +259,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Geografia",
@@ -296,8 +268,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Geografia",
@@ -306,8 +277,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Filosofia",
@@ -316,8 +286,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Filosofia",
@@ -326,8 +295,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Filosofia",
@@ -336,8 +304,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Sociologia",
@@ -346,8 +313,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Sociologia",
@@ -356,8 +322,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Sociologia",
@@ -366,8 +331,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Lógica de Programação",
@@ -376,8 +340,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 4 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 4 aula(s)/sem"
     },
     {
       "nome": "Eletricidade e Eletrônica Básica",
@@ -386,8 +349,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Organização, Instalação e Manutenção de Computadores",
@@ -396,8 +358,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 3 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 3 aula(s)/sem"
     },
     {
       "nome": "Introdução à Metodologia Científica",
@@ -406,8 +367,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 1º ano; 1 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 1º ano; 1 aula(s)/sem"
     },
     {
       "nome": "Sistemas Operacionais",
@@ -416,8 +376,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Redes de Computadores",
@@ -426,8 +385,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 2 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 2 aula(s)/sem"
     },
     {
       "nome": "Banco de Dados",
@@ -436,8 +394,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 3 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 3 aula(s)/sem"
     },
     {
       "nome": "Linguagem de Programação I",
@@ -446,8 +403,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 3 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 3 aula(s)/sem"
     },
     {
       "nome": "Ética Profissional",
@@ -456,8 +412,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 2º ano; 1 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 2º ano; 1 aula(s)/sem"
     },
     {
       "nome": "Administração, Projeto, Gerência e Segurança de Redes",
@@ -466,8 +421,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 6 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 6 aula(s)/sem"
     },
     {
       "nome": "Linguagem de Programação II",
@@ -476,8 +430,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 3 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 3 aula(s)/sem"
     },
     {
       "nome": "Introdução a Engenharia de Software",
@@ -486,8 +439,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 1 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 1 aula(s)/sem"
     },
     {
       "nome": "Empreendedorismo",
@@ -496,8 +448,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 1 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 1 aula(s)/sem"
     },
     {
       "nome": "Segurança do Trabalho",
@@ -506,8 +457,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 40,
-      "observacao": "anual; série 3º ano; 1 aula(s)/sem",
-      "ch_extensao": 0.0
+      "observacao": "anual; série 3º ano; 1 aula(s)/sem"
     }
   ],
   "notas_extracao": [

@@ -16,8 +16,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 54,
-      "observacao": "Código IT1. Pré-requisito: Não há. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código IT1. Pré-requisito: Não há. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Ética, Normas e Postura Profissional",
@@ -26,8 +25,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 54,
-      "observacao": "Código ENP. Pré-requisito: Não há. Créditos 2; 40 h/a = 30 h/r (matriz). Ficha (Apêndice A): T=1 P=1 (soma 2 semanal), créditos 2, 40 h/a, 30 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código ENP. Pré-requisito: Não há. Créditos 2; 40 h/a = 30 h/r (matriz). Ficha (Apêndice A): T=1 P=1 (soma 2 semanal), créditos 2, 40 h/a, 30 h/r."
     },
     {
       "nome": "Geometria Analítica",
@@ -36,8 +34,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 54,
-      "observacao": "Código GEA. Pré-requisito: Não há. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código GEA. Pré-requisito: Não há. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Fundamentos de Programação",
@@ -46,8 +43,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 54,
-      "observacao": "Código FPG. Pré-requisito: Não há. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código FPG. Pré-requisito: Não há. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Fundamentos Matemáticos",
@@ -56,8 +52,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 54,
-      "observacao": "Código FMA. Pré-requisito: Não há. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=3 P=0 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código FMA. Pré-requisito: Não há. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=3 P=0 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
     },
     {
       "nome": "Comunicação e Expressão",
@@ -66,8 +61,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 54,
-      "observacao": "Código COE. Pré-requisito: Não há. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 3, 60 h/a, 45 h/r. Ficha inconsistente: T+P=4 mas créditos=3.",
-      "ch_extensao": 0.0
+      "observacao": "Código COE. Pré-requisito: Não há. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 3, 60 h/a, 45 h/r. Ficha inconsistente: T+P=4 mas créditos=3."
     },
     {
       "nome": "Introdução à Engenharia de Software",
@@ -76,8 +70,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 54,
-      "observacao": "Código IES. Pré-requisito: Não há. Créditos 2; 40 h/a = 30 h/r (matriz). Ficha (Apêndice A): T=2 P=0 (soma 2 semanal), créditos 2, 40 h/a, 30 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código IES. Pré-requisito: Não há. Créditos 2; 40 h/a = 30 h/r (matriz). Ficha (Apêndice A): T=2 P=0 (soma 2 semanal), créditos 2, 40 h/a, 30 h/r."
     },
     {
       "nome": "Língua Inglesa II",
@@ -86,8 +79,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 54,
-      "observacao": "Código IT2. Pré-requisito: IT1. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código IT2. Pré-requisito: IT1. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Cálculo I",
@@ -96,8 +88,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código CA1. Pré-requisito: FMA. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código CA1. Pré-requisito: FMA. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Programação Imperativa",
@@ -106,8 +97,7 @@
       "ch_semanal": 5,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código PIM. Pré-requisito: FPG e FMA. Créditos 5; 100 h/a = 75 h/r (matriz). Ficha (Apêndice A): T=1 P=4 (soma 5 semanal), créditos 5, 100 h/a, 75 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código PIM. Pré-requisito: FPG e FMA. Créditos 5; 100 h/a = 75 h/r (matriz). Ficha (Apêndice A): T=1 P=4 (soma 5 semanal), créditos 5, 100 h/a, 75 h/r."
     },
     {
       "nome": "Matemática Discreta",
@@ -116,8 +106,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código MAD. Pré-requisito: Não há. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código MAD. Pré-requisito: Não há. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Álgebra Linear",
@@ -126,8 +115,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código ALG. Pré-requisito: GEA. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código ALG. Pré-requisito: GEA. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Processos de Desenvolvimento de Software",
@@ -136,8 +124,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código PDS. Pré-requisito: IES. Créditos 2; 40 h/a = 30 h/r (matriz). Ficha (Apêndice A): T=1 P=1 (soma 2 semanal), créditos 2, 40 h/a, 30 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código PDS. Pré-requisito: IES. Créditos 2; 40 h/a = 30 h/r (matriz). Ficha (Apêndice A): T=1 P=1 (soma 2 semanal), créditos 2, 40 h/a, 30 h/r."
     },
     {
       "nome": "Metodologia Científica",
@@ -146,8 +133,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código MCT. Pré-requisito: COE. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=3 P=0 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código MCT. Pré-requisito: COE. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=3 P=0 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
     },
     {
       "nome": "Língua Inglesa III",
@@ -156,8 +142,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código IT3. Pré-requisito: IT2. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código IT3. Pré-requisito: IT2. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Programação Orientada a Objetos",
@@ -166,8 +151,7 @@
       "ch_semanal": 5,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código POO. Pré-requisito: PIM. Créditos 5; 100 h/a = 75 h/r (matriz). Ficha (Apêndice A): T=2 P=3 (soma 5 semanal), créditos 3, 100 h/a, 75 h/r. CONFLITO matriz x ficha (ver notas).",
-      "ch_extensao": 0.0
+      "observacao": "Código POO. Pré-requisito: PIM. Créditos 5; 100 h/a = 75 h/r (matriz). Ficha (Apêndice A): T=2 P=3 (soma 5 semanal), créditos 3, 100 h/a, 75 h/r. CONFLITO matriz x ficha (ver notas)."
     },
     {
       "nome": "Estatística e Probabilidade Aplicada",
@@ -176,8 +160,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código EPA. Pré-requisito: CA1 e MAD. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código EPA. Pré-requisito: CA1 e MAD. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Banco de Dados",
@@ -186,8 +169,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código BDD. Pré-requisito: PIM e MAD. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código BDD. Pré-requisito: PIM e MAD. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Engenharia de Requisitos",
@@ -196,8 +178,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código ENR. Pré-requisito: PDS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código ENR. Pré-requisito: PDS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
     },
     {
       "nome": "Cálculo II",
@@ -206,8 +187,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código CA2. Pré-requisito: CA1. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código CA2. Pré-requisito: CA1. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=4 P=0 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Empreendedorismo e Inovação",
@@ -216,8 +196,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código EMI. Pré-requisito: PDS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código EMI. Pré-requisito: PDS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
     },
     {
       "nome": "Algoritmos e Estruturas de Dados",
@@ -226,8 +205,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código AED. Pré-requisito: POO. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código AED. Pré-requisito: POO. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Projeto de Banco de Dados",
@@ -236,8 +214,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código PBD. Pré-requisito: BDD. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código PBD. Pré-requisito: BDD. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Programação para Internet",
@@ -246,8 +223,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "Código PIN. Pré-requisito: POO. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código PIN. Pré-requisito: POO. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Análise e Projeto de Software",
@@ -256,8 +232,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código APS. Pré-requisito: POO e ENR. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código APS. Pré-requisito: POO e ENR. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Interação Humano-Computador",
@@ -266,8 +241,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código IHC. Pré-requisito: POO. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código IHC. Pré-requisito: POO. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Organização e Arquitetura de Computadores",
@@ -276,8 +250,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código OAC. Pré-requisito: PIM. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código OAC. Pré-requisito: PIM. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
     },
     {
       "nome": "Sistemas Operacionais",
@@ -286,8 +259,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código SOP. Pré-requisito: AED. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código SOP. Pré-requisito: AED. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Arquitetura de Software",
@@ -296,8 +268,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código AES. Pré-requisito: APS. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código AES. Pré-requisito: APS. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Programação para Dispositivos Móveis",
@@ -306,8 +277,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código PDM. Pré-requisito: PIN. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código PDM. Pré-requisito: PIN. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Redes de Computadores",
@@ -316,8 +286,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código RED. Pré-requisito: OAC. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código RED. Pré-requisito: OAC. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Qualidade de Software",
@@ -326,8 +295,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código QLD. Pré-requisito: APS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código QLD. Pré-requisito: APS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
     },
     {
       "nome": "Gerência de Projetos de Software",
@@ -336,8 +304,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código GPS. Pré-requisito: PDS e APS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código GPS. Pré-requisito: PDS e APS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
     },
     {
       "nome": "Economia para Engenharia de Software",
@@ -346,8 +313,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código ECO. Pré-requisito: GPS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código ECO. Pré-requisito: GPS. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=1 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
     },
     {
       "nome": "Gerência de Configuração e Mudança",
@@ -356,8 +322,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código GCM. Pré-requisito: AES. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r. CONFLITO matriz x ficha (ver notas).",
-      "ch_extensao": 0.0
+      "observacao": "Código GCM. Pré-requisito: AES. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r. CONFLITO matriz x ficha (ver notas)."
     },
     {
       "nome": "Sistemas Paralelos e Distribuídos",
@@ -366,8 +331,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código SDI. Pré-requisito: SOP e RED. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código SDI. Pré-requisito: SOP e RED. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=2 P=2 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Infraestrutura de TI para Sistemas na Internet",
@@ -376,8 +340,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código ISI. Pré-requisito: RED. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código ISI. Pré-requisito: RED. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Segurança e Auditoria de Sistemas",
@@ -386,8 +349,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código SAS. Pré-requisito: SDI. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=1 P=2 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código SAS. Pré-requisito: SDI. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=1 P=2 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
     },
     {
       "nome": "Verificação e Validação de Software",
@@ -396,8 +358,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "Código VVS. Pré-requisito: APS. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=3 P=1 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código VVS. Pré-requisito: APS. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=3 P=1 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Metodologia de Pesquisa I",
@@ -406,8 +367,7 @@
       "ch_semanal": 4,
       "tipo": "tcc",
       "pagina_pdf": 57,
-      "observacao": "Código TC1. Pré-requisito: MCT. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código TC1. Pré-requisito: MCT. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Inteligência Artificial e Computacional",
@@ -416,8 +376,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 57,
-      "observacao": "Código IAC. Pré-requisito: AED. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=1 P=2 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código IAC. Pré-requisito: AED. Créditos 3; 60 h/a = 45 h/r (matriz). Ficha (Apêndice A): T=1 P=2 (soma 3 semanal), créditos 3, 60 h/a, 45 h/r."
     },
     {
       "nome": "Metodologia de Pesquisa II",
@@ -426,8 +385,7 @@
       "ch_semanal": 4,
       "tipo": "tcc",
       "pagina_pdf": 57,
-      "observacao": "Código TC2. Pré-requisito: TC1. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r.",
-      "ch_extensao": 0.0
+      "observacao": "Código TC2. Pré-requisito: TC1. Créditos 4; 80 h/a = 60 h/r (matriz). Ficha (Apêndice A): T=1 P=3 (soma 4 semanal), créditos 4, 80 h/a, 60 h/r."
     },
     {
       "nome": "Libras",
@@ -436,8 +394,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em Programação I",
@@ -446,8 +403,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em Programação II",
@@ -456,8 +412,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em Banco de Dados",
@@ -466,8 +421,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Física de Circuitos Elétricos",
@@ -476,8 +430,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Cálculo Numérico",
@@ -486,8 +439,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em Redes de Computadores",
@@ -496,8 +448,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em Infraestrutura de TI para Sistemas na Internet",
@@ -506,8 +457,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em IHC",
@@ -516,8 +466,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em Computação Inteligente",
@@ -526,8 +475,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Elaboração de TCC: texto, ABNT e formatação",
@@ -536,8 +484,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Computação Física",
@@ -546,8 +493,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Aprendizagem de Máquina",
@@ -556,8 +502,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Padrões de Projeto de Software OO",
@@ -566,8 +511,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     }
   ],
   "notas_extracao": [

@@ -16,8 +16,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código HMO; 3 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código HMO; 3 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Teoria e Percepção Musical 1",
@@ -26,8 +25,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código TPM 1; 4 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código TPM 1; 4 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Teoria e Percepção Musical 2",
@@ -36,8 +34,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código TPM 2; 4 aula(s)/sem no 2º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código TPM 2; 4 aula(s)/sem no 2º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Teoria e Percepção Musical 3",
@@ -46,8 +43,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código TPM 3; 4 aula(s)/sem no 3º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código TPM 3; 4 aula(s)/sem no 3º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Instrumento/Canto 1",
@@ -56,8 +52,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código INST 1; 2 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código INST 1; 2 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Instrumento/Canto 2",
@@ -66,8 +61,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código INST 2; 2 aula(s)/sem no 2º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo I",
-      "ch_extensao": 20.0
+      "observacao": "código INST 2; 2 aula(s)/sem no 2º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo I"
     },
     {
       "nome": "História da Música Brasileira Popular 1",
@@ -76,8 +70,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código HMBP 1; 2 aula(s)/sem no 4º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código HMBP 1; 2 aula(s)/sem no 4º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "História da Música Brasileira Popular 2",
@@ -86,8 +79,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código HMBP 2; 2 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código HMBP 2; 2 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "História da Música Brasileira Popular 3",
@@ -96,8 +88,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código HMBP 3; 2 aula(s)/sem no 6º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código HMBP 3; 2 aula(s)/sem no 6º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Harmonia Funcional 1",
@@ -106,8 +97,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código HAR 1; 2 aula(s)/sem no 3º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código HAR 1; 2 aula(s)/sem no 3º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Editoração Musical",
@@ -116,8 +106,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código EDIM; 2 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código EDIM; 2 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Língua Portuguesa",
@@ -126,8 +115,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código LINGP; 4 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código LINGP; 4 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Metodologia Científica",
@@ -136,8 +124,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código METC; 2 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código METC; 2 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Língua Inglesa 1",
@@ -146,8 +133,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código LINIG 1; 2 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código LINIG 1; 2 aula(s)/sem no 1º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Língua Inglesa 2",
@@ -156,8 +142,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código LINIG 2; 2 aula(s)/sem no 2º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código LINIG 2; 2 aula(s)/sem no 2º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Libras",
@@ -166,8 +151,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código LIBRAS; 3 aula(s)/sem no 3º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código LIBRAS; 3 aula(s)/sem no 3º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Educação Inclusiva",
@@ -176,8 +160,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código EDUIN; 3 aula(s)/sem no 2º período; prática como componente: 10 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código EDUIN; 3 aula(s)/sem no 2º período; prática como componente: 10 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Prática de Leitura e Produção de Texto Acadêmico",
@@ -186,8 +169,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código PLPTA; 2 aula(s)/sem no 2º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código PLPTA; 2 aula(s)/sem no 2º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Fundamentos Históricos e Filosóficos da Educação",
@@ -196,8 +178,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código FHFED; 3 aula(s)/sem no 1º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código FHFED; 3 aula(s)/sem no 1º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Sociologia da Educação",
@@ -206,8 +187,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código SOCIO; 2 aula(s)/sem no 2º período; prática como componente: 15 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código SOCIO; 2 aula(s)/sem no 2º período; prática como componente: 15 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Gestão de Processos Educativos",
@@ -216,8 +196,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código GEST; 2 aula(s)/sem no 6º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código GEST; 2 aula(s)/sem no 6º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Política e Legislação da Educação Brasileira",
@@ -226,8 +205,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código POLT; 2 aula(s)/sem no 3º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código POLT; 2 aula(s)/sem no 3º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Didática e Avaliação da Aprendizagem",
@@ -236,8 +214,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código DAVA; 4 aula(s)/sem no 4º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código DAVA; 4 aula(s)/sem no 4º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Metodologia do Ensino da Música 1",
@@ -246,8 +223,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código MTEM 1; 3 aula(s)/sem no 3º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código MTEM 1; 3 aula(s)/sem no 3º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Metodologia do Ensino da Música 2",
@@ -256,8 +232,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código MTEM 2; 3 aula(s)/sem no 4º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código MTEM 2; 3 aula(s)/sem no 4º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Psicologia da Educação 1",
@@ -266,8 +241,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código PSE 1; 2 aula(s)/sem no 3º período; prática como componente: 10 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código PSE 1; 2 aula(s)/sem no 3º período; prática como componente: 10 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Psicologia da Educação 2",
@@ -276,8 +250,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 55,
-      "observacao": "código PSE 2; 2 aula(s)/sem no 4º período; prática como componente: 10 h; carga de extensão: 0 h; Núcleo I",
-      "ch_extensao": 0.0
+      "observacao": "código PSE 2; 2 aula(s)/sem no 4º período; prática como componente: 10 h; carga de extensão: 0 h; Núcleo I"
     },
     {
       "nome": "Harmonia Funcional 2",
@@ -286,8 +259,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código HAR 2; 2 aula(s)/sem no 4º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código HAR 2; 2 aula(s)/sem no 4º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Prática de Conjunto 1 (Coral)",
@@ -296,8 +268,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código PCONJ 1; 3 aula(s)/sem no 2º período; prática como componente: 15 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código PCONJ 1; 3 aula(s)/sem no 2º período; prática como componente: 15 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Prática de Conjunto 4",
@@ -306,8 +277,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código PCONJ 4; 3 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 30 h; Núcleo II",
-      "ch_extensao": 30.0
+      "observacao": "código PCONJ 4; 3 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 30 h; Núcleo II"
     },
     {
       "nome": "Regência 1",
@@ -316,8 +286,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código REG 1; 2 aula(s)/sem no 7º período; prática como componente: 15 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código REG 1; 2 aula(s)/sem no 7º período; prática como componente: 15 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Teoria e Percepção Musical 4",
@@ -326,8 +295,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código TPM 4; 4 aula(s)/sem no 4º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código TPM 4; 4 aula(s)/sem no 4º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Teoria e Percepção Musical 5",
@@ -336,8 +304,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código TPM 5; 2 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código TPM 5; 2 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Música Pernambucana",
@@ -346,8 +313,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código MPE; 2 aula(s)/sem no 2º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código MPE; 2 aula(s)/sem no 2º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Harmonia Funcional 3",
@@ -356,8 +322,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código HAR 3; 2 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código HAR 3; 2 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Regência 2",
@@ -366,8 +331,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código REG 2; 2 aula(s)/sem no 8º período; prática como componente: 15 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código REG 2; 2 aula(s)/sem no 8º período; prática como componente: 15 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Instrumento/Canto 3",
@@ -376,8 +340,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código INST 3; 2 aula(s)/sem no 3º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo II",
-      "ch_extensao": 20.0
+      "observacao": "código INST 3; 2 aula(s)/sem no 3º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo II"
     },
     {
       "nome": "Instrumento/Canto 4",
@@ -386,8 +349,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código INST 4; 2 aula(s)/sem no 4º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo II",
-      "ch_extensao": 20.0
+      "observacao": "código INST 4; 2 aula(s)/sem no 4º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo II"
     },
     {
       "nome": "Instrumento/Canto 5",
@@ -396,8 +358,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código INST 5; 2 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo II",
-      "ch_extensao": 20.0
+      "observacao": "código INST 5; 2 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo II"
     },
     {
       "nome": "Instrumento/Canto 6",
@@ -406,8 +367,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código INST 6; 2 aula(s)/sem no 6º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo II",
-      "ch_extensao": 20.0
+      "observacao": "código INST 6; 2 aula(s)/sem no 6º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo II"
     },
     {
       "nome": "Instrumento/Canto 7",
@@ -416,8 +376,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código INST 7; 2 aula(s)/sem no 7º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo II",
-      "ch_extensao": 20.0
+      "observacao": "código INST 7; 2 aula(s)/sem no 7º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo II"
     },
     {
       "nome": "Instrumento Complementar 2",
@@ -426,8 +385,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código INSTC 2; 2 aula(s)/sem no 6º período; prática como componente: 15 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código INSTC 2; 2 aula(s)/sem no 6º período; prática como componente: 15 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Prática de Conjunto 3",
@@ -436,8 +394,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código PCONJ 3; 3 aula(s)/sem no 4º período; prática como componente: 0 h; carga de extensão: 30 h; Núcleo II",
-      "ch_extensao": 30.0
+      "observacao": "código PCONJ 3; 3 aula(s)/sem no 4º período; prática como componente: 0 h; carga de extensão: 30 h; Núcleo II"
     },
     {
       "nome": "Harmonia Funcional 4 / Fisiologia da Voz / Oficina de bateria e percussão (obrigatórias conforme habilitação)",
@@ -446,8 +403,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código HAR 4 / FISIO / OFCM; 2 aula(s)/sem no 6º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II; agrupamento de 3 componentes obrigatórios por habilitação (Harmonia Funcional 4, Fisiologia da Voz, Oficina de bateria e percussão)",
-      "ch_extensao": 0.0
+      "observacao": "código HAR 4 / FISIO / OFCM; 2 aula(s)/sem no 6º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II; agrupamento de 3 componentes obrigatórios por habilitação (Harmonia Funcional 4, Fisiologia da Voz, Oficina de bateria e percussão)"
     },
     {
       "nome": "Instrumento/Canto 8 (Recital)",
@@ -456,8 +412,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código INST 8; 2 aula(s)/sem no 8º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código INST 8; 2 aula(s)/sem no 8º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Processos Criativos em Música Popular",
@@ -466,8 +421,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código PCMP; 3 aula(s)/sem no 7º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo II",
-      "ch_extensao": 20.0
+      "observacao": "código PCMP; 3 aula(s)/sem no 7º período; prática como componente: 0 h; carga de extensão: 20 h; Núcleo II"
     },
     {
       "nome": "Metodologia da Pesquisa 1",
@@ -476,8 +430,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código PESQ 1; 2 aula(s)/sem no 7º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código PESQ 1; 2 aula(s)/sem no 7º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Metodologia da Pesquisa 2",
@@ -486,8 +439,7 @@
       "ch_semanal": 1,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código PESQ 2; 1 aula(s)/sem no 8º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código PESQ 2; 1 aula(s)/sem no 8º período; prática como componente: 0 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Instrumento Complementar 1",
@@ -496,8 +448,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código INSTC 1; 2 aula(s)/sem no 5º período; prática como componente: 15 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código INSTC 1; 2 aula(s)/sem no 5º período; prática como componente: 15 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Metodologia do Ensino da Música 3",
@@ -506,8 +457,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código MTEM 3; 3 aula(s)/sem no 5º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código MTEM 3; 3 aula(s)/sem no 5º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Metodologia do Ensino da Música 4",
@@ -516,8 +466,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código MTEM 4; 3 aula(s)/sem no 6º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código MTEM 4; 3 aula(s)/sem no 6º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Prática de Conjunto 2",
@@ -526,8 +475,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código PCONJ 2; 3 aula(s)/sem no 3º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo II",
-      "ch_extensao": 0.0
+      "observacao": "código PCONJ 2; 3 aula(s)/sem no 3º período; prática como componente: 20 h; carga de extensão: 0 h; Núcleo II"
     },
     {
       "nome": "Laboratório de Ensino de Música 1",
@@ -536,8 +484,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código LEM 1; 2 aula(s)/sem no 7º período; prática como componente: 40 h; carga de extensão: 40 h; Núcleo II",
-      "ch_extensao": 40.0
+      "observacao": "código LEM 1; 2 aula(s)/sem no 7º período; prática como componente: 40 h; carga de extensão: 40 h; Núcleo II"
     },
     {
       "nome": "Laboratório de Ensino de Música 2",
@@ -546,8 +493,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 56,
-      "observacao": "código LEM 2; 2 aula(s)/sem no 8º período; prática como componente: 40 h; carga de extensão: 40 h; Núcleo II",
-      "ch_extensao": 40.0
+      "observacao": "código LEM 2; 2 aula(s)/sem no 8º período; prática como componente: 40 h; carga de extensão: 40 h; Núcleo II"
     },
     {
       "nome": "Práticas Curriculares de Extensão 1",
@@ -556,8 +502,7 @@
       "ch_semanal": 1,
       "tipo": "extensao",
       "pagina_pdf": 56,
-      "observacao": "código PCEXT 1; 1 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 0 h; Extensão específica (Quadro 10; 1 aula/sem; projeto cadastrado na Coordenação de Extensão)",
-      "ch_extensao": 0.0
+      "observacao": "código PCEXT 1; 1 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 0 h; Extensão específica (Quadro 10; 1 aula/sem; projeto cadastrado na Coordenação de Extensão)"
     },
     {
       "nome": "Práticas Curriculares de Extensão 2",
@@ -566,8 +511,7 @@
       "ch_semanal": 1,
       "tipo": "extensao",
       "pagina_pdf": 56,
-      "observacao": "código PCEXT 2; 1 aula(s)/sem no 6º período; prática como componente: 0 h; carga de extensão: 0 h; Extensão específica (Quadro 10; 1 aula/sem; projeto cadastrado na Coordenação de Extensão)",
-      "ch_extensao": 0.0
+      "observacao": "código PCEXT 2; 1 aula(s)/sem no 6º período; prática como componente: 0 h; carga de extensão: 0 h; Extensão específica (Quadro 10; 1 aula/sem; projeto cadastrado na Coordenação de Extensão)"
     },
     {
       "nome": "Práticas Curriculares de Extensão 3",
@@ -576,8 +520,7 @@
       "ch_semanal": 1,
       "tipo": "extensao",
       "pagina_pdf": 56,
-      "observacao": "código PCEXT 3; 1 aula(s)/sem no 7º período; prática como componente: 0 h; carga de extensão: 0 h; Extensão específica (Quadro 10; 1 aula/sem; projeto cadastrado na Coordenação de Extensão)",
-      "ch_extensao": 0.0
+      "observacao": "código PCEXT 3; 1 aula(s)/sem no 7º período; prática como componente: 0 h; carga de extensão: 0 h; Extensão específica (Quadro 10; 1 aula/sem; projeto cadastrado na Coordenação de Extensão)"
     },
     {
       "nome": "Estágio Curricular Supervisionado 1",
@@ -586,8 +529,7 @@
       "ch_semanal": 0,
       "tipo": "estagio",
       "pagina_pdf": 56,
-      "observacao": "código ESTAG 1; 0 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 0 h; Estágio profissional supervisionado; CH por período da linha 'Carga horária de estágio'",
-      "ch_extensao": 0.0
+      "observacao": "código ESTAG 1; 0 aula(s)/sem no 5º período; prática como componente: 0 h; carga de extensão: 0 h; Estágio profissional supervisionado; CH por período da linha 'Carga horária de estágio'"
     },
     {
       "nome": "Estágio Curricular Supervisionado 2",
@@ -596,8 +538,7 @@
       "ch_semanal": 0,
       "tipo": "estagio",
       "pagina_pdf": 56,
-      "observacao": "código ESTAG 2; 0 aula(s)/sem no 6º período; prática como componente: 0 h; carga de extensão: 0 h; Estágio profissional supervisionado; CH por período da linha 'Carga horária de estágio'",
-      "ch_extensao": 0.0
+      "observacao": "código ESTAG 2; 0 aula(s)/sem no 6º período; prática como componente: 0 h; carga de extensão: 0 h; Estágio profissional supervisionado; CH por período da linha 'Carga horária de estágio'"
     },
     {
       "nome": "Estágio Curricular Supervisionado 3",
@@ -606,8 +547,7 @@
       "ch_semanal": 0,
       "tipo": "estagio",
       "pagina_pdf": 56,
-      "observacao": "código ESTAG 3; 0 aula(s)/sem no 7º período; prática como componente: 0 h; carga de extensão: 0 h; Estágio profissional supervisionado; CH por período da linha 'Carga horária de estágio'",
-      "ch_extensao": 0.0
+      "observacao": "código ESTAG 3; 0 aula(s)/sem no 7º período; prática como componente: 0 h; carga de extensão: 0 h; Estágio profissional supervisionado; CH por período da linha 'Carga horária de estágio'"
     },
     {
       "nome": "Estágio Curricular Supervisionado 4",
@@ -616,8 +556,7 @@
       "ch_semanal": 0,
       "tipo": "estagio",
       "pagina_pdf": 56,
-      "observacao": "código ESTAG 4; 0 aula(s)/sem no 8º período; prática como componente: 0 h; carga de extensão: 0 h; Estágio profissional supervisionado; CH por período da linha 'Carga horária de estágio'",
-      "ch_extensao": 0.0
+      "observacao": "código ESTAG 4; 0 aula(s)/sem no 8º período; prática como componente: 0 h; carga de extensão: 0 h; Estágio profissional supervisionado; CH por período da linha 'Carga horária de estágio'"
     },
     {
       "nome": "Estudos Integradores para Enriquecimento Curricular",
@@ -626,8 +565,7 @@
       "ch_semanal": null,
       "tipo": "outro",
       "pagina_pdf": 56,
-      "observacao": "Núcleo III; atividades de enriquecimento curricular (200 h); sem período",
-      "ch_extensao": 0.0
+      "observacao": "Núcleo III; atividades de enriquecimento curricular (200 h); sem período"
     },
     {
       "nome": "Educação, Diversidade e Direitos Humanos",
@@ -636,8 +574,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos em Pedagogia Instrumental/Vocal",
@@ -646,8 +583,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Seminários Temáticos em Música e Educação Musical",
@@ -656,8 +592,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Música, Tecnologia e Sustentabilidade",
@@ -666,8 +601,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Música, Cultura e Sociedade",
@@ -676,8 +610,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Construção de Instrumentos Musicais",
@@ -686,8 +619,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Contraponto",
@@ -696,8 +628,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Teoria e Percepção Musical 6",
@@ -706,8 +637,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     }
   ],
   "notas_extracao": [

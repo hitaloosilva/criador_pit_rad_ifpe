@@ -16,8 +16,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 49,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há"
     },
     {
       "nome": "Ética, Normas e Postura Profissional",
@@ -26,8 +25,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 49,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há"
     },
     {
       "nome": "Fundamentos de Programação",
@@ -36,8 +34,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 49,
-      "observacao": "CH 90 h/a = 67.5 h/r; créditos 4.5; pré-requisito: Não há",
-      "ch_extensao": 0.0
+      "observacao": "CH 90 h/a = 67.5 h/r; créditos 4.5; pré-requisito: Não há"
     },
     {
       "nome": "Fundamentos Matemáticos",
@@ -46,8 +43,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 49,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há"
     },
     {
       "nome": "Introdução à Computação",
@@ -56,8 +52,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 49,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há"
     },
     {
       "nome": "Comunicação e Expressão",
@@ -66,8 +61,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 49,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há"
     },
     {
       "nome": "Matemática para Computação",
@@ -76,8 +70,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 49,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: FMAT_01",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: FMAT_01"
     },
     {
       "nome": "Programação Imperativa",
@@ -86,8 +79,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 90 h/a = 67.5 h/r; créditos 4.5; pré-requisito: FPRG_01",
-      "ch_extensao": 0.0
+      "observacao": "CH 90 h/a = 67.5 h/r; créditos 4.5; pré-requisito: FPRG_01"
     },
     {
       "nome": "Organização e Arquitetura de Computadores",
@@ -96,8 +88,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há"
     },
     {
       "nome": "Processo de Desenvolvimento de Software",
@@ -106,8 +97,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há"
     },
     {
       "nome": "Banco de Dados",
@@ -116,8 +106,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: FMAT_01 e FPRG_01",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: FMAT_01 e FPRG_01"
     },
     {
       "nome": "Empreendedorismo e Inovação",
@@ -126,8 +115,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: Não há"
     },
     {
       "nome": "Programação Orientada a Objetos",
@@ -136,8 +124,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 90 h/a = 67.5 h/r; créditos 4.5; pré-requisito: PIMP_02",
-      "ch_extensao": 0.0
+      "observacao": "CH 90 h/a = 67.5 h/r; créditos 4.5; pré-requisito: PIMP_02"
     },
     {
       "nome": "Estatística e Probabilidade Aplicada",
@@ -146,8 +133,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: FMAT_01",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: FMAT_01"
     },
     {
       "nome": "Engenharia de Requisitos",
@@ -156,8 +142,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: PDSS_02 e FPRG_01",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: PDSS_02 e FPRG_01"
     },
     {
       "nome": "Sistemas Operacionais",
@@ -166,8 +151,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: OEAC_02",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: OEAC_02"
     },
     {
       "nome": "Interação Humano-Computador",
@@ -176,8 +160,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: FPRG_01",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: FPRG_01"
     },
     {
       "nome": "Projeto de Banco de Dados",
@@ -186,8 +169,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: BDDS_02",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: BDDS_02"
     },
     {
       "nome": "Redes de Computadores",
@@ -196,8 +178,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: SISO_03",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: SISO_03"
     },
     {
       "nome": "Algoritmos e Estruturas de Dados",
@@ -206,8 +187,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 75 h/a = 56.25 h/r; créditos 3.75; pré-requisito: PIMP_02",
-      "ch_extensao": 0.0
+      "observacao": "CH 75 h/a = 56.25 h/r; créditos 3.75; pré-requisito: PIMP_02"
     },
     {
       "nome": "Verificação e Validação de Software",
@@ -216,8 +196,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: PROO_03",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: PROO_03"
     },
     {
       "nome": "Análise e Projeto de Software",
@@ -226,8 +205,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 50,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: PROO_03",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: PROO_03"
     },
     {
       "nome": "Programação para Internet",
@@ -236,8 +214,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 51,
-      "observacao": "CH 75 h/a = 56.25 h/r; créditos 3.75; pré-requisito: PROO_03",
-      "ch_extensao": 0.0
+      "observacao": "CH 75 h/a = 56.25 h/r; créditos 3.75; pré-requisito: PROO_03"
     },
     {
       "nome": "Gerência de Projetos de Software",
@@ -246,8 +223,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 51,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: ENGR_03",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: ENGR_03"
     },
     {
       "nome": "Infraestrutura de TI para Sistemas na Internet",
@@ -256,8 +232,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 51,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: RCOM_04",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: RCOM_04"
     },
     {
       "nome": "Segurança de Sistemas",
@@ -266,8 +241,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 51,
-      "observacao": "CH 45 h/a = 33.75 h/r; créditos 2.25; pré-requisito: PINT_04",
-      "ch_extensao": 0.0
+      "observacao": "CH 45 h/a = 33.75 h/r; créditos 2.25; pré-requisito: PINT_04"
     },
     {
       "nome": "Arquitetura de Software",
@@ -276,8 +250,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 51,
-      "observacao": "CH 45 h/a = 33.75 h/r; créditos 2.25; pré-requisito: AEPS_04",
-      "ch_extensao": 0.0
+      "observacao": "CH 45 h/a = 33.75 h/r; créditos 2.25; pré-requisito: AEPS_04"
     },
     {
       "nome": "Sistemas Paralelos e Distribuídos",
@@ -286,8 +259,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 51,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: RCOM_04 e PROO_03",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: RCOM_04 e PROO_03"
     },
     {
       "nome": "Inteligência Computacional",
@@ -296,8 +268,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 51,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: EEPA_03 e ALGE_04",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: EEPA_03 e ALGE_04"
     },
     {
       "nome": "Projeto Integrador I",
@@ -306,8 +277,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 51,
-      "observacao": "CH 75 h/a = 56.25 h/r; créditos 3.75; pré-requisito: AEPS_04",
-      "ch_extensao": 0.0
+      "observacao": "CH 75 h/a = 56.25 h/r; créditos 3.75; pré-requisito: AEPS_04"
     },
     {
       "nome": "Metodologia Científica",
@@ -316,8 +286,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 51,
-      "observacao": "CH 45 h/a = 33.75 h/r; créditos 2.25; pré-requisito: EEPA_03",
-      "ch_extensao": 0.0
+      "observacao": "CH 45 h/a = 33.75 h/r; créditos 2.25; pré-requisito: EEPA_03"
     },
     {
       "nome": "Programação para Dispositivos Móveis",
@@ -326,8 +295,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 51,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: PINT_04 e AEPS_04",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: PINT_04 e AEPS_04"
     },
     {
       "nome": "Qualidade de Software",
@@ -336,8 +304,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 51,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: AEPS_04",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: AEPS_04"
     },
     {
       "nome": "Projeto Integrador II",
@@ -346,8 +313,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 51,
-      "observacao": "CH 90 h/a = 67.5 h/r; créditos 4.5; pré-requisito: PROJ_05",
-      "ch_extensao": 0.0
+      "observacao": "CH 90 h/a = 67.5 h/r; créditos 4.5; pré-requisito: PROJ_05"
     },
     {
       "nome": "Trabalho de Conclusão de Curso",
@@ -356,8 +322,7 @@
       "ch_semanal": null,
       "tipo": "tcc",
       "pagina_pdf": 51,
-      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: MCIE_05",
-      "ch_extensao": 0.0
+      "observacao": "CH 60 h/a = 45 h/r; créditos 3; pré-requisito: MCIE_05"
     },
     {
       "nome": "Libras",
@@ -366,8 +331,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em Programação I",
@@ -376,8 +340,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em Programação II",
@@ -386,8 +349,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em Banco de Dados",
@@ -396,8 +358,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em Redes de Computadores",
@@ -406,8 +367,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em Infraestrutura de TI para Sistemas na Internet",
@@ -416,8 +376,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em IHC",
@@ -426,8 +385,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Tópicos Avançados em Inteligência Computacional",
@@ -436,8 +394,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Elaboração de TCC: texto, ABNT e formatação",
@@ -446,8 +403,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Computação Física",
@@ -456,8 +412,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     },
     {
       "nome": "Aprendizagem de Máquina",
@@ -466,8 +421,7 @@
       "ch_semanal": null,
       "tipo": "optativo",
       "pagina_pdf": 0,
-      "observacao": "componente optativo do catálogo (sem período fixo)",
-      "ch_extensao": 0.0
+      "observacao": "componente optativo do catálogo (sem período fixo)"
     }
   ],
   "notas_extracao": [

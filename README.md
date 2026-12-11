@@ -42,7 +42,8 @@ cd tests/e2e
 npm install
 npm run editar    # cria PIT, edita aulas/apoio/pesquisa/extensão/administrativo, edita RAD, recarrega e copia
 npm run horario   # importa o HORÁRIO GERAL, sugere aulas e exporta .xlsx
-npm run automatico # horas automáticas por PPC (conversão hora-aula → hora-relógio), optativas e texto SEI
+npm run automatico # horas automáticas por PPC (conversão hora-aula → hora-relógio) e optativas
+npm run documento  # layout da planilha na tela e no .xlsx (abas, mesclagens, cores e bordas)
 ```
 
 ## Uso pelo docente
@@ -52,7 +53,7 @@ npm run automatico # horas automáticas por PPC (conversão hora-aula → hora-r
 3. **Validação**: grupo docente e limites da Res. 8/2020, com erros e alertas.
 4. **RAD**: relato, status e comprovação de cada atividade; atividades não previstas no PIT.
 5. **Novo PIT a partir deste**: gera o PIT do semestre seguinte, sem o RAD.
-6. **Exportar**: .xlsx (abas PIT e RAD), texto para o SEI (.txt), PDF pela impressão do navegador (*Salvar como PDF*) ou backup .json. Tudo fica salvo no navegador, automaticamente.
+6. **Documento**: PIT e RAD no mesmo layout das planilhas de entrada (cabeçalho, seções e tabelas). Baixe a planilha `.xlsx` (abas PIT e RAD, com formatação) ou use *Imprimir / salvar em PDF*. Tudo fica salvo no navegador, automaticamente.
 
 ## Publicação
 
@@ -61,7 +62,7 @@ O push na branch `main` dispara o workflow `.github/workflows/hugo.yml`, que com
 ## Dados dos PPCs
 
 - Cada PPC informa `minutos_hora_aula` (45, 50 ou 60). Aulas/semana viram hora-relógio com `h/r = h/a × minutos / 60`; ao escolher um componente, a aplicação preenche carga total, carga semanal, preparação e extensão.
-- `scripts/enriquece_ppc.py` acrescenta minutagem, extensão por componente e o catálogo de optativas (Res. 368/2026, 379/2026, 253/2024 e matriz 2019.2).
+- `scripts/enriquece_ppc.py` acrescenta a minutagem e o catálogo de optativas (Res. 368/2026, 379/2026, 253/2024; a matriz 2019.2 já traz as suas).
 
 - Cada arquivo de `site/data/ppc/` é um PPC identificado por `ppc_id` (curso + ano). `periodo` é o período ou a série; `ch_total_horas` é a CH do componente naquele período (hora-relógio).
 - Versões: o ano usado é o do documento (aprovação ou edição), como nas pastas de `ppcs/`.

@@ -5,7 +5,6 @@
   aulas/semana em hora-relógio: h/r = h/a × minutos / 60.
 - Optativas: as vagas genéricas "Optativa" são substituídas pelo catálogo nomeado do quadro de optativos
   (uma entrada por componente, sem período fixo). Assim nenhum nome "Optativa" se repete.
-- ch_extensao: carga horária de extensão curricularizada declarada no componente (h/r).
 """
 import json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -53,20 +52,19 @@ def main():
         comps = d["componentes"]
         # remove vagas genéricas "Optativa" (substituídas pelo catálogo)
         comps = [c for c in comps if c["nome"] not in ("Optativa", "Optativa I", "Optativa II", "Componente Curricular Optativo")]
+        # catálogo substituído a cada execução (idempotente): remove optativos anteriores destes cursos
+        if pid in ("es-368-2026", "ads-379-2026", "musica-2024"):
+            comps = [c for c in comps if c["tipo"] != "optativo"]
         if pid == "es-368-2026":
             comps += optativas(ES368_OPT, 45)
         elif pid == "ads-379-2026":
             comps += optativas(ADS379_OPT, 45)
         elif pid == "musica-2024":
             comps += optativas(MUSICA_OPT, 40)
-        # carga de extensão por componente (declarada na observação, quando existir)
-        for c in comps:
-            m = re.search(r"carga de extensão: (\d+(?:[.,]\d+)?) h", c.get("observacao", ""))
-            c["ch_extensao"] = float(m.group(1).replace(",", ".")) if m else 0.0
         d["componentes"] = comps
         f.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
         opt = sum(1 for c in comps if c["tipo"] == "optativo")
-        print(f"{pid:28s} min={d['minutos_hora_aula']}  componentes={len(comps)}  optativos={opt}  com_extensao={sum(1 for c in comps if c['ch_extensao'])}")
+        print(f"{pid:28s} min={d['minutos_hora_aula']}  componentes={len(comps)}  optativos={opt}")
 
 if __name__ == "__main__":
     main()

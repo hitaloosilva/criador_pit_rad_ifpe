@@ -47,3 +47,26 @@ textarea { width:100%; min-height:50px; }
 }
 
 .card:hover { border-color:var(--verde-claro); }
+
+/* documento no layout da planilha */
+.doc-wrap h3 { margin:0 0 8px; color:var(--verde); font-size:1rem; }
+table.doc { display:table; overflow:visible; border-collapse:collapse; width:100%; font-size:.85rem; table-layout:fixed; }
+table.doc td { border:1px solid #8a9199; padding:3px 5px; vertical-align:middle; }
+table.doc .c-titulo { border:none; text-align:center; font-size:1.1rem; font-weight:700; color:var(--verde); }
+table.doc .c-rotulo { border:none; font-weight:700; }
+table.doc .c-valor { border:none; border-bottom:1px solid #8a9199; }
+table.doc .c-sec { background:var(--verde); color:#fff; font-weight:700; border-color:var(--verde); }
+table.doc .c-th { background:#eeeff1; font-weight:700; text-align:center; }
+table.doc .c-td { text-align:left; }
+table.doc .c-tdn { text-align:center; }
+table.doc .c-tot { background:#f4f6f8; font-weight:700; text-align:center; }
+table.doc .c-totL { background:#f4f6f8; font-weight:700; }
+table.doc .c-nota { border:none; font-style:italic; font-size:.8rem; }
+table.doc .c-txt { vertical-align:top; min-height:60px; }
+table.doc .c-assin { border:none; border-top:1px solid #000; }
+table.doc .c-vazio { border:none; }
+table.doc .c-cent { border:none; text-align:center; font-size:.8rem; }
+table.doc .c-vazio { border:none; height:6px; }
+table.doc .c-cent { border:none; }
+@media print { .doc-wrap { page-break-inside:auto; } table.doc tr { page-break-inside:avoid; } }
+table.doc td { overflow-wrap:anywhere; }

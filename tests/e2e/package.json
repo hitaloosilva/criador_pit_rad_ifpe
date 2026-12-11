@@ -7,6 +7,7 @@
     "editar": "node editar.js",
     "horario": "node horario.js",
     "automatico": "node automatico.js",
+    "documento": "node documento.js",
     "test": "node editar.js && node horario.js && node automatico.js"
   },
   "dependencies": {

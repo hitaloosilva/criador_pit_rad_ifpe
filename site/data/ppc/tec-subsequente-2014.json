@@ -16,8 +16,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 1º período; 2 aula(s)/sem; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º período; 2 aula(s)/sem; 40 h/a"
     },
     {
       "nome": "Matemática Aplicada",
@@ -26,8 +25,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 1º período; 2 aula(s)/sem; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º período; 2 aula(s)/sem; 40 h/a"
     },
     {
       "nome": "Lógica de Programação 1",
@@ -36,8 +34,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 1º período; 3 aula(s)/sem; 60 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º período; 3 aula(s)/sem; 60 h/a"
     },
     {
       "nome": "Eletricidade e Eletrônica Básica",
@@ -46,8 +43,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 1º período; 3 aula(s)/sem; 60 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º período; 3 aula(s)/sem; 60 h/a"
     },
     {
       "nome": "Organização, Instalação e Manutenção de Computadores I",
@@ -56,8 +52,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 1º período; 2 aula(s)/sem; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º período; 2 aula(s)/sem; 40 h/a"
     },
     {
       "nome": "Sistemas Operacionais",
@@ -66,8 +61,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 1º período; 3 aula(s)/sem; 60 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º período; 3 aula(s)/sem; 60 h/a"
     },
     {
       "nome": "Língua Inglesa",
@@ -76,8 +70,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 2º período; 2 aula(s)/sem; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º período; 2 aula(s)/sem; 40 h/a"
     },
     {
       "nome": "Ética Profissional",
@@ -86,8 +79,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 2º período; 1 aula(s)/sem; 20 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º período; 1 aula(s)/sem; 20 h/a"
     },
     {
       "nome": "Segurança do Trabalho",
@@ -96,8 +88,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 2º período; 1 aula(s)/sem; 20 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º período; 1 aula(s)/sem; 20 h/a"
     },
     {
       "nome": "Lógica de Programação 2",
@@ -106,8 +97,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 2º período; 4 aula(s)/sem; 80 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º período; 4 aula(s)/sem; 80 h/a"
     },
     {
       "nome": "Organização, Instalação e Manutenção de Computadores II",
@@ -116,8 +106,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 2º período; 3 aula(s)/sem; 60 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º período; 3 aula(s)/sem; 60 h/a"
     },
     {
       "nome": "Banco de Dados",
@@ -126,8 +115,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 2º período; 4 aula(s)/sem; 80 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º período; 4 aula(s)/sem; 80 h/a"
     },
     {
       "nome": "Empreendedorismo",
@@ -136,8 +124,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 3º período; 2 aula(s)/sem; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 3º período; 2 aula(s)/sem; 40 h/a"
     },
     {
       "nome": "Linguagem de Programação I",
@@ -146,8 +133,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 3º período; 5 aula(s)/sem; 100 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 3º período; 5 aula(s)/sem; 100 h/a"
     },
     {
       "nome": "Redes de Computadores",
@@ -156,8 +142,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 3º período; 3 aula(s)/sem; 60 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 3º período; 3 aula(s)/sem; 60 h/a"
     },
     {
       "nome": "Administração de Redes de Computadores I",
@@ -166,8 +151,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 3º período; 5 aula(s)/sem; 100 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 3º período; 5 aula(s)/sem; 100 h/a"
     },
     {
       "nome": "Linguagem de Programação II",
@@ -176,8 +160,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 4º período; 5 aula(s)/sem; 100 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 4º período; 5 aula(s)/sem; 100 h/a"
     },
     {
       "nome": "Introdução a Engenharia de Software",
@@ -186,8 +169,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 4º período; 3 aula(s)/sem; 60 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 4º período; 3 aula(s)/sem; 60 h/a"
     },
     {
       "nome": "Administração de Redes de Computadores II",
@@ -196,8 +178,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 4º período; 5 aula(s)/sem; 100 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 4º período; 5 aula(s)/sem; 100 h/a"
     },
     {
       "nome": "Projeto, Gerência e Segurança de Redes",
@@ -206,8 +187,7 @@
       "ch_semanal": null,
       "tipo": "obrigatorio",
       "pagina_pdf": 22,
-      "observacao": "semestral; 4º período; 3 aula(s)/sem; 60 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 4º período; 3 aula(s)/sem; 60 h/a"
     }
   ],
   "notas_extracao": [

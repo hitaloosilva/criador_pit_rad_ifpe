@@ -19,6 +19,7 @@
     <button data-view="editor">PIT</button>
     <button data-view="validacao">Validação</button>
     <button data-view="rad">RAD</button>
+    <button data-view="documento">Documento</button>
     <button data-view="ppc">PPCs</button>
     <button data-view="portarias">Portarias</button>
     <button data-view="horario">Horário</button>
@@ -31,7 +32,7 @@
 
 <script id="ppc-data" type="application/json">{{ .Site.Data.ppc | jsonify | safeJS }}</script>
 <script id="norm-data" type="application/json">{{ .Site.Data.normatizacao | jsonify | safeJS }}</script>
-<script src="{{ "vendor/xlsx.full.min.js" | relURL }}"></script>
+<script src="{{ "vendor/xlsx-js-style.min.js" | relURL }}"></script>
 <script src="{{ "js/app.js" | relURL }}"></script>
 </body>
 </html>

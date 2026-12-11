@@ -73,7 +73,6 @@
       apoio: s(p.apoio, 'chSemanal'), pesquisa: s(p.pesquisa, 'chSemanal'),
       extensao: s(p.extensao, 'chSemanal'), adm: s(p.adm, 'chSemanal')
     };
-    t.extensaoAulas = p.aulas.reduce((x, a) => x + num(a.chExtensao), 0);
     t.total = t.aulas + t.prep + t.apoio + t.pesquisa + t.extensao + t.adm;
     return t;
   }
@@ -90,9 +89,8 @@
     const min = ppc.minutos_hora_aula || 60;
     const chTotal = num(comp.ch_total_horas);
     const chSemanal = r2(chTotal / w);
-    const chExt = r2(num(comp.ch_extensao) / w);
     const aulas = r2(chSemanal * 60 / min);
-    return { chTotal: chTotal, chSemanal: chSemanal, chPrep: chSemanal, chExtensao: chExt, aulas: aulas, minutos: min };
+    return { chTotal: chTotal, chSemanal: chSemanal, chPrep: chSemanal, aulas: aulas, minutos: min };
   }
   function chSemanalPadrao(comp, ppc) { return autoCH(comp, ppc).chSemanal; }
 
@@ -134,8 +132,6 @@
     // componentes repetidos
     const vistos = {};
     p.aulas.forEach((a) => { const k = a.ppcId + '|' + nt(a.componente) + '|' + a.periodo; if (vistos[k]) add('alerta', `Componente repetido: ${a.componente}.`); vistos[k] = 1; });
-    // extensão curricularizada já está dentro das aulas (não somar de novo)
-    if (T.extensaoAulas > 0) add('info', `Extensão curricularizada nas aulas: ${fmt(T.extensaoAulas)} h/sem (já incluída na C.H. das aulas; não somar em Extensão).`);
     // total do PIT
     const total = regimeTotal(p.regime);
     if (Math.abs(T.total - total) > 0.01) add(T.total > total ? 'erro' : 'alerta', `Total do PIT ${fmt(T.total)} h/sem; o regime ${p.regime} exige ${total} h/sem (Art. 19 §1º).`);
@@ -316,7 +312,7 @@
   function render() {
     document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('ativo', b.dataset.view === view));
     const el = $('#app');
-    const fn = { inicio: vInicio, editor: vEditor, validacao: vValidacao, rad: vRad, ppc: vPpc, portarias: vPortarias, horario: vHorario }[view] || vInicio;
+    const fn = { inicio: vInicio, editor: vEditor, validacao: vValidacao, rad: vRad, documento: vDocumento, ppc: vPpc, portarias: vPortarias, horario: vHorario }[view] || vInicio;
     const salvo = ultimoSalvo ? `<p class="pequeno nao-imprimir">Alterações salvas automaticamente neste navegador às ${ultimoSalvo.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.</p>` : '';
     el.innerHTML = (msgGlobal ? `<div class="msg info">${esc(msgGlobal)}</div>` : '') + fn() + salvo;
     msgGlobal = '';
@@ -353,7 +349,6 @@
           <button data-act="copiar" data-id="${p.id}" title="Gera um PIT novo com base neste">Novo PIT a partir deste</button>
           <button data-act="radAbrir" data-id="${p.id}">RAD</button>
           <button data-act="xlsx" data-id="${p.id}">Exportar .xlsx</button>
-          <button data-act="texto" data-id="${p.id}" title="Texto para colar no SEI">Texto (SEI)</button>
           <button class="perigo" data-act="excluir" data-id="${p.id}">Excluir</button>
         </div></div>`;
     }).join('') + '</div></section>';
@@ -386,7 +381,7 @@
 
     // aulas
     html += `<section class="bloco"><h2>Aulas (componentes curriculares dos PPCs)</h2>
-      <table><thead><tr><th>Curso / PPC (ano de aprovação)</th><th>Componente</th><th>Período</th><th>CH total (h-relógio)</th><th>CH semanal (h-relógio)</th><th>Preparação</th><th>Extensão</th><th></th></tr></thead><tbody>`;
+      <table><thead><tr><th>Curso / PPC (ano de aprovação)</th><th>Componente</th><th>Período</th><th>CH total (h-relógio)</th><th>CH semanal (h-relógio)</th><th>Preparação</th><th></th></tr></thead><tbody>`;
     p.aulas.forEach((a, i) => { html += aulaRow(a, i); });
     html += `</tbody></table>
       <div style="margin-top:6px"><button data-act="addAula">+ Aula</button></div></section>`;
@@ -421,7 +416,7 @@
   function aplicaComponente(a, c, pp) {
     const v = autoCH(c, pp);
     a.componente = c.nome; a.periodo = c.periodo == null ? '' : c.periodo; a.tipo = c.tipo;
-    a.chTotal = v.chTotal; a.chSemanal = v.chSemanal; a.chPrep = v.chPrep; a.chExtensao = v.chExtensao;
+    a.chTotal = v.chTotal; a.chSemanal = v.chSemanal; a.chPrep = v.chPrep;
     a.aulasSemana = v.aulas; a.minutosHoraAula = v.minutos; a.curso = pp.curso_nome; a.anoPPC = pp.ano_aprovacao;
   }
 
@@ -444,7 +439,6 @@
       <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(a.chSemanal)}">
           <div class="pequeno">${a.aulasSemana != null ? fmt(a.aulasSemana) + ' aula(s)/sem de ' + (a.minutosHoraAula || '?') + ' min' : 'hora-relógio/sem'}</div></td>
       <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chPrep" data-num="1" value="${fmt(a.chPrep)}"></td>
-      <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chExtensao" data-num="1" value="${fmt(a.chExtensao || 0)}"><div class="pequeno">ext. h/sem</div></td>
       <td><button class="perigo" data-act="del" data-lista="aulas" data-i="${i}">×</button></td></tr>`;
   }
 
@@ -516,7 +510,7 @@
       ${(p.naoPrevistas || []).map((x, i) => `<tr><td><input data-np="${i}" data-f="descricao" value="${esc(x.descricao)}" style="width:100%"></td><td><input class="num" data-np="${i}" data-f="chSemanal" value="${fmt(x.chSemanal)}"></td><td><input data-np="${i}" data-f="comprovacao" value="${esc(x.comprovacao || '')}"></td><td><button class="perigo" data-act="delNP" data-i="${i}">×</button></td></tr>`).join('')}
       </tbody></table><button data-act="addNP">+ Atividade não prevista</button></section>`;
     h += `<section class="bloco"><h2>Complemento / observações</h2><textarea data-k="observacoes">${esc(p.observacoes)}</textarea>
-      <div class="nao-imprimir" style="margin-top:8px"><button class="primario" data-act="print">Imprimir / salvar em PDF</button> <button data-act="xlsx" data-id="${p.id}">Exportar .xlsx</button> <button data-act="texto" data-id="${p.id}">Texto para o SEI (.txt)</button></div></section>`;
+      <div class="nao-imprimir" style="margin-top:8px"><button class="primario" data-act="print">Imprimir / salvar em PDF</button> <button data-act="xlsx" data-id="${p.id}">Exportar .xlsx</button></div></section>`;
     return h;
   }
 
@@ -596,7 +590,6 @@
       else if (act === 'xlsx') { cur = b.dataset.id || cur; save(); exportXlsx(db.pits[cur]); }
       else if (act === 'go') go(b.dataset.view);
       else if (act === 'print') window.print();
-      else if (act === 'texto') { cur = b.dataset.id || cur; save(); exportTexto(db.pits[cur]); }
       else if (act === 'exportJson') exportJson();
       else if (act === 'add' && p) { const l = b.dataset.lista; const novo = l === 'aulas' ? { id: uid(), ppcId: '', curso: '', componente: '', periodo: '', chTotal: 0, chSemanal: 0, chPrep: 0 } : l === 'apoio' ? { id: uid(), atividadeId: '', atividade: '', local: '', portaria: '', chSemanal: 0, nEstudantes: 0 } : { id: uid(), atividadeId: '', atividade: '', portaria: '', inicio: '', fim: '', chSemanal: 0, status: '', relato: '' }; if (l === 'pesquisa' || l === 'extensao') novo.atividade = ''; p[l].push(novo); save(); render(); }
       else if (act === 'addAula' && p) { p.aulas.push({ id: uid(), ppcId: '', curso: '', componente: '', periodo: '', chTotal: 0, chSemanal: 0, chPrep: 0 }); save(); render(); }
@@ -691,59 +684,6 @@
     fr.readAsText(file);
   }
 
-  // Texto simples (UTF-8) do PIT e do RAD, para colar no editor do SEI ou anexar como .txt
-  function textoPitRad(p) {
-    const T = ch(p);
-    const L = [];
-    const nome = (x) => (CATID[x.atividadeId] || {}).nome || x.atividade || x.componente || '';
-    const reg = p.regime === 'DE' ? '40h DE' : p.regime;
-    L.push('PLANO INDIVIDUAL DE TRABALHO E RELATÓRIO DE ATIVIDADES DESENVOLVIDAS');
-    L.push(`Semestre: ${p.semestre || ''}`);
-    L.push(`Campus: ${p.campus || ''}    Coordenação: ${p.coordenacao || ''}`);
-    L.push(`Professor(a): ${p.professor || ''}`);
-    L.push(`Regime de trabalho: ${reg}    Grupo: ${p.grupo}`);
-    L.push('');
-    L.push('1. AULAS (C.H. em horas-relógio por semana)');
-    p.aulas.forEach((a) => L.push(`- ${a.componente} (${a.curso || ''}${a.periodo !== '' && a.periodo != null ? ', ' + a.periodo + 'º período' : ', optativo'}): ${fmt(a.chSemanal)} h/sem; preparação ${fmt(a.chPrep)} h/sem${a.chExtensao ? '; extensão ' + fmt(a.chExtensao) + ' h/sem' : ''}`));
-    L.push(`Subtotal aulas: ${fmt(T.aulas)} h/sem    Preparação: ${fmt(T.prep)} h/sem`);
-    L.push('');
-    L.push('2. ATIVIDADES DE APOIO AO ENSINO');
-    p.apoio.forEach((x) => L.push(`- ${nome(x)} (${x.local || x.portaria || 's/ portaria'}): ${fmt(x.chSemanal)} h/sem`));
-    L.push(`Subtotal: ${fmt(T.apoio)} h/sem`);
-    L.push('');
-    L.push('3. ATIVIDADES DE PESQUISA E INOVAÇÃO');
-    p.pesquisa.forEach((x) => L.push(`- ${nome(x)}: ${fmt(x.chSemanal)} h/sem${x.inicio ? ' (' + dataBR(x.inicio) + ' a ' + dataBR(x.fim) + ')' : ''}`));
-    L.push(`Subtotal: ${fmt(T.pesquisa)} h/sem`);
-    L.push('');
-    L.push('4. ATIVIDADES DE EXTENSÃO');
-    p.extensao.forEach((x) => L.push(`- ${x.atividade || nome(x)} (${x.tipoParticipacao || ''}): ${fmt(x.chSemanal)} h/sem${x.inicio ? ' (' + dataBR(x.inicio) + ' a ' + dataBR(x.fim) + ')' : ''}`));
-    L.push(`Subtotal: ${fmt(T.extensao)} h/sem`);
-    L.push('');
-    L.push('5. ATIVIDADES ADMINISTRATIVO-PEDAGÓGICAS');
-    p.adm.forEach((x) => L.push(`- ${nome(x)} (Portaria: ${x.portaria || 's/ portaria'}): ${fmt(x.chSemanal)} h/sem${x.inicio ? ' (' + dataBR(x.inicio) + ' a ' + dataBR(x.fim) + ')' : ''}`));
-    L.push(`Subtotal: ${fmt(T.adm)} h/sem`);
-    L.push('');
-    L.push(`TOTAL: ${fmt(T.total)} h/sem (regime ${reg})`);
-    L.push('');
-    L.push('RELATO DAS ATIVIDADES (RAD)');
-    const rad = p.rad || {};
-    const relato = (k) => (rad[k] && rad[k].relato) ? rad[k].relato : '—';
-    const status = (k) => (rad[k] && rad[k].status) ? ' [' + rad[k].status + ']' : '';
-    p.aulas.forEach((a) => L.push(`- Ensino: ${a.componente}${status('aula:' + a.id)}: ${relato('aula:' + a.id)}`));
-    [['apoio', p.apoio], ['pesquisa', p.pesquisa], ['extensao', p.extensao], ['adm', p.adm]].forEach(([k, lista]) => lista.forEach((x) => L.push(`- ${nome(x)}${status(k + ':' + x.id)}: ${relato(k + ':' + x.id)}`)));
-    (p.naoPrevistas || []).forEach((x) => L.push(`- Não prevista no PIT: ${x.descricao} (${fmt(x.chSemanal)} h/sem). Comprovação: ${x.comprovacao || '—'}`));
-    L.push('');
-    L.push('OBSERVAÇÕES');
-    L.push(p.observacoes || '—');
-    L.push('');
-    L.push('Documento gerado pela aplicação PIT e RAD (Res. CONSUP/IFPE nº 8/2020).');
-    return L.join('\n');
-  }
-  function exportTexto(p) {
-    if (!p) return;
-    baixar(new Blob([textoPitRad(p)], { type: 'text/plain;charset=utf-8' }), `PIT-RAD_${(p.professor || 'docente').replace(/\s+/g, '_')}_${p.semestre || ''}.txt`);
-  }
-
   function exportJson() {
     const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
     baixar(blob, `pit-rad-backup-${new Date().toISOString().slice(0, 10)}.json`);
@@ -753,37 +693,238 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
 
+  // ---------- documento PIT/RAD (mesmo layout da planilha de entrada) ----------
+  // Um único modelo gera: .xlsx com estilos e mesclagens (sheets PIT e RAD) e visualização HTML para impressão/PDF.
+  const COLS_DOC = 7;                                   // colunas A..G, como na planilha
+  const LARG_DOC = [46, 14, 14, 30, 18, 18, 18];        // larguras (caracteres)
+  const BORDA_DOC = { top: { style: 'thin', color: { rgb: '8A9199' } }, bottom: { style: 'thin', color: { rgb: '8A9199' } }, left: { style: 'thin', color: { rgb: '8A9199' } }, right: { style: 'thin', color: { rgb: '8A9199' } } };
+  const ESTILO_XLSX = {
+    titulo: { font: { bold: true, sz: 14, color: { rgb: '195128' } }, alignment: { horizontal: 'center', vertical: 'center' } },
+    rotulo: { font: { bold: true, sz: 10 }, alignment: { vertical: 'center' } },
+    valor: { font: { sz: 10 }, alignment: { vertical: 'center', wrapText: true }, border: { bottom: { style: 'thin', color: { rgb: '8A9199' } } } },
+    sec: { font: { bold: true, sz: 11, color: { rgb: 'FFFFFF' } }, fill: { patternType: 'solid', fgColor: { rgb: '195128' } }, alignment: { vertical: 'center' } },
+    th: { font: { bold: true, sz: 9 }, fill: { patternType: 'solid', fgColor: { rgb: 'EEEFF1' } }, border: BORDA_DOC, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    td: { font: { sz: 10 }, border: BORDA_DOC, alignment: { vertical: 'center', wrapText: true } },
+    tdn: { font: { sz: 10 }, border: BORDA_DOC, alignment: { horizontal: 'center', vertical: 'center' } },
+    tot: { font: { bold: true, sz: 10 }, fill: { patternType: 'solid', fgColor: { rgb: 'F4F6F8' } }, border: BORDA_DOC, alignment: { horizontal: 'center', vertical: 'center' } },
+    totL: { font: { bold: true, sz: 10 }, fill: { patternType: 'solid', fgColor: { rgb: 'F4F6F8' } }, border: BORDA_DOC, alignment: { vertical: 'center' } },
+    nota: { font: { italic: true, sz: 9, color: { rgb: '555555' } }, alignment: { vertical: 'top', wrapText: true } },
+    txt: { font: { sz: 10 }, alignment: { vertical: 'top', wrapText: true } },
+    assin: { font: { sz: 10 }, alignment: { horizontal: 'center', vertical: 'top', wrapText: true }, border: { top: { style: 'thin', color: { rgb: '000000' } } } },
+    cent: { font: { sz: 9 }, alignment: { horizontal: 'center', vertical: 'top', wrapText: true } },
+    vazio: {},
+  };
+
+  // Constrói linhas de célula: cada item é {v, st, span}; span = colunas mescladas
+  function docNovo() {
+    const rows = [], merges = [], alturas = {};
+    function linha(itens, altura) {
+      const r = rows.length, cells = []; let c = 0;
+      (itens || []).forEach((it) => {
+        if (it === null || typeof it !== 'object') it = { v: it };
+        const span = it.span || 1, st = it.st || 'td';
+        cells.push({ c: c, v: it.v == null ? '' : it.v, st: st, span: span });
+        if (span > 1) merges.push({ s: { r: r, c: c }, e: { r: r, c: c + span - 1 } });
+        c += span;
+      });
+      if (c > COLS_DOC) throw new Error('linha com mais de ' + COLS_DOC + ' colunas');
+      if (altura) alturas[r] = altura;
+      rows.push(cells);
+    }
+    return { rows: rows, merges: merges, alturas: alturas, linha: linha };
+  }
+
+  function regimeDoc(reg) {
+    const m = { '20h': '( ) 20h   ( ) 40h   ( ) DE', '40h': '( ) 20h   ( X ) 40h   ( ) DE', DE: '( ) 20h   ( ) 40h   ( X ) DE' };
+    return m[reg] || reg;
+  }
+
+  // Cabeçalho idêntico ao da planilha (linhas 2 a 7)
+  function docCabecalho(d, p, titulo) {
+    const L = d.linha;
+    L([]);
+    L([{ v: titulo, st: 'titulo', span: 7 }], 26);
+    L([{ v: '', st: 'vazio', span: 5 }, { v: 'Semestre', st: 'rotulo' }, { v: p.semestre || '', st: 'valor' }]);
+    L([]);
+    L([{ v: 'CAMPUS:', st: 'rotulo' }, { v: p.campus || '', st: 'valor', span: 3 }, { v: 'COORDENAÇÃO:', st: 'rotulo' }, { v: p.coordenacao || '', st: 'valor', span: 2 }]);
+    L([]);
+    L([{ v: 'PROFESSOR (A):', st: 'rotulo' }, { v: '', st: 'vazio', span: 3 }, { v: 'GRUPO', st: 'rotulo' }, { v: 'REGIME DE TRABALHO:', st: 'rotulo', span: 2 }]);
+    L([{ v: p.professor || '', st: 'valor', span: 4 }, { v: p.grupo || '', st: 'tot' }, { v: regimeDoc(p.regime), st: 'valor', span: 2 }], 18);
+  }
+
+  function docPit(p) {
+    const d = docNovo(), L = d.linha, T = ch(p);
+    docCabecalho(d, p, 'PLANO INDIVIDUAL DE TRABALHO');
+    L([]);
+    L([{ v: 'AS CARGAS HORÁRIAS DEVERÃO SER INFORMADAS EM HORAS DE 60 MINUTOS', st: 'nota', span: 7 }]);
+    L([]);
+    // AULAS
+    L([{ v: 'AULAS', st: 'sec', span: 7 }], 18);
+    L([{ v: 'COMPONENTES CURRICULARES', st: 'th', span: 3 }, { v: 'CURSO', st: 'th' }, { v: 'C.H. TOTAL DO COMPONENTE', st: 'th' }, { v: 'C.H. SEMANAL', st: 'th' }, { v: 'C.H. de PREPARAÇÃO DE AULAS', st: 'th' }], 30);
+    let somaTotal = 0;
+    p.aulas.forEach((a) => {
+      somaTotal += num(a.chTotal);
+      L([{ v: a.componente || '', st: 'td', span: 3 }, { v: a.curso || '', st: 'td' }, { v: num(a.chTotal), st: 'tdn' }, { v: num(a.chSemanal), st: 'tdn' }, { v: num(a.chPrep), st: 'tdn' }]);
+    });
+    L([{ v: 'TOTAL', st: 'totL', span: 3 }, { v: '', st: 'tot' }, { v: r2(somaTotal), st: 'tot' }, { v: r2(T.aulas), st: 'tot' }, { v: r2(T.prep), st: 'tot' }]);
+    L([]);
+    // APOIO AO ENSINO
+    L([{ v: 'ATIVIDADES DE APOIO AO ENSINO', st: 'sec', span: 7 }], 18);
+    L([{ v: 'ATIVIDADE', st: 'th', span: 3 }, { v: 'Local/Horário/Portaria', st: 'th' }, { v: '', st: 'th', span: 2 }, { v: 'C.H. Semanal', st: 'th' }], 24);
+    p.apoio.forEach((x) => L([{ v: nomeAtividade(x), st: 'td', span: 3 }, { v: x.local || x.portaria || '', st: 'td' }, { v: '', st: 'td', span: 2 }, { v: num(x.chSemanal), st: 'tdn' }]));
+    L([{ v: 'TOTAL', st: 'totL', span: 6 }, { v: r2(T.apoio), st: 'tot' }]);
+    L([]);
+    // PESQUISA
+    L([{ v: 'ATIVIDADES DE PESQUISA', st: 'sec', span: 7 }], 18);
+    L([{ v: 'Descrição da atividade', st: 'th', span: 6 }, { v: 'C.H. Semanal', st: 'th' }], 24);
+    if (!p.pesquisa.length) L([{ v: 'Não se aplica', st: 'td', span: 6 }, { v: '', st: 'tdn' }]);
+    p.pesquisa.forEach((x) => L([{ v: nomeAtividade(x), st: 'td', span: 6 }, { v: num(x.chSemanal), st: 'tdn' }]));
+    L([{ v: 'TOTAL', st: 'totL', span: 6 }, { v: r2(T.pesquisa), st: 'tot' }]);
+    L([]);
+    // EXTENSÃO
+    L([{ v: 'ATIVIDADES DE EXTENSÃO', st: 'sec', span: 7 }], 18);
+    L([{ v: 'Projeto', st: 'th', span: 3 }, { v: 'Tipo de Participação', st: 'th' }, { v: 'Início (M/A)', st: 'th' }, { v: 'Término (M/A)', st: 'th' }, { v: 'C.H. Semanal', st: 'th' }], 24);
+    p.extensao.forEach((x) => L([{ v: nomeAtividade(x), st: 'td', span: 3 }, { v: x.tipoParticipacao || '', st: 'td' }, { v: dataBR(x.inicio), st: 'tdn' }, { v: dataBR(x.fim), st: 'tdn' }, { v: num(x.chSemanal), st: 'tdn' }]));
+    L([{ v: 'TOTAL', st: 'totL', span: 6 }, { v: r2(T.extensao), st: 'tot' }]);
+    L([]);
+    // ADMINISTRATIVO-PEDAGÓGICO
+    L([{ v: 'ATIVIDADES ADMINISTRATIVO-PEDAGÓGICAS', st: 'sec', span: 7 }], 18);
+    L([{ v: 'Atividade', st: 'th', span: 3 }, { v: 'Portaria', st: 'th' }, { v: 'Início (M/A)', st: 'th' }, { v: 'Término (M/A)', st: 'th' }, { v: 'C.H. Semanal', st: 'th' }], 24);
+    p.adm.forEach((x) => L([{ v: nomeAtividade(x), st: 'td', span: 3 }, { v: x.portaria || '', st: 'td' }, { v: dataBR(x.inicio), st: 'tdn' }, { v: dataBR(x.fim), st: 'tdn' }, { v: num(x.chSemanal), st: 'tdn' }]));
+    L([{ v: 'TOTAL', st: 'totL', span: 6 }, { v: r2(T.adm), st: 'tot' }]);
+    L([]);
+    // DISTRIBUIÇÃO
+    L([{ v: 'DISTRIBUIÇÃO DA CARGA HORÁRIA', st: 'sec', span: 7 }], 18);
+    L(['AULAS', 'PREPARAÇÃO DE AULAS', 'APOIO AO ENSINO', 'PESQUISA', 'EXTENSÃO', 'ADMINISTRATIVO PEDAGÓGICO', 'TOTAL/SOMA'].map((t) => ({ v: t, st: 'th' })), 30);
+    L([{ v: r2(T.aulas), st: 'tot' }, { v: r2(T.prep), st: 'tot' }, { v: r2(T.apoio), st: 'tot' }, { v: r2(T.pesquisa), st: 'tot' }, { v: r2(T.extensao), st: 'tot' }, { v: r2(T.adm), st: 'tot' }, { v: r2(T.total), st: 'tot' }]);
+    L([]);
+    // COMPLEMENTO
+    L([{ v: 'COMPLEMENTO/OBSERVAÇÕES', st: 'sec', span: 7 }], 18);
+    L([{ v: p.observacoes || '', st: 'txt', span: 7 }], 60);
+    L([]);
+    docAssinaturas(d, [['DOCENTE', 'COORDENAÇÃO', 'DEPARTAMENTO'], ['DIREÇÃO DE PESQUISA', 'DIREÇÃO DE EXTENSÃO', 'DIREÇÃO DE ENSINO']]);
+    return d;
+  }
+
+  function docRad(p) {
+    const d = docNovo(), L = d.linha, rad = p.rad || {};
+    const r = (k) => rad[k] || {};
+    docCabecalho(d, p, 'RELATÓRIO DE ATIVIDADES DESENVOLVIDAS');
+    L([]);
+    L([{ v: 'TODAS AS ATIVIDADES DESENVOLVIDAS DEVERÃO SER COMPROVADAS (ART. 21)', st: 'nota', span: 7 }]);
+    L([]);
+    const bloco = (titulo, itens) => {
+      L([{ v: titulo, st: 'sec', span: 7 }], 18);
+      L([{ v: 'Atividade (conforme PIT)', st: 'th', span: 4 }, { v: 'Status', st: 'th' }, { v: 'Relato e comprovação', st: 'th', span: 2 }], 24);
+      if (!itens.length) L([{ v: '—', st: 'td', span: 4 }, { v: '', st: 'td' }, { v: '', st: 'td', span: 2 }]);
+      itens.forEach((it) => L([{ v: it.texto, st: 'td', span: 4 }, { v: it.status, st: 'tdn' }, { v: it.relato, st: 'td', span: 2 }], 30));
+      L([]);
+    };
+    bloco('ATIVIDADES DE ENSINO', p.aulas.map((a) => {
+      const k = 'aula:' + a.id;
+      return { texto: `${a.componente} - ${a.curso || ''} - C.H de ${fmt(a.chSemanal)}hr(s) por semana`, status: r(k).status || '', relato: r(k).relato || '' };
+    }));
+    const outros = (pref, lista) => lista.map((x) => {
+      const k = pref + ':' + x.id;
+      return { texto: `${nomeAtividade(x)} - C.H de ${fmt(x.chSemanal)}hr(s) por semana`, status: r(k).status || '', relato: r(k).relato || '' };
+    });
+    bloco('ATIVIDADES DE APOIO AO ENSINO', outros('apoio', p.apoio));
+    bloco('ATIVIDADES DE PESQUISA E INOVAÇÃO', outros('pesquisa', p.pesquisa));
+    bloco('ATIVIDADES DE EXTENSÃO', outros('extensao', p.extensao));
+    bloco('ATIVIDADES ADMINISTRATIVO-PEDAGÓGICAS', outros('adm', p.adm));
+    if ((p.naoPrevistas || []).length) {
+      L([{ v: 'ATIVIDADES NÃO PREVISTAS NO PIT (ART. 21 §1º)', st: 'sec', span: 7 }], 18);
+      L([{ v: 'Descrição', st: 'th', span: 4 }, { v: 'C.H. semanal', st: 'th' }, { v: 'Comprovação', st: 'th', span: 2 }], 24);
+      p.naoPrevistas.forEach((x) => L([{ v: x.descricao || '', st: 'td', span: 4 }, { v: num(x.chSemanal), st: 'tdn' }, { v: x.comprovacao || '', st: 'td', span: 2 }]));
+      L([]);
+    }
+    L([{ v: 'COMPLEMENTO/OBSERVAÇÕES', st: 'sec', span: 7 }], 18);
+    L([{ v: p.observacoes || '', st: 'txt', span: 7 }], 60);
+    L([]);
+    docAssinaturas(d, [['DOCENTE', 'COORDENAÇÃO', 'DEPARTAMENTO'], ['DIREÇÃO DE PESQUISA', 'DIREÇÃO DE EXTENSÃO', 'DIREÇÃO DE ENSINO']]);
+    return d;
+  }
+
+  function docAssinaturas(d, grupos) {
+    grupos.forEach((rot) => {
+      d.linha([{ v: '', st: 'assin', span: 2 }, { v: '', st: 'vazio' }, { v: '', st: 'assin', span: 2 }, { v: '', st: 'vazio' }, { v: '', st: 'assin' }], 30);
+      d.linha([{ v: rot[0], st: 'cent', span: 2 }, { v: '', st: 'vazio' }, { v: rot[1], st: 'cent', span: 2 }, { v: '', st: 'vazio' }, { v: rot[2], st: 'cent' }]);
+      d.linha([]);
+    });
+  }
+
+  function nomeAtividade(x) {
+    return (CATID[x.atividadeId] || {}).nome || x.atividade || x.componente || '';
+  }
+
+  // Converte o modelo em planilha .xlsx com estilos, mesclagens e larguras
+  function paraXlsx(d, nomeAba) {
+    const ws = {};
+    let maxR = 0;
+    d.rows.forEach((cells, r) => {
+      maxR = Math.max(maxR, r);
+      cells.forEach((cl) => {
+        const estilo = ESTILO_XLSX[cl.st] || ESTILO_XLSX.td;
+        for (let k = 0; k < cl.span; k++) {
+          const addr = XLSX.utils.encode_cell({ r: r, c: cl.c + k });
+          if (k === 0) {
+            const isNum = typeof cl.v === 'number';
+            const cel = { t: isNum ? 'n' : 's', v: isNum ? cl.v : String(cl.v), s: estilo };
+            if (isNum) cel.z = '0.00';
+            ws[addr] = cel;
+          } else {
+            ws[addr] = { t: 's', v: '', s: estilo };
+          }
+        }
+      });
+    });
+    ws['!ref'] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: maxR, c: COLS_DOC - 1 } });
+    ws['!merges'] = d.merges;
+    ws['!cols'] = LARG_DOC.map((w) => ({ wch: w }));
+    ws['!rows'] = Object.keys(d.alturas).map((r) => ({ hpt: d.alturas[r] }));
+    return ws;
+  }
+
+  // Visualização HTML com as mesmas tabelas (para impressão/PDF)
+  function paraHtml(d) {
+    const cols = LARG_DOC.map((w) => `<col style="width:${(w / LARG_DOC.reduce((a, b) => a + b, 0) * 100).toFixed(2)}%">`).join('');
+    let h = `<table class="doc"><colgroup>${cols}</colgroup>`;
+    d.rows.forEach((cells, r) => {
+      const alt = d.alturas[r] ? ` style="height:${d.alturas[r]}pt"` : '';
+      h += `<tr${alt}>`;
+      if (!cells.length) h += `<td colspan="${COLS_DOC}" class="c-vazio"></td>`;
+      cells.forEach((cl) => {
+        const sp = cl.span > 1 ? ` colspan="${cl.span}"` : '';
+        const val = typeof cl.v === 'number' ? fmt(cl.v) : esc(String(cl.v));
+        h += `<td class="c-${cl.st}"${sp}>${val}</td>`;
+      });
+      h += '</tr>';
+    });
+    return h + '</table>';
+  }
+
+  function nomeArquivo(p, tipo) {
+    return `${tipo}_${(p.professor || 'docente').replace(/\s+/g, '_')}_${p.semestre || ''}.xlsx`;
+  }
+
   function exportXlsx(p) {
     if (!p) return;
-    const T = ch(p);
-    const aoa = [['PLANO INDIVIDUAL DE TRABALHO'], ['Semestre', p.semestre], ['Campus', p.campus], ['Coordenação', p.coordenacao], ['Professor(a)', p.professor], ['Grupo', p.grupo], ['Regime', p.regime], [],
-      ['AULAS'], ['Componente', 'Curso', 'Período', 'C.H. total', 'C.H. semanal', 'Preparação']];
-    p.aulas.forEach((a) => aoa.push([a.componente, a.curso, a.periodo, a.chTotal, a.chSemanal, a.chPrep]));
-    aoa.push(['TOTAL', '', '', '', T.aulas, T.prep], [], ['ATIVIDADES DE APOIO AO ENSINO'], ['Atividade', 'Local/Portaria', 'C.H. semanal']);
-    p.apoio.forEach((a) => aoa.push([(CATID[a.atividadeId] || {}).nome || a.atividade, a.local, a.chSemanal]));
-    aoa.push([], ['ATIVIDADES DE PESQUISA'], ['Atividade', 'C.H. semanal']);
-    p.pesquisa.forEach((a) => aoa.push([(CATID[a.atividadeId] || {}).nome || a.atividade, a.chSemanal]));
-    aoa.push([], ['ATIVIDADES DE EXTENSÃO'], ['Projeto', 'Participação', 'Início', 'Término', 'C.H. semanal']);
-    p.extensao.forEach((a) => aoa.push([a.atividade, a.tipoParticipacao, a.inicio, a.fim, a.chSemanal]));
-    aoa.push([], ['ATIVIDADES ADMINISTRATIVO-PEDAGÓGICAS'], ['Atividade', 'Portaria', 'Início', 'Término', 'C.H. semanal']);
-    p.adm.forEach((a) => aoa.push([(CATID[a.atividadeId] || {}).nome || a.atividade, a.portaria, a.inicio, a.fim, a.chSemanal]));
-    aoa.push([], ['DISTRIBUIÇÃO', 'Aulas', 'Preparação', 'Apoio', 'Pesquisa', 'Extensão', 'Adm.-ped.', 'Total'], ['h/sem', T.aulas, T.prep, T.apoio, T.pesquisa, T.extensao, T.adm, T.total]);
-    aoa.push([], ['VALIDAÇÃO'], ...validar(p).map((m) => [m.nivel, m.msg]));
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), 'PIT');
-    const rad = p.rad || {};
-    const linhasRad = [['RELATÓRIO DE ATIVIDADES DESENVOLVIDAS', p.semestre], ['Professor(a)', p.professor], [], ['Tipo', 'Atividade', 'C.H. semanal', 'Status', 'Relato e comprovação']];
-    const nome = (x) => (CATID[x.atividadeId] || {}).nome || x.atividade || x.componente || '';
-    const tipos = [['Ensino', p.aulas, 'aula'], ['Apoio ao ensino', p.apoio, 'apoio'], ['Pesquisa e inovação', p.pesquisa, 'pesquisa'], ['Extensão', p.extensao, 'extensao'], ['Administrativo-pedagógico', p.adm, 'adm']];
-    tipos.forEach(([rot, lista, pref]) => lista.forEach((x) => {
-      const r = rad[pref + ':' + x.id] || {};
-      linhasRad.push([rot, nome(x), x.chSemanal, r.status || '', r.relato || '']);
-    }));
-    linhasRad.push([], ['Atividades não previstas no PIT']);
-    (p.naoPrevistas || []).forEach((x) => linhasRad.push(['Não prevista', x.descricao, x.chSemanal, '', x.comprovacao || '']));
-    linhasRad.push([], ['Observações', p.observacoes || '']);
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(linhasRad), 'RAD');
-    XLSX.writeFile(wb, `PIT_${(p.professor || 'docente').replace(/\s+/g, '_')}_${p.semestre || ''}.xlsx`);
+    XLSX.utils.book_append_sheet(wb, paraXlsx(docPit(p), 'PIT'), 'PIT');
+    XLSX.utils.book_append_sheet(wb, paraXlsx(docRad(p), 'RAD'), 'RAD');
+    XLSX.writeFile(wb, nomeArquivo(p, 'PIT_RAD'), { cellStyles: true });
+  }
+
+  // Tela "Documento": PIT e RAD no layout da planilha, para imprimir ou salvar em PDF
+  function vDocumento() {
+    const p = pit();
+    if (!p) return '<section class="bloco"><p>Abra um PIT para visualizar o documento.</p></section>';
+    return `<section class="bloco nao-imprimir"><h2>Documento (layout da planilha PIT/RAD)</h2>
+      <p class="pequeno">Mesmo formato das planilhas de entrada. Para PDF, use “Imprimir / salvar em PDF” e escolha “Salvar como PDF”.</p>
+      <button class="primario" data-act="xlsx" data-id="${p.id}">Baixar planilha (.xlsx)</button>
+      <button data-act="print">Imprimir / salvar em PDF</button></section>
+      <section class="bloco doc-wrap"><h3>PLANO INDIVIDUAL DE TRABALHO</h3>${paraHtml(docPit(p))}</section>
+      <section class="bloco doc-wrap" style="page-break-before:always"><h3>RELATÓRIO DE ATIVIDADES DESENVOLVIDAS</h3>${paraHtml(docRad(p))}</section>`;
   }
 
   // ---------- início ----------

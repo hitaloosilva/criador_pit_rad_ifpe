@@ -16,8 +16,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 1º módulo; 60 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º módulo; 60 h/a"
     },
     {
       "nome": "Informática",
@@ -26,8 +25,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 1º módulo; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º módulo; 40 h/a"
     },
     {
       "nome": "Introdução à Metodologia Científica",
@@ -36,8 +34,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 2º módulo; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º módulo; 40 h/a"
     },
     {
       "nome": "Sociologia do Trabalho",
@@ -46,8 +43,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 1º módulo; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º módulo; 40 h/a"
     },
     {
       "nome": "Ética Profissional",
@@ -56,8 +52,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 3º módulo; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 3º módulo; 40 h/a"
     },
     {
       "nome": "Segurança do Trabalho",
@@ -66,8 +61,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 1º módulo; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º módulo; 40 h/a"
     },
     {
       "nome": "Gestão e Empreendimentos Agroindustriais",
@@ -76,8 +70,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 2º módulo; 80 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º módulo; 80 h/a"
     },
     {
       "nome": "Educação Ambiental e Resíduos Agroindustriais",
@@ -86,8 +79,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 1º módulo; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º módulo; 40 h/a"
     },
     {
       "nome": "Química dos Alimentos",
@@ -96,8 +88,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 1º módulo; 60 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º módulo; 60 h/a"
     },
     {
       "nome": "Microbiologia dos Alimentos",
@@ -106,8 +97,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 1º módulo; 60 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º módulo; 60 h/a"
     },
     {
       "nome": "Nutrição",
@@ -116,8 +106,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 1º módulo; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º módulo; 40 h/a"
     },
     {
       "nome": "Análise Físico-Química de Alimentos",
@@ -126,8 +115,7 @@
       "ch_semanal": 5,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 2º módulo; 100 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º módulo; 100 h/a"
     },
     {
       "nome": "Análise Microbiológica de Alimentos",
@@ -136,8 +124,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 2º módulo; 80 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º módulo; 80 h/a"
     },
     {
       "nome": "Análise Sensorial",
@@ -146,8 +133,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 1º módulo; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º módulo; 40 h/a"
     },
     {
       "nome": "Segurança Alimentar",
@@ -156,8 +142,7 @@
       "ch_semanal": 4,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 2º módulo; 80 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º módulo; 80 h/a"
     },
     {
       "nome": "Conservação de Alimentos",
@@ -166,8 +151,7 @@
       "ch_semanal": 3,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 1º módulo; 60 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 1º módulo; 60 h/a"
     },
     {
       "nome": "Tecnologia na Obtenção do Leite",
@@ -176,8 +160,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 2º módulo; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º módulo; 40 h/a"
     },
     {
       "nome": "Controle de Qualidade e Legislação de Processamento de Produtos Lácteos",
@@ -186,8 +169,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 2º módulo; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º módulo; 40 h/a"
     },
     {
       "nome": "Tecnologia no Processamento de Produtos Lácteos",
@@ -196,8 +178,7 @@
       "ch_semanal": 5,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 3º módulo; 100 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 3º módulo; 100 h/a"
     },
     {
       "nome": "Tecnologia no Processamento de Frutas e Hortaliças",
@@ -206,8 +187,7 @@
       "ch_semanal": 6,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 3º módulo; 120 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 3º módulo; 120 h/a"
     },
     {
       "nome": "Tecnologia no Processamento de Produtos Cárneos",
@@ -216,8 +196,7 @@
       "ch_semanal": 6,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 3º módulo; 120 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 3º módulo; 120 h/a"
     },
     {
       "nome": "Tecnologia no Processamento de Massas Alimentícias",
@@ -226,8 +205,7 @@
       "ch_semanal": 6,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 3º módulo; 120 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 3º módulo; 120 h/a"
     },
     {
       "nome": "Tecnologia no Processamento de Saneantes",
@@ -236,8 +214,7 @@
       "ch_semanal": 2,
       "tipo": "obrigatorio",
       "pagina_pdf": 25,
-      "observacao": "semestral; 2º módulo; 40 h/a",
-      "ch_extensao": 0.0
+      "observacao": "semestral; 2º módulo; 40 h/a"
     },
     {
       "nome": "Estágio Curricular Supervisionado",
@@ -246,8 +223,7 @@
       "ch_semanal": null,
       "tipo": "estagio",
       "pagina_pdf": 25,
-      "observacao": "CH de estágio (linha da matriz); sem módulo indicado",
-      "ch_extensao": 0.0
+      "observacao": "CH de estágio (linha da matriz); sem módulo indicado"
     }
   ],
   "notas_extracao": [
