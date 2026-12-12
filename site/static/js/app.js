@@ -387,7 +387,14 @@
         <input id="imp-portarias" class="sr-only" type="file" accept=".pdf,.txt,application/pdf,text/plain" multiple data-act="importPortarias">
       </div>
       <p class="pequeno">${(db.portarias || []).length} portaria(s) cadastrada(s). Elas alimentam os campos do PIT e são conferidas no RAD (<button type="button" class="linkbtn" data-act="go" data-view="rad">RAD</button>).</p>
-      <p class="pequeno">Buscar portarias online (fontes oficiais): <a href="https://portal.ifpe.edu.br/servidor/boletins-de-servico/" target="_blank" rel="noopener">Boletins de Serviço do IFPE</a> · <a href="https://boletim.sigepe.gov.br/" target="_blank" rel="noopener">SIGEPE Publicação</a> · <a href="https://portal.ifpe.edu.br/belo-jardim/o-campus/documentos/" target="_blank" rel="noopener">Documentos do campus</a> · <a href="https://sei.ifpe.edu.br/" target="_blank" rel="noopener">SEI</a>. Baixe o PDF e importe acima.</p>
+      <p class="pequeno">Buscar portarias online (fontes públicas oficiais): <a href="https://portal.ifpe.edu.br/servidor/boletins-de-servico/" target="_blank" rel="noopener">Boletins de Serviço do IFPE</a> · <a href="https://portal.ifpe.edu.br/belo-jardim/o-campus/documentos/" target="_blank" rel="noopener">Documentos do campus</a> · <a href="https://www.in.gov.br/servicos/diario-oficial-da-uniao" target="_blank" rel="noopener">Diário Oficial da União (IN)</a> · <a href="https://boletim.sigepe.gov.br/" target="_blank" rel="noopener">SIGEPE Publicação</a>. Baixe o PDF e importe acima.</p>
+      <div class="busca-portaria nao-imprimir">
+        <label class="campo">Buscar portaria por nº/ano ou trecho
+          <span class="busca-linha"><input id="busca-portaria-q" type="search" placeholder="ex.: CBLJ 43 2026 ou NAPNE" aria-label="Texto da busca de portaria">
+          <button type="button" class="btn btn--secondary" data-act="buscaPortaria">Buscar no DOU e no IFPE</button></span>
+        </label>
+        <p class="pequeno" id="busca-portaria-resultado" aria-live="polite">A busca abre as fontes públicas com o termo já preenchido (DOU e site do IFPE). Portarias de campus costumam estar nos Boletins de Serviço; as de reitoria, também no DOU.</p>
+      </div>
       <p class="pequeno">${(db.horario && db.horario.slots ? db.horario.slots.length : 0)} horários importados. As sugestões por docente continuam em <button type="button" class="linkbtn" data-act="go" data-view="horario">Horário</button> (a partir do PIT aberto).</p>
       <p class="pequeno">Ao importar o PIT do semestre anterior, o RAD do semestre é gerado automaticamente a partir dele.</p>
     </section>`;
@@ -784,6 +791,18 @@
       else if (act === 'verAnexo' && p) { const a = (p.anexos || [])[+b.dataset.i]; if (a && a.dados) window.open(a.dados, '_blank'); }
       else if (act === 'delPort') { db.portarias.splice(+b.dataset.i, 1); save(); render(); }
       else if (act === 'sugerirHorario') go('horario');
+      else if (act === 'buscaPortaria') {
+        const qEl = document.getElementById('busca-portaria-q');
+        const termo = qEl ? qEl.value.trim() : '';
+        const res = document.getElementById('busca-portaria-resultado');
+        if (!termo) { if (res) res.textContent = 'Digite um número/ano ou trecho (ex.: CBLJ 43 2026) para buscar.'; return; }
+        const q = encodeURIComponent(termo);
+        const dou = 'https://www.in.gov.br/consulta/-/buscar/dou?q=' + q;
+        const ifpe = 'https://portal.ifpe.edu.br/?s=' + q;
+        window.open(dou, '_blank', 'noopener');
+        window.open(ifpe, '_blank', 'noopener');
+        if (res) res.textContent = 'Buscando "' + termo + '" no Diário Oficial da União e no site do IFPE (duas abas). Baixe o PDF e importe acima.';
+      }
       else if (act === 'addSug' && p) {
         const s = sugestoes[+b.dataset.i];
         if (s) { p.aulas.push(montaAulaHorario(s)); save(); msgGlobal = 'Aula adicionada a partir do horário.'; go('editor'); }
