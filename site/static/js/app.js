@@ -442,14 +442,14 @@
       <div class="botoes"><button data-act="addAula">+ Aula</button> <button data-act="sugerirHorario">Sugerir do horário</button></div></section>`;
 
     // apoio
-    html += `<section class="bloco"><h2>Atividades de apoio ao ensino</h2><div class="table-wrap"><table><thead><tr><th>Atividade (Anexo I)</th><th>Local / portaria</th><th>C.H. semanal</th><th>Estudantes</th><th></th></tr></thead><tbody>`;
+    html += `<section class="bloco"><h2>Atividades de apoio ao ensino</h2><div class="table-wrap"><table class="t-ativ"><thead><tr><th class="tw-atv">Atividade (Anexo I)</th><th class="tw-desc">Local / portaria</th><th class="tw-ch">C.H. semanal</th><th class="tw-n">Estudantes</th><th class="tw-x"><span class="sr-only">Excluir</span></th></tr></thead><tbody>`;
     p.apoio.forEach((it, i) => {
       const c = CATID[it.atividadeId];
-      html += `<tr><td>${selectCat('apoio', it.atividadeId).replace('data-act="setCat"', `data-act="setCat" data-lista="apoio" data-i="${i}"`)}<div class="pequeno">${c ? esc(c.nome) + (c.max != null ? ` · máx ${c.max} h/sem` : '') + (c.por_estudante ? ` · ${c.por_estudante} h por estudante` : '') : esc(it.atividade || '')}</div></td>
-        <td>${portariaSelect('apoio', i, it.portaria || it.local)}<textarea class="txt-desc" rows="3" data-lista="apoio" data-i="${i}" data-f="local" placeholder="Local, horário ou portaria">${esc(it.local || '')}</textarea></td>
-        <td><input class="num" data-lista="apoio" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(it.chSemanal)}"></td>
-        <td><input class="num" data-lista="apoio" data-i="${i}" data-f="nEstudantes" data-num="1" value="${it.nEstudantes || ''}"></td>
-        <td><button class="perigo" data-act="del" data-lista="apoio" data-i="${i}">×</button></td></tr>`;
+      html += `<tr><td class="tw-atv">${selectCat('apoio', it.atividadeId).replace('data-act="setCat"', `data-act="setCat" data-lista="apoio" data-i="${i}"`)}<div class="pequeno">${c ? esc(c.nome) + (c.max != null ? ` · máx ${c.max} h/sem` : '') + (c.por_estudante ? ` · ${c.por_estudante} h por estudante` : '') : esc(it.atividade || '')}</div></td>
+        <td class="tw-desc">${portariaSelect('apoio', i, it.portaria || it.local)}<textarea class="txt-desc" rows="3" data-lista="apoio" data-i="${i}" data-f="local" placeholder="Local, horário ou portaria">${esc(it.local || '')}</textarea></td>
+        <td class="tw-ch"><input class="num" data-lista="apoio" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(it.chSemanal)}"></td>
+        <td class="tw-n"><input class="num" data-lista="apoio" data-i="${i}" data-f="nEstudantes" data-num="1" value="${it.nEstudantes || ''}" inputmode="numeric"></td>
+        <td class="tw-x"><button class="perigo" data-act="del" data-lista="apoio" data-i="${i}">×</button></td></tr>`;
     });
     html += `</tbody></table></div><div class="botoes"><button data-act="add" data-lista="apoio">+ Apoio ao ensino</button></div></section>`;
 
@@ -502,16 +502,16 @@
   }
 
   function bloco3(lista, titulo, arr, cols, adm) {
-    let h = `<section class="bloco"><h2>${titulo}</h2><div class="table-wrap"><table><thead><tr><th>Atividade (Anexo I)</th>${adm ? '<th>Portaria</th>' : '<th>Descrição</th>'}<th>${cols[1]}</th><th>${cols[2]}</th><th>C.H. semanal</th><th></th></tr></thead><tbody>`;
+    let h = `<section class="bloco"><h2>${titulo}</h2><div class="table-wrap"><table class="t-ativ"><thead><tr><th class="tw-atv">Atividade (Anexo I)</th>${adm ? '<th class="tw-desc">Portaria</th>' : '<th class="tw-desc">Descrição</th>'}<th class="tw-data">${cols[1]}</th><th class="tw-data">${cols[2]}</th><th class="tw-ch">C.H. semanal</th><th class="tw-x"><span class="sr-only">Excluir</span></th></tr></thead><tbody>`;
     arr.forEach((it, i) => {
       const c = CATID[it.atividadeId];
-      h += `<tr><td>${selectCat(lista, it.atividadeId).replace('data-act="setCat"', `data-act="setCat" data-lista="${lista}" data-i="${i}"`)}
+      h += `<tr><td class="tw-atv">${selectCat(lista, it.atividadeId).replace('data-act="setCat"', `data-act="setCat" data-lista="${lista}" data-i="${i}"`)}
           <div class="pequeno">${c && c.max != null ? `máx ${c.max} h/sem` : ''} ${c && c.nota ? esc(c.nota) : ''}</div></td>
-        <td>${adm ? `${portariaSelect(lista, i, it.portaria)}<textarea class="txt-desc" rows="3" data-lista="${lista}" data-i="${i}" data-f="portaria" placeholder="Portaria / ato de designação">${esc(it.portaria || '')}</textarea>` : `<textarea class="txt-desc" rows="3" data-lista="${lista}" data-i="${i}" data-f="atividade" placeholder="Descrição da atividade">${esc(it.atividade || '')}</textarea>`}</td>
-        <td><input type="date" data-lista="${lista}" data-i="${i}" data-f="inicio" value="${esc(it.inicio || '')}"></td>
-        <td><input type="date" data-lista="${lista}" data-i="${i}" data-f="fim" value="${esc(it.fim || '')}"></td>
-        <td><input class="num" data-lista="${lista}" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(it.chSemanal)}"></td>
-        <td><button class="perigo" data-act="del" data-lista="${lista}" data-i="${i}">×</button></td></tr>`;
+        <td class="tw-desc">${adm ? `${portariaSelect(lista, i, it.portaria)}<textarea class="txt-desc" rows="3" data-lista="${lista}" data-i="${i}" data-f="portaria" placeholder="Portaria / ato de designação">${esc(it.portaria || '')}</textarea>` : `<textarea class="txt-desc" rows="3" data-lista="${lista}" data-i="${i}" data-f="atividade" placeholder="Descrição da atividade">${esc(it.atividade || '')}</textarea>`}</td>
+        <td class="tw-data"><input type="date" data-lista="${lista}" data-i="${i}" data-f="inicio" value="${esc(it.inicio || '')}"></td>
+        <td class="tw-data"><input type="date" data-lista="${lista}" data-i="${i}" data-f="fim" value="${esc(it.fim || '')}"></td>
+        <td class="tw-ch"><input class="num" data-lista="${lista}" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(it.chSemanal)}"></td>
+        <td class="tw-x"><button class="perigo" data-act="del" data-lista="${lista}" data-i="${i}">×</button></td></tr>`;
     });
     h += `</tbody></table></div><div class="botoes"><button data-act="add" data-lista="${lista}">+ ${CATEGORIAS[lista]}</button></div></section>`;
     return h;

@@ -242,3 +242,14 @@ table.t-aulas td.w-per { text-align: center; }
 /* Textos longos editáveis (descrição/local/portaria): área multilinha */
 textarea.txt-desc { width: 100%; min-height: 4.5rem; line-height: 1.45; resize: vertical; }
 td textarea.txt-desc { min-width: 12rem; }
+
+/* Tabelas de atividades: larguras por conteúdo (menos espaço vazio) */
+table.t-ativ th.tw-atv, table.t-ativ td.tw-atv { width: 34%; }
+table.t-ativ th.tw-desc, table.t-ativ td.tw-desc { width: 34%; }
+table.t-ativ th.tw-data, table.t-ativ td.tw-data { width: 9%; }
+table.t-ativ th.tw-ch, table.t-ativ td.tw-ch { width: 8%; }
+table.t-ativ th.tw-n, table.t-ativ td.tw-n { width: 8%; }
+table.t-ativ th.tw-x, table.t-ativ td.tw-x { width: 6%; }
+table.t-ativ td.tw-data input[type="date"] { width: 100%; min-width: 0; }
+table.t-ativ td.tw-desc textarea.txt-desc { min-width: 0; }
+table.t-ativ td.tw-atv select { width: 100%; }
