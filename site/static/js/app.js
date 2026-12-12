@@ -502,14 +502,13 @@
   }
 
   function bloco3(lista, titulo, arr, cols, adm) {
-    let h = `<section class="bloco"><h2>${titulo}</h2><div class="table-wrap"><table class="t-ativ"><thead><tr><th class="tw-atv">Atividade (Anexo I)</th>${adm ? '<th class="tw-desc">Portaria</th>' : '<th class="tw-desc">Descrição</th>'}<th class="tw-data">${cols[1]}</th><th class="tw-data">${cols[2]}</th><th class="tw-ch">C.H. semanal</th><th class="tw-x"><span class="sr-only">Excluir</span></th></tr></thead><tbody>`;
+    let h = `<section class="bloco"><h2>${titulo}</h2><div class="table-wrap"><table class="t-ativ"><thead><tr><th class="tw-atv">Atividade (Anexo I)</th>${adm ? '<th class="tw-desc">Portaria</th>' : '<th class="tw-desc">Descrição</th>'}<th class="tw-datas">${cols[1]} / ${cols[2]}</th><th class="tw-ch">C.H. semanal</th><th class="tw-x"><span class="sr-only">Excluir</span></th></tr></thead><tbody>`;
     arr.forEach((it, i) => {
       const c = CATID[it.atividadeId];
       h += `<tr><td class="tw-atv">${selectCat(lista, it.atividadeId).replace('data-act="setCat"', `data-act="setCat" data-lista="${lista}" data-i="${i}"`)}
           <div class="pequeno">${c && c.max != null ? `máx ${c.max} h/sem` : ''} ${c && c.nota ? esc(c.nota) : ''}</div></td>
         <td class="tw-desc">${adm ? `${portariaSelect(lista, i, it.portaria)}<textarea class="txt-desc" rows="3" data-lista="${lista}" data-i="${i}" data-f="portaria" placeholder="Portaria / ato de designação">${esc(it.portaria || '')}</textarea>` : `<textarea class="txt-desc" rows="3" data-lista="${lista}" data-i="${i}" data-f="atividade" placeholder="Descrição da atividade">${esc(it.atividade || '')}</textarea>`}</td>
-        <td class="tw-data"><input type="date" data-lista="${lista}" data-i="${i}" data-f="inicio" value="${esc(it.inicio || '')}"></td>
-        <td class="tw-data"><input type="date" data-lista="${lista}" data-i="${i}" data-f="fim" value="${esc(it.fim || '')}"></td>
+        <td class="tw-datas"><label class="data-linha"><span>${cols[1]}</span><input type="date" data-lista="${lista}" data-i="${i}" data-f="inicio" value="${esc(it.inicio || '')}"></label><label class="data-linha"><span>${cols[2]}</span><input type="date" data-lista="${lista}" data-i="${i}" data-f="fim" value="${esc(it.fim || '')}"></label></td>
         <td class="tw-ch"><input class="num" data-lista="${lista}" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(it.chSemanal)}"></td>
         <td class="tw-x"><button class="perigo" data-act="del" data-lista="${lista}" data-i="${i}">×</button></td></tr>`;
     });

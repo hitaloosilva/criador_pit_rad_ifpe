@@ -244,12 +244,15 @@ textarea.txt-desc { width: 100%; min-height: 4.5rem; line-height: 1.45; resize: 
 td textarea.txt-desc { min-width: 12rem; }
 
 /* Tabelas de atividades: larguras por conteúdo (menos espaço vazio) */
-table.t-ativ th.tw-atv, table.t-ativ td.tw-atv { width: 34%; }
-table.t-ativ th.tw-desc, table.t-ativ td.tw-desc { width: 34%; }
-table.t-ativ th.tw-data, table.t-ativ td.tw-data { width: 9%; }
+table.t-ativ th.tw-atv, table.t-ativ td.tw-atv { width: 32%; }
+table.t-ativ th.tw-desc, table.t-ativ td.tw-desc { width: 32%; }
+table.t-ativ th.tw-datas, table.t-ativ td.tw-datas { width: 22%; }
 table.t-ativ th.tw-ch, table.t-ativ td.tw-ch { width: 8%; }
 table.t-ativ th.tw-n, table.t-ativ td.tw-n { width: 8%; }
 table.t-ativ th.tw-x, table.t-ativ td.tw-x { width: 6%; }
-table.t-ativ td.tw-data input[type="date"] { width: 100%; min-width: 0; }
+/* Início/Término EMPILHADOS numa coluna só (sem girar texto): rótulo legível + campo inteiro */
+.data-linha { display: flex; align-items: center; gap: .45rem; margin-block: .25rem; }
+.data-linha > span { flex: 0 0 4.2em; font-size: .85rem; font-weight: 600; color: var(--ink-2); }
+.data-linha input[type="date"] { flex: 1 1 auto; width: 100%; min-width: 0; }
 table.t-ativ td.tw-desc textarea.txt-desc { min-width: 0; }
 table.t-ativ td.tw-atv select { width: 100%; }
