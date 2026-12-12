@@ -424,15 +424,20 @@
       <label class="campo">Coordenação<input data-k="coordenacao" value="${esc(p.coordenacao)}"></label>
       <label class="campo">Regime de trabalho<select data-k="regime">${regimes}</select></label>
       <label class="campo">Grupo (Art. 2º)<select data-k="grupo">${grupos}</select></label>
-      <label class="campo"><span><input type="checkbox" data-k="funcaoDirecao" ${p.funcaoDirecao ? 'checked' : ''}> Coordenação/direção de área (Grupo V)</span></label>
-      <label class="campo"><span><input type="checkbox" data-k="funcaoReitoria" ${p.funcaoReitoria ? 'checked' : ''}> Reitor/pró-reitor/diretor geral (Grupo VI)</span></label>
     </div>
-    <div class="resumo">
-      <div>Aulas <b>${fmt(T.aulas)}</b></div><div>Preparação <b>${fmt(T.prep)}</b></div>
-      <div>Apoio <b>${fmt(T.apoio)}</b></div><div>Pesquisa <b>${fmt(T.pesquisa)}</b></div>
-      <div>Extensão <b>${fmt(T.extensao)}</b></div><div>Adm.-ped. <b>${fmt(T.adm)}</b></div>
-      <div>Total <b>${fmt(T.total)}</b> / ${regimeTotal(p.regime)} h</div>
-    </div></section>`;
+    <fieldset class="funcoes">
+      <legend>Função exercida (define o grupo)</legend>
+      <label class="check-linha"><input type="checkbox" data-k="funcaoDirecao" ${p.funcaoDirecao ? 'checked' : ''}> <span>Coordenação/direção de área <b>(Grupo V)</b></span></label>
+      <label class="check-linha"><input type="checkbox" data-k="funcaoReitoria" ${p.funcaoReitoria ? 'checked' : ''}> <span>Reitor, pró-reitor ou diretor(a) geral de campus <b>(Grupo VI)</b></span></label>
+    </fieldset>
+    </section>
+    <div class="totais-fixo nao-imprimir" role="status" aria-label="Distribuição da carga horária">
+      <span class="totais-titulo">Totais (h/sem)</span>
+      <span>Aulas <b>${fmt(T.aulas)}</b></span><span>Preparação <b>${fmt(T.prep)}</b></span>
+      <span>Apoio <b>${fmt(T.apoio)}</b></span><span>Pesquisa <b>${fmt(T.pesquisa)}</b></span>
+      <span>Extensão <b>${fmt(T.extensao)}</b></span><span>Adm.-ped. <b>${fmt(T.adm)}</b></span>
+      <span class="totais-total">Total <b>${fmt(T.total)}</b> / ${regimeTotal(p.regime)} h</span>
+    </div>`;
 
     // aulas
     html += `<section class="bloco"><h2>Aulas (componentes curriculares dos PPCs)</h2>

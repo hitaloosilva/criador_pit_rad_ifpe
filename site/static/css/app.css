@@ -40,6 +40,7 @@
 html { font-size: 16px; }
 html.fonte-g { font-size: 19px; }
 html.fonte-xg { font-size: 22px; }
+html, body { overflow-x: clip; }
 body { margin: 0; font-family: var(--font-sans); font-size: var(--text); line-height: 1.55; color: var(--ink); background: var(--bg); }
 .container { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
 main.container { padding-block: var(--space-5) var(--space-6); min-height: 60vh; }
@@ -205,7 +206,7 @@ html.contraste .eyebrow, html.contraste .site-resolution { color: #000; }
 .doc-cab h3 { margin: 0; color: #000; }
 
 /* Página do PIT: quebra de textos longos e larguras estáveis */
-main { overflow-x: hidden; }
+main { overflow-x: clip; }
 section.bloco { overflow-wrap: anywhere; min-width: 0; }
 .grid > * { min-width: 0; }
 .campo { min-width: 0; overflow-wrap: anywhere; }
@@ -256,3 +257,17 @@ table.t-ativ th.tw-x, table.t-ativ td.tw-x { width: 6%; }
 .data-linha input[type="date"] { flex: 1 1 auto; width: 100%; min-width: 0; }
 table.t-ativ td.tw-desc textarea.txt-desc { min-width: 0; }
 table.t-ativ td.tw-atv select { width: 100%; }
+
+/* Função exercida (Grupo V/VI): grupo próprio, alinhado aos campos de identificação */
+fieldset.funcoes { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-3) var(--space-4); margin: var(--space-3) 0 0; }
+fieldset.funcoes legend { font-weight: 700; font-size: .9rem; color: var(--ink-2); padding: 0 .4rem; }
+.check-linha { display: flex; align-items: flex-start; gap: .55rem; min-height: 44px; padding-block: .35rem; cursor: pointer; font-weight: 400; color: var(--ink); }
+.check-linha input[type="checkbox"] { margin-top: .15rem; flex: 0 0 auto; }
+/* Totais sempre visíveis ao rolar o PIT (fixos no topo, abaixo do cabeçalho do site) */
+.totais-fixo { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; padding: .55rem .9rem; margin-bottom: var(--space-4); background: var(--ifpe-green-darker); color: #fff; border-radius: var(--radius); box-shadow: var(--shadow-2); font-size: .92rem; }
+.totais-fixo b { color: #ffd400; font-size: 1.05rem; }
+.totais-fixo .totais-titulo { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; color: #a9cba4; }
+.totais-fixo .totais-total { margin-left: auto; font-weight: 700; border-left: 1px solid rgb(255 255 255 / .35); padding-left: 1rem; }
+html.contraste .totais-fixo { background: #000; color: #fff; border: 2px solid #ffd400; }
+html.contraste .totais-fixo b { color: #ffd400; }
+@media print { .totais-fixo, fieldset.funcoes { display: none !important; } }
