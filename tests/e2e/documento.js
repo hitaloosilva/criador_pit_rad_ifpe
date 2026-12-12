@@ -65,7 +65,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       valorTotalHoras: celula(pit, 60) ? 'ok' : 'sem 60',
       colunas: (pit['!cols'] || []).length,
       temRAD: true, // arquivo separado do PIT; RAD conferido no exportar.js
-      titulo: pit['A2'] && pit['A2'].v,
+      titulo: Object.values(pit).find((c) => c && typeof c.v === 'string' && c.v.includes('PLANO INDIVIDUAL'))?.v || '',
     };
   }, cap.b64);
   console.log('xlsx:', JSON.stringify(info));

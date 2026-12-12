@@ -387,6 +387,7 @@
         <input id="imp-portarias" class="sr-only" type="file" accept=".pdf,.txt,application/pdf,text/plain" multiple data-act="importPortarias">
       </div>
       <p class="pequeno">${(db.portarias || []).length} portaria(s) cadastrada(s). Elas alimentam os campos do PIT e são conferidas no RAD (<button type="button" class="linkbtn" data-act="go" data-view="rad">RAD</button>).</p>
+      <p class="pequeno">Buscar portarias online (fontes oficiais): <a href="https://portal.ifpe.edu.br/servidor/boletins-de-servico/" target="_blank" rel="noopener">Boletins de Serviço do IFPE</a> · <a href="https://boletim.sigepe.gov.br/" target="_blank" rel="noopener">SIGEPE Publicação</a> · <a href="https://portal.ifpe.edu.br/belo-jardim/o-campus/documentos/" target="_blank" rel="noopener">Documentos do campus</a> · <a href="https://sei.ifpe.edu.br/" target="_blank" rel="noopener">SEI</a>. Baixe o PDF e importe acima.</p>
       <p class="pequeno">${(db.horario && db.horario.slots ? db.horario.slots.length : 0)} horários importados. As sugestões por docente continuam em <button type="button" class="linkbtn" data-act="go" data-view="horario">Horário</button> (a partir do PIT aberto).</p>
       <p class="pequeno">Ao importar o PIT do semestre anterior, o RAD do semestre é gerado automaticamente a partir dele.</p>
     </section>`;
@@ -567,9 +568,43 @@
       ${(p.naoPrevistas || []).map((x, i) => `<tr><td><input data-np="${i}" data-f="descricao" value="${esc(x.descricao)}" style="width:100%"></td><td><input class="num" data-np="${i}" data-f="chSemanal" value="${fmt(x.chSemanal)}"></td><td><input data-np="${i}" data-f="comprovacao" value="${esc(x.comprovacao || '')}"></td><td><button class="perigo" data-act="delNP" data-i="${i}">×</button></td></tr>`).join('')}
       </tbody></table><button data-act="addNP">+ Atividade não prevista</button></section>`;
     h += `<section class="bloco"><h2>Complemento / observações</h2><textarea data-k="observacoes">${esc(p.observacoes)}</textarea>
-      <div class="nao-imprimir botoes"><button class="primario" data-act="pdfRad" data-id="${p.id}">RAD PDF</button> <button data-act="xlsxRad" data-id="${p.id}">RAD .xlsx</button> <button data-act="odtRad" data-id="${p.id}">RAD .odt</button> <button data-act="print">Imprimir</button></div></section>`;
+      <div class="nao-imprimir botoes"><button class="primario" data-act="pdfRad" data-id="${p.id}">RAD PDF</button> <button data-act="xlsxRad" data-id="${p.id}">RAD .xlsx</button> <button data-act="odtRad" data-id="${p.id}">RAD .odt</button> <button data-act="zipRad" data-id="${p.id}">RAD + anexos (.zip)</button> <button data-act="print">Imprimir</button></div></section>`;
     h += vPortarias();
+    h += blocoAnexos(p);
     return h;
+  }
+
+  // Anexos do RAD (Res. 8/2020, art. 21): comprovantes por atividade, guardados no navegador (base64).
+  const ANEXO_TIPOS = ['Portaria/ato', 'Comprovante de projeto (Propesq/Proext)', 'Declaração/certificado', 'Relatório/frequência', 'Outros'];
+  function blocoAnexos(p) {
+    const lista = p.anexos || [];
+    let h = `<section class="bloco nao-imprimir"><h2>Anexos do RAD</h2>
+      <p class="pequeno">Anexe as comprovações (PDF, imagem ou texto, até ~4 MB cada). Ficam salvos neste navegador e entram no ZIP com o RAD. Para o SEI, anexe o PDF do RAD + os arquivos no processo.</p>
+      <div class="botoes"><label class="btn nao-imprimir" for="imp-anexos">Anexar arquivo(s)</label><input id="imp-anexos" class="sr-only" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.txt,.doc,.docx,.odt,.xlsx" data-act="importAnexos"></div>`;
+    if (!lista.length) h += '<p class="pequeno">Nenhum anexo ainda.</p>';
+    h += '<div class="cards">' + lista.map((a, i) => `<div class="card">
+      <b>${esc(a.nome)}</b> <span class="pequeno">(${esc(a.tipo || 'Outros')} · ${a.tamanho ? Math.round(a.tamanho / 1024) + ' KB' : ''})</span><br>
+      <span class="pequeno">Atividade: ${esc(a.atividadeRef || '—')} · ${esc(a.descricao || '')}</span>
+      <div class="card-acoes"><button data-act="verAnexo" data-i="${i}">Abrir</button> <button class="perigo" data-act="delAnexo" data-i="${i}">Remover</button></div></div>`).join('') + '</div></section>';
+    return h;
+  }
+  function importarAnexos(files) {
+    const pitAtual = pit(); if (!pitAtual) return;
+    const lista = Array.from(files || []);
+    if (!lista.length) return;
+    pitAtual.anexos = pitAtual.anexos || [];
+    let pendentes = lista.length, okN = 0;
+    const fim = () => { if (--pendentes <= 0) { save(); msgGlobal = okN ? okN + ' anexo(s) adicionado(s) ao RAD.' : 'Nenhum anexo adicionado.'; render(); } };
+    lista.forEach((f) => {
+      if (f.size > 4 * 1024 * 1024) { alert(f.name + ' é grande demais (máx. 4 MB).'); fim(); return; }
+      const fr = new FileReader();
+      fr.onload = () => {
+        pitAtual.anexos.push({ id: uid(), nome: f.name, tipo: (f.type && f.type.includes('pdf')) ? 'Portaria/ato' : 'Outros', tamanho: f.size, mime: f.type || '', dados: String(fr.result || ''), atividadeRef: '', descricao: '' });
+        okN++; fim();
+      };
+      fr.onerror = () => fim();
+      fr.readAsDataURL(f);
+    });
   }
 
   function vPpc() {
@@ -735,6 +770,7 @@
       else if (act === 'odtRad') { cur = b.dataset.id || cur; save(); exportOdtUm(db.pits[cur], 'rad'); }
       else if (act === 'pdf' || act === 'pdfPit') { cur = b.dataset.id || cur; save(); exportPdfUm(db.pits[cur], 'pit'); }
       else if (act === 'pdfRad') { cur = b.dataset.id || cur; save(); exportPdfUm(db.pits[cur], 'rad'); }
+      else if (act === 'zipRad') { cur = b.dataset.id || cur; save(); exportZipRad(db.pits[cur]); }
       else if (act === 'go') go(b.dataset.view);
       else if (act === 'print') window.print();
       else if (act === 'exportJson') exportJson();
@@ -744,6 +780,8 @@
       else if (act === 'addNP' && p) { p.naoPrevistas.push({ descricao: '', chSemanal: 0, comprovacao: '' }); save(); render(); }
       else if (act === 'delNP' && p) { p.naoPrevistas.splice(+b.dataset.i, 1); save(); render(); }
       else if (act === 'addPort') { db.portarias.push({ id: uid(), texto: '', atividade: '', inicio: '', fim: '', chSemanal: '' }); save(); render(); }
+      else if (act === 'delAnexo' && p) { if (confirm('Remover este anexo do RAD?')) { (p.anexos || []).splice(+b.dataset.i, 1); save(); render(); } }
+      else if (act === 'verAnexo' && p) { const a = (p.anexos || [])[+b.dataset.i]; if (a && a.dados) window.open(a.dados, '_blank'); }
       else if (act === 'delPort') { db.portarias.splice(+b.dataset.i, 1); save(); render(); }
       else if (act === 'sugerirHorario') go('horario');
       else if (act === 'addSug' && p) {
@@ -768,6 +806,7 @@
       if (t.dataset.act === 'importJson') return importJson(t.files[0]);
       if (t.dataset.act === 'importHorario') return importHorario(t.files[0]);
       if (t.dataset.act === 'importPortarias') return importPortarias(t.files);
+      if (t.dataset.act === 'importAnexos') { importarAnexos(t.files); return; }
       if (!p && !t.dataset.port) return;
       const val = t.type === 'checkbox' ? t.checked : (t.dataset.num ? num(t.value) : t.value);
 
@@ -928,6 +967,7 @@
     assinrot: { font: { sz: 9 }, alignment: { horizontal: 'center', vertical: 'bottom', wrapText: true }, border: { top: { style: 'thin', color: { rgb: '000000' } } } },
     cent: { font: { sz: 9 }, alignment: { horizontal: 'center', vertical: 'top', wrapText: true } },
     cab: { font: { sz: 10 }, border: BORDA_DOC, alignment: { vertical: 'center', wrapText: true } },
+    logo: {},
     cabctot: { font: { bold: true, sz: 10 }, border: BORDA_DOC, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
     vazio: {},
   };
@@ -957,10 +997,11 @@
   }
 
   // Cabeçalho idêntico ao da planilha (linhas 2 a 7)
-  function docCabecalho(d, p, titulo) {
+  function docCabecalho(d, p, titulo, comLogo) {
     const L = d.linha;
     L([]);
-    L([{ v: titulo, st: 'titulo', span: 7 }], 26);
+    if (comLogo) L([{ v: '', st: 'logo', span: 2 }, { v: titulo, st: 'titulo', span: 5 }], 52);
+    else L([{ v: titulo, st: 'titulo', span: 7 }], 26);
     L([{ v: '', st: 'vazio', span: 5 }, { v: 'Semestre', st: 'rotulo' }, { v: p.semestre || '', st: 'valor' }]);
     L([]);
     L([{ v: 'CAMPUS: ' + (p.campus || ''), st: 'cab', span: 4 }, { v: 'COORDENAÇÃO: ' + (p.coordenacao || ''), st: 'cab', span: 3 }]);
@@ -969,7 +1010,7 @@
 
   function docPit(p) {
     const d = docNovo(), L = d.linha, T = ch(p);
-    docCabecalho(d, p, 'PLANO INDIVIDUAL DE TRABALHO');
+    docCabecalho(d, p, 'PLANO INDIVIDUAL DE TRABALHO', true);
     L([]);
     L([{ v: 'AS CARGAS HORÁRIAS DEVERÃO SER INFORMADAS EM HORAS DE 60 MINUTOS', st: 'nota', span: 7 }]);
     L([]);
@@ -1024,7 +1065,7 @@
   function docRad(p) {
     const d = docNovo(), L = d.linha, rad = p.rad || {};
     const r = (k) => rad[k] || {};
-    docCabecalho(d, p, 'RELATÓRIO DE ATIVIDADES DESENVOLVIDAS');
+    docCabecalho(d, p, 'RELATÓRIO DE ATIVIDADES DESENVOLVIDAS', true);
     L([]);
     L([{ v: 'TODAS AS ATIVIDADES DESENVOLVIDAS DEVERÃO SER COMPROVADAS (ART. 21)', st: 'nota', span: 7 }]);
     L([]);
@@ -1138,12 +1179,12 @@
       .catch(() => { logoCache = ''; cb(''); });
   }
   function zipCru(arquivos) {
-    // arquivos: [{nome, bytes(Uint8Array)}] — ZIP método 0, reutiliza crc32 acima
+    // arquivos: [{nome, _bytes(Uint8Array)}] ou [{nome, texto}] — ZIP método 0, reutiliza crc32 acima
     const enc = new TextEncoder(), partes = [], central = [];
     let offset = 0;
     const junta = (arrs) => { const n = arrs.reduce((a, b) => a + b.length, 0), out = new Uint8Array(n); let off = 0; arrs.forEach((a) => { out.set(a, off); off += a.length; }); return out; };
     arquivos.forEach((a) => {
-      const nome = enc.encode(a.nome), dados = a.bytes, crc = crc32(dados);
+      const nome = enc.encode(a.nome), dados = a._bytes || a.bytes || enc.encode(a.texto || ''), crc = crc32(dados);
       const cab = new Uint8Array([0x50, 0x4b, 0x03, 0x04, ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(dados.length), ...u32(dados.length), ...u16(nome.length), ...u16(0)]);
       partes.push(cab, nome, dados);
       const cen = new Uint8Array([0x50, 0x4b, 0x01, 0x02, ...u16(20), ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(dados.length), ...u32(dados.length), ...u16(nome.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset)]);
@@ -1228,7 +1269,7 @@
         <button data-act="pdfPit" data-id="${p.id}">PIT PDF</button>
         <button class="primario" data-act="xlsxRad" data-id="${p.id}">RAD planilha (.xlsx)</button>
         <button data-act="odtRad" data-id="${p.id}">RAD texto (.odt)</button>
-        <button data-act="pdfRad" data-id="${p.id}">RAD PDF</button>
+        <button data-act="pdfRad" data-id="${p.id}">RAD PDF</button> <button data-act="zipRad" data-id="${p.id}">RAD + anexos (.zip)</button>
         <button data-act="print">Imprimir</button>
       </div></section>
       <section class="bloco doc-wrap"><div class="doc-cab"><img class="doc-logo" src="img/logo-anexoii.png" alt="IFPE" width="91" height="110"><h3>PLANO INDIVIDUAL DE TRABALHO</h3></div>${paraHtml(docPit(p))}</section>
@@ -1269,7 +1310,7 @@
     sec: { cel: 'cSec', par: 'pSec' }, th: { cel: 'cTh', par: 'pTh' }, td: { cel: 'cBorda', par: 'pNormal' },
     tdn: { cel: 'cBorda', par: 'pCentro' }, tot: { cel: 'cTot', par: 'pTotC' }, totL: { cel: 'cTot', par: 'pNegrito' },
     nota: { cel: 'cNone', par: 'pNota' }, txt: { cel: 'cBorda', par: 'pNormal' }, assin: { cel: 'cAssin', par: 'pCentro' },
-    cent: { cel: 'cNone', par: 'pCentro' }, cab: { cel: 'cBorda', par: 'pNormal' }, cabctot: { cel: 'cBorda', par: 'pTotC' }, assinrot: { cel: 'cAssin', par: 'pCentro' }, vazio: { cel: 'cNone', par: 'pNormal' },
+    cent: { cel: 'cNone', par: 'pCentro' }, logo: { cel: 'cNone', par: 'pLogo' }, cab: { cel: 'cBorda', par: 'pNormal' }, cabctot: { cel: 'cBorda', par: 'pTotC' }, assinrot: { cel: 'cAssin', par: 'pCentro' }, vazio: { cel: 'cNone', par: 'pNormal' },
   };
   function odtConteudo(d) {
     const soma = LARG_DOC.reduce((a, b) => a + b, 0);
@@ -1292,6 +1333,8 @@ ${colunas}
 <style:style style:name="pTh" style:family="paragraph"><style:paragraph-properties fo:text-align="center"/><style:text-properties fo:font-size="9pt" fo:font-weight="bold"/></style:style>
 <style:style style:name="pTotC" style:family="paragraph"><style:paragraph-properties fo:text-align="center"/><style:text-properties fo:font-size="10pt" fo:font-weight="bold"/></style:style>
 <style:style style:name="pNota" style:family="paragraph"><style:text-properties fo:font-size="9pt" fo:font-style="italic" fo:color="#555555"/></style:style>
+<style:style style:name="pLogo" style:family="paragraph"><style:paragraph-properties fo:text-align="left"/></style:style>
+<style:style style:name="frLogo" style:family="graphic"><style:graphic-properties style:vertical-pos="middle" style:vertical-rel="paragraph" style:horizontal-pos="left" style:horizontal-rel="paragraph"/></style:style>
 <style:style style:name="pQuebra" style:family="paragraph" style:parent-style-name="pNormal"><style:paragraph-properties fo:break-before="page"/></style:style>`;
     const linhas = d.rows.map((cells) => {
       if (!cells.length) return `<table:table-row>${'<table:table-cell/>'.repeat(COLS_DOC)}</table:table-row>`;
@@ -1302,7 +1345,8 @@ ${colunas}
         const isNum = typeof cl.v === 'number';
         const val = isNum ? fmt(cl.v) : ESC_XML(cl.v);
         const tipo = isNum ? ` office:value-type="float" office:value="${cl.v}"` : ' office:value-type="string"';
-        xml += `<table:table-cell table:style-name="${e.cel}"${sp}${tipo}><text:p text:style-name="${e.par}">${val}</text:p></table:table-cell>`;
+        const conteudo = cl.st === 'logo' ? '__LOGO_CELULA__' : val;
+        xml += `<table:table-cell table:style-name="${e.cel}"${sp}${tipo}><text:p text:style-name="${e.par}">${conteudo}</text:p></table:table-cell>`;
         for (let k = 1; k < cl.span; k++) xml += '<table:covered-table-cell/>';
       });
       return xml + '</table:table-row>';
@@ -1312,9 +1356,8 @@ ${colunas}
   }
   function odtArquivo(modelos, logoB64) {
     const conts = modelos.map((m) => odtConteudo(m));
-    const cabLogo = logoB64 ? '<text:p text:style-name="pLogo"><draw:frame draw:name="logo-ifpe" draw:style-name="frLogo" draw:z-index="0" svg:width="2.2cm" svg:height="2.65cm"><draw:image xlink:href="Pictures/logo-ifpe.png" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame></text:p>' : '';
-    const cont = { estilos: conts[0].estilos + (logoB64 ? '<style:style style:name="frLogo" style:family="graphic"><style:graphic-properties style:vertical-pos="middle" style:vertical-rel="paragraph" style:horizontal-pos="left" style:horizontal-rel="paragraph"/></style:style><style:style style:name="pLogo" style:family="paragraph"><style:paragraph-properties fo:margin-bottom="0.3cm"/></style:style>' : ''), corpo: conts.map((c) => (cabLogo ? cabLogo + c.corpo : c.corpo)).join('<text:p text:style-name="pQuebra"/>') };
-    const ns = 'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.2"';
+    const cont = { estilos: conts[0].estilos, corpo: conts.map((c) => logoB64 ? c.corpo.replace('__LOGO_CELULA__', '<draw:frame draw:name="logo-ifpe" draw:style-name="frLogo" draw:z-index="0" svg:width="1.7cm" svg:height="2.05cm"><draw:image xlink:href="Pictures/logo-ifpe.png" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame>') : c.corpo.split('__LOGO_CELULA__').join('')).join('<text:p text:style-name="pQuebra"/>') };
+    const ns = 'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.2"';
     const content = `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-content ${ns}><office:automatic-styles>${cont.estilos}</office:automatic-styles><office:body><office:text>${cont.corpo}</office:text></office:body></office:document-content>`;
     const styles = `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-styles ${ns}><office:styles><style:default-style style:family="paragraph"><style:text-properties style:font-name="Liberation Sans" fo:font-size="10pt" fo:language="pt" fo:country="BR"/></style:default-style></office:styles><office:automatic-styles><style:page-layout style:name="pm1"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" fo:margin-top="1.5cm" fo:margin-bottom="1.5cm" fo:margin-left="1.5cm" fo:margin-right="1.5cm"/></style:page-layout></office:automatic-styles><office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm1"/></office:master-styles></office:document-styles>`;
     const meta = `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-meta ${ns}><office:meta><dc:title>${ESC_XML('PIT e RAD')}</dc:title><dc:language>pt-BR</dc:language></office:meta></office:document-meta>`;
@@ -1330,6 +1373,38 @@ ${colunas}
     if (logoB64) { const bin = atob(logoB64); const arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); arquivos.push({ nome: 'Pictures/logo-ifpe.png', _bytes: arr }); }
     return zipSemCompressao(arquivos);
   }
+  // Bytes do .odt de um documento (PIT ou RAD), reusando a logo embutida.
+  function odtBytes(p, qual, done) {
+    carregarLogo((logo) => {
+      const logoB64 = logo ? logo.split(',')[1] : null;
+      done(odtArquivo([qual === 'pit' ? docPit(p) : docRad(p)], logoB64), logo);
+    });
+  }
+  // ZIP do RAD: RAD.odt + PIT.odt + anexos/ + portarias.txt
+  function exportZipRad(p) {
+    if (!p) return;
+    odtBytes(p, 'rad', (bytesRad) => {
+      odtBytes(p, 'pit', (bytesPit) => {
+        const enc = new TextEncoder();
+        const arquivos = [
+          { nome: 'RAD.odt', _bytes: new Uint8Array(bytesRad) },
+          { nome: 'PIT.odt', _bytes: new Uint8Array(bytesPit) },
+        ];
+        (p.anexos || []).forEach((a) => {
+          try {
+            const b64 = String(a.dados || '').split(',')[1] || '';
+            const bin = atob(b64), arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            arquivos.push({ nome: 'anexos/' + a.nome.replace(/[/\\]/g, '_'), _bytes: arr });
+          } catch (e) { /* ignora anexo corrompido */ }
+        });
+        const linhas = ['PORTARIAS DO RAD', '', ...(p.adm || []).map((x) => `- ${nomeAtividade(x)} — ${x.portaria || 's/ portaria'} (${dataBR(x.inicio)} a ${dataBR(x.fim)})`), '', 'ANEXOS', ...((p.anexos || []).map((a) => `- ${a.nome} (${a.tipo || 'Outros'})`))].join('\n') + '\n';
+        arquivos.push({ nome: 'portarias-e-anexos.txt', _bytes: enc.encode(linhas) });
+        baixar(new Blob([zipCru(arquivos)], { type: 'application/zip' }), nomeArquivo(p, 'RAD').replace(/\.xlsx$/, '.zip'));
+      });
+    });
+  }
+
   function exportOdtUm(p, qual) {
     if (!p) return;
     const aba = qual === 'pit' ? 'PIT' : 'RAD';
@@ -1353,7 +1428,7 @@ ${colunas}
     nota: { fontStyle: 'italic', fontSize: 8, lineWidth: 0 }, txt: { valign: 'top' },
     assin: { lineWidth: { top: 0.3, left: 0, right: 0, bottom: 0 }, halign: 'center', valign: 'bottom', fontSize: 8 },
     assinrot: { lineWidth: { top: 0.3, left: 0, right: 0, bottom: 0 }, halign: 'center', valign: 'bottom', fontSize: 7.5 },
-    cent: { halign: 'center', fontSize: 8, lineWidth: 0 }, vazio: { lineWidth: 0 }, cab: { fontSize: 9 }, cabctot: { fontStyle: 'bold', halign: 'center', fontSize: 9 },
+    cent: { halign: 'center', fontSize: 8, lineWidth: 0 }, logo: { lineWidth: 0 }, vazio: { lineWidth: 0 }, cab: { fontSize: 9 }, cabctot: { fontStyle: 'bold', halign: 'center', fontSize: 9 },
   };
   function tabelaPdf(pdf, d, inicioY) {
     const corpo = d.rows.map((cells) => {
