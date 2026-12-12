@@ -279,3 +279,12 @@ table.t-apoio th.tw-ch, table.t-apoio td.tw-ch { width: 10%; }
 table.t-apoio th.tw-x, table.t-apoio td.tw-x { width: 6%; }
 
 /* Busca de portarias (fontes públicas): campo + botão na mesma linha */
+
+/* Ações da tela inicial: agrupadas por tipo/ordem operacional */
+.acoes-grupos { display: grid; gap: var(--space-3); }
+fieldset.acao-grupo { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-3) var(--space-4); margin: 0; }
+fieldset.acao-grupo legend { font-weight: 700; font-size: .9rem; color: var(--ink-2); padding: 0 .4rem; }
+fieldset.acao-grupo--perigo { border-color: #e5b4b0; }
+fieldset.acao-grupo--perigo legend { color: var(--red); }
+.limpar-painel { margin-top: var(--space-3); border-top: 1px dashed var(--line-strong); padding-top: var(--space-3); }
+html.contraste fieldset.acao-grupo { border: 2px solid #000; }

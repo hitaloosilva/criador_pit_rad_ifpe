@@ -396,18 +396,43 @@
         <li><b>Gerar o PIT do próximo semestre</b> com <i>Novo PIT a partir deste</i>, ou exportar .xlsx / backup .json.</li>
       </ol></section>
       <section class="bloco"><h2>Ações</h2>
-      <div class="botoes acoes-inicio">
-        <button class="primario" data-act="novoPit">+ PIT em branco</button>
-        <label class="btn nao-imprimir" for="imp-pit">Importar PIT (.xlsx/.odt/.docx/.md)</label>
-        <input id="imp-pit" class="sr-only" type="file" accept=".xlsx,.odt,.docx,.md,.markdown,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.oasis.opendocument.text,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/markdown,text/plain" data-act="importPit">
-        <label class="btn nao-imprimir" for="imp-json">Importar backup (.json)</label>
-        <input id="imp-json" class="sr-only" type="file" accept=".json" data-act="importJson">
-        <button data-act="exportJson">Exportar backup (.json)</button>
-        <label class="btn nao-imprimir" for="imp-horario-inicio">Importar horário (.xlsx)</label>
-        <input id="imp-horario-inicio" class="sr-only" type="file" accept=".xlsx" data-act="importHorario">
-        <label class="btn nao-imprimir" for="imp-portarias">Importar portarias (.pdf/.txt)</label>
-        <input id="imp-portarias" class="sr-only" type="file" accept=".pdf,.txt,application/pdf,text/plain" multiple data-act="importPortarias">
-        <button class="perigo" data-act="limparTudo">Limpar tudo</button>
+      <div class="acoes-grupos">
+        <fieldset class="acao-grupo"><legend>Criar / importar PIT</legend>
+          <div class="botoes">
+            <button class="primario" data-act="novoPit">+ PIT em branco</button>
+            <label class="btn nao-imprimir" for="imp-pit">Importar PIT (.xlsx/.odt/.docx/.md)</label>
+            <input id="imp-pit" class="sr-only" type="file" accept=".xlsx,.odt,.docx,.md,.markdown,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.oasis.opendocument.text,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/markdown,text/plain" data-act="importPit">
+          </div>
+        </fieldset>
+        <fieldset class="acao-grupo"><legend>Dados de apoio (usados no PIT/RAD)</legend>
+          <div class="botoes">
+            <label class="btn nao-imprimir" for="imp-horario-inicio">Importar horário (.xlsx)</label>
+            <input id="imp-horario-inicio" class="sr-only" type="file" accept=".xlsx" data-act="importHorario">
+            <label class="btn nao-imprimir" for="imp-portarias">Importar portarias (.pdf/.txt)</label>
+            <input id="imp-portarias" class="sr-only" type="file" accept=".pdf,.txt,application/pdf,text/plain" multiple data-act="importPortarias">
+          </div>
+        </fieldset>
+        <fieldset class="acao-grupo"><legend>Backup</legend>
+          <div class="botoes">
+            <button data-act="exportJson">Exportar backup (.json)</button>
+            <label class="btn nao-imprimir" for="imp-json">Importar backup (.json)</label>
+            <input id="imp-json" class="sr-only" type="file" accept=".json" data-act="importJson">
+          </div>
+        </fieldset>
+        <fieldset class="acao-grupo acao-grupo--perigo"><legend>Limpeza</legend>
+          <div class="botoes">
+            <button class="perigo" data-act="limparAbrir">Limpar…</button>
+          </div>
+          <div id="limpar-painel" class="limpar-painel nao-imprimir" hidden>
+            <p class="pequeno">Selecione o que apagar deste navegador. Exportar backup antes é recomendado.</p>
+            <label class="check-linha"><input type="checkbox" class="limpar-check" value="pits"> <span>PITs e RADs salvos <b id="limpar-n-pits">(0)</b></span></label>
+            <label class="check-linha"><input type="checkbox" class="limpar-check" value="anexos"> <span>Anexos do RAD</span></label>
+            <label class="check-linha"><input type="checkbox" class="limpar-check" value="horario"> <span>Horário importado <b id="limpar-n-horario">(0 horários)</b></span></label>
+            <label class="check-linha"><input type="checkbox" class="limpar-check" value="portarias"> <span>Portarias cadastradas <b id="limpar-n-port">(0)</b></span></label>
+            <label class="check-linha"><input type="checkbox" class="limpar-check" value="prefs"> <span>Preferências de leitura (texto/contraste)</span></label>
+            <div class="botoes"><button class="perigo" data-act="limparConfirmar">Apagar selecionados</button> <button data-act="limparCancelar">Cancelar</button></div>
+          </div>
+        </fieldset>
       </div>
       <p class="pequeno">“Limpar tudo” apaga PITs, RADs, anexos, portarias, o horário importado e suas preferências de leitura deste navegador. Faça backup (.json) antes, se precisar.</p>
       <p class="pequeno">${(db.portarias || []).length} portaria(s) cadastrada(s). Elas alimentam os campos do PIT e são conferidas no RAD (<button type="button" class="linkbtn" data-act="go" data-view="rad">RAD</button>).</p>
@@ -800,16 +825,32 @@
       else if (act === 'go') go(b.dataset.view);
       else if (act === 'print') window.print();
       else if (act === 'exportJson') exportJson();
-      else if (act === 'limparTudo') {
-        if (!confirm('Apagar TODOS os dados deste navegador?\n\nSerão removidos: PITs e RADs salvos, anexos, portarias cadastradas, o horário importado e suas preferências (tamanho do texto/contraste).\n\nEsta ação NÃO pode ser desfeita. Faça backup (.json) antes, se precisar.')) return;
-        if (!confirm('Tem certeza? Todos os PITs, portarias e o horário serão apagados agora.')) return;
-        try { localStorage.removeItem(KEY); } catch (e) { /* ignora */ }
-        try { localStorage.removeItem(PREF_KEY); } catch (e) { /* ignora */ }
-        db = { pits: {}, portarias: [], horario: null, atual: null };
-        cur = null; sugestoes = [];
-        prefs = { fonte: 1, contraste: false };
-        msgGlobal = 'Tudo apagado deste navegador. Importe um PIT para recomeçar.';
-        save(); aplicarPrefs(); go('inicio');
+      else if (act === 'limparAbrir') {
+        const painel = document.getElementById('limpar-painel');
+        if (!painel) return;
+        const np = document.getElementById('limpar-n-pits'); if (np) np.textContent = '(' + Object.keys(db.pits || {}).length + ')';
+        const nh = document.getElementById('limpar-n-horario'); if (nh) nh.textContent = '(' + ((db.horario && db.horario.slots) ? db.horario.slots.length : 0) + ' horários)';
+        const nport = document.getElementById('limpar-n-port'); if (nport) nport.textContent = '(' + (db.portarias || []).length + ')';
+        painel.hidden = !painel.hidden;
+        const primeiro = painel.querySelector('.limpar-check'); if (primeiro && !painel.hidden) primeiro.focus();
+      }
+      else if (act === 'limparCancelar') {
+        const painel = document.getElementById('limpar-painel'); if (painel) painel.hidden = true;
+      }
+      else if (act === 'limparConfirmar') {
+        const marcadas = Array.from(document.querySelectorAll('.limpar-check:checked')).map((el) => el.value);
+        if (!marcadas.length) { msgGlobal = 'Marque ao menos um item para apagar.'; render(); return; }
+        const rotulos = { pits: 'PITs e RADs', anexos: 'anexos do RAD', horario: 'horário importado', portarias: 'portarias', prefs: 'preferências' };
+        if (!confirm('Apagar: ' + marcadas.map((m) => rotulos[m] || m).join(', ') + '?\n\nEsta ação NÃO pode ser desfeita neste navegador.')) return;
+        const partes = [];
+        if (marcadas.includes('pits')) { db.pits = {}; db.atual = null; cur = null; sugestoes = []; partes.push('PITs/RADs'); }
+        if (marcadas.includes('anexos')) { Object.values(db.pits || {}).forEach((pp) => { pp.anexos = []; }); partes.push('anexos'); }
+        if (marcadas.includes('horario')) { db.horario = null; partes.push('horário'); }
+        if (marcadas.includes('portarias')) { db.portarias = []; partes.push('portarias'); }
+        if (marcadas.includes('prefs')) { try { localStorage.removeItem(PREF_KEY); } catch (e) { /* ignora */ } prefs = { fonte: 1, contraste: false }; partes.push('preferências'); }
+        save(); aplicarPrefs();
+        msgGlobal = 'Apagado: ' + partes.join(', ') + '.';
+        go('inicio');
       }
       else if (act === 'add' && p) { const l = b.dataset.lista; const novo = l === 'aulas' ? { id: uid(), ppcId: '', curso: '', componente: '', periodo: '', chTotal: 0, chSemanal: 0, chPrep: 0 } : l === 'apoio' ? { id: uid(), atividadeId: '', atividade: '', local: '', portaria: '', chSemanal: 0 } : { id: uid(), atividadeId: '', atividade: '', portaria: '', inicio: '', fim: '', chSemanal: 0, status: '', relato: '' }; if (l === 'pesquisa' || l === 'extensao') novo.atividade = ''; p[l].push(novo); save(); render(); }
       else if (act === 'addAula' && p) { p.aulas.push({ id: uid(), ppcId: '', curso: '', componente: '', periodo: '', chTotal: 0, chSemanal: 0, chPrep: 0 }); save(); render(); }
