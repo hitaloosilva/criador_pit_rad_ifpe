@@ -395,7 +395,24 @@
         <li><b>Preencher o RAD</b> em <i>RAD</i>: relato, comprovação e status de cada atividade.</li>
         <li><b>Gerar o PIT do próximo semestre</b> com <i>Novo PIT a partir deste</i>, ou exportar .xlsx / backup .json.</li>
       </ol></section>
-      <section class="bloco"><h2>Ações</h2>
+      <section class="bloco"><h2>PITs e RADs salvos (${lista.length})</h2>`;
+    if (!lista.length) html += '<p>Nenhum PIT salvo. Importe um PIT .xlsx ou crie um em branco (em Ações, abaixo).</p>';
+    html += '<div class="cards">' + lista.map((p) => {
+      const T = ch(p); const v = validar(p);
+      const erros = v.filter((x) => x.nivel === 'erro').length;
+      return `<div class="card"><b>${esc(p.semestre || 's/ semestre')}</b> — ${esc(p.professor || 'sem nome')}<br>
+        <span class="pequeno">${esc(p.campus)} · ${esc(p.coordenacao)} · grupo ${esc(p.grupo)} · ${esc(p.regime)}</span><br>
+        <span class="pequeno">Total ${fmt(T.total)} h/sem · ${erros ? `<span style="color:#c62828">${erros} erro(s)</span>` : 'sem erros'} · origem: ${esc(p.origem)}</span>
+        <div class="card-acoes">
+          <button data-act="abrir" data-id="${p.id}">Abrir</button>
+          <button data-act="copiar" data-id="${p.id}" title="Gera um PIT novo com base neste">Novo a partir deste</button>
+          <button data-act="radAbrir" data-id="${p.id}">RAD</button>
+          <button data-act="xlsxPit" data-id="${p.id}">PIT .xlsx</button>
+          <button data-act="xlsxRad" data-id="${p.id}">RAD .xlsx</button>
+          <button class="perigo" data-act="excluir" data-id="${p.id}">Excluir</button>
+        </div></div>`;
+    }).join('') + '</div></section>';
+    html += `<section class="bloco"><h2>Ações</h2>
       <div class="acoes-grupos">
         <fieldset class="acao-grupo"><legend>Criar / importar PIT</legend>
           <div class="botoes">
@@ -442,23 +459,6 @@
       <p class="pequeno">${(db.horario && db.horario.slots ? db.horario.slots.length : 0)} horários importados. As sugestões por docente continuam em <button type="button" class="linkbtn" data-act="go" data-view="horario">Horário</button> (a partir do PIT aberto).</p>
       <p class="pequeno">Ao importar o PIT do semestre anterior, o RAD do semestre é gerado automaticamente a partir dele.</p>
     </section>`;
-    html += `<section class="bloco"><h2>PITs e RADs salvos (${lista.length})</h2>`;
-    if (!lista.length) html += '<p>Nenhum PIT salvo. Importe um PIT .xlsx ou crie um em branco.</p>';
-    html += '<div class="cards">' + lista.map((p) => {
-      const T = ch(p); const v = validar(p);
-      const erros = v.filter((x) => x.nivel === 'erro').length;
-      return `<div class="card"><b>${esc(p.semestre || 's/ semestre')}</b> — ${esc(p.professor || 'sem nome')}<br>
-        <span class="pequeno">${esc(p.campus)} · ${esc(p.coordenacao)} · grupo ${esc(p.grupo)} · ${esc(p.regime)}</span><br>
-        <span class="pequeno">Total ${fmt(T.total)} h/sem · ${erros ? `<span style="color:#c62828">${erros} erro(s)</span>` : 'sem erros'} · origem: ${esc(p.origem)}</span>
-        <div class="card-acoes">
-          <button data-act="abrir" data-id="${p.id}">Abrir</button>
-          <button data-act="copiar" data-id="${p.id}" title="Gera um PIT novo com base neste">Novo a partir deste</button>
-          <button data-act="radAbrir" data-id="${p.id}">RAD</button>
-          <button data-act="xlsxPit" data-id="${p.id}">PIT .xlsx</button>
-          <button data-act="xlsxRad" data-id="${p.id}">RAD .xlsx</button>
-          <button class="perigo" data-act="excluir" data-id="${p.id}">Excluir</button>
-        </div></div>`;
-    }).join('') + '</div></section>';
     return html;
   }
 
