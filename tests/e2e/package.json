@@ -8,7 +8,8 @@
     "horario": "node horario.js",
     "automatico": "node automatico.js",
     "documento": "node documento.js",
-    "test": "node editar.js && node horario.js && node automatico.js"
+    "test": "node editar.js && node horario.js && node automatico.js && node documento.js && node exportar.js",
+    "exportar": "node exportar.js"
   },
   "dependencies": {
     "puppeteer-core": "^23.11.1"

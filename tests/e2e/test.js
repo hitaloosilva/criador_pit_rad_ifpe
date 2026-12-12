@@ -1,7 +1,5 @@
 const puppeteer = require('puppeteer-core');
 const path = require('path');
-
-const path = require('path');
 const PIT = path.join(__dirname, '../../fontes/Pit_hitalo_2026.2.xlsx');
 const URL = process.env.PIT_URL || 'http://127.0.0.1:1313/';
 

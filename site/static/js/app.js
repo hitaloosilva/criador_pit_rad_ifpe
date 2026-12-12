@@ -304,17 +304,16 @@
     const lista = CAT.filter((c) => c.categoria === cat).map((c) => [c.id, c.nome]);
     return `<select data-cat="${cat}" data-act="setCat"><option value="">— escolha —</option>${opts(lista, sel)}</select>`;
   }
-  function msgs(lista) {
-    return lista.map((m) => `<div class="msg ${m.nivel}">${esc(m.msg)}</div>`).join('');
-  }
 
   // ---------- views ----------
   function render() {
-    document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('ativo', b.dataset.view === view));
+    aplicarPrefs();
+    document.querySelectorAll('#nav button').forEach((b) => { b.classList.toggle('ativo', b.dataset.view === view); if (b.dataset.view === view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     const el = $('#app');
     const fn = { inicio: vInicio, editor: vEditor, validacao: vValidacao, rad: vRad, documento: vDocumento, ppc: vPpc, portarias: vPortarias, horario: vHorario }[view] || vInicio;
     const salvo = ultimoSalvo ? `<p class="pequeno nao-imprimir">Alterações salvas automaticamente neste navegador às ${ultimoSalvo.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}.</p>` : '';
-    el.innerHTML = (msgGlobal ? `<div class="msg info">${esc(msgGlobal)}</div>` : '') + fn() + salvo;
+    el.innerHTML = (msgGlobal ? `<div class="msg info" role="status">${esc(msgGlobal)}</div>` : '') + fn() + salvo;
+    rotularCampos();
     msgGlobal = '';
   }
   function go(v) { view = v; render(); }
@@ -570,6 +569,7 @@
   function setPath(obj, f, val) { obj[f] = val; }
 
   function attachEvents() {
+    document.addEventListener('click', (e) => { if (acaoAcessibilidade(e)) e.preventDefault(); });
     const app = $('#app');
     const nav = $('#nav');
     nav.addEventListener('click', (e) => { const b = e.target.closest('button[data-view]'); if (b) go(b.dataset.view); });
@@ -588,6 +588,8 @@
       }
       else if (act === 'excluir') { if (confirm('Excluir este PIT e seu RAD?')) { delete db.pits[b.dataset.id]; if (cur === b.dataset.id) cur = null; save(); go('inicio'); } }
       else if (act === 'xlsx') { cur = b.dataset.id || cur; save(); exportXlsx(db.pits[cur]); }
+      else if (act === 'odt') { cur = b.dataset.id || cur; save(); exportOdt(db.pits[cur]); }
+      else if (act === 'pdf') { cur = b.dataset.id || cur; save(); exportPdf(db.pits[cur]); }
       else if (act === 'go') go(b.dataset.view);
       else if (act === 'print') window.print();
       else if (act === 'exportJson') exportJson();
@@ -697,21 +699,24 @@
   // Um único modelo gera: .xlsx com estilos e mesclagens (sheets PIT e RAD) e visualização HTML para impressão/PDF.
   const COLS_DOC = 7;                                   // colunas A..G, como na planilha
   const LARG_DOC = [46, 14, 14, 30, 18, 18, 18];        // larguras (caracteres)
-  const BORDA_DOC = { top: { style: 'thin', color: { rgb: '8A9199' } }, bottom: { style: 'thin', color: { rgb: '8A9199' } }, left: { style: 'thin', color: { rgb: '8A9199' } }, right: { style: 'thin', color: { rgb: '8A9199' } } };
+  const BORDA_DOC = { top: { style: 'thin', color: { rgb: '000000' } }, bottom: { style: 'thin', color: { rgb: '000000' } }, left: { style: 'thin', color: { rgb: '000000' } }, right: { style: 'thin', color: { rgb: '000000' } } };
   const ESTILO_XLSX = {
-    titulo: { font: { bold: true, sz: 14, color: { rgb: '195128' } }, alignment: { horizontal: 'center', vertical: 'center' } },
+    titulo: { font: { bold: true, sz: 14, color: { rgb: '000000' } }, alignment: { horizontal: 'center', vertical: 'center' } },
     rotulo: { font: { bold: true, sz: 10 }, alignment: { vertical: 'center' } },
-    valor: { font: { sz: 10 }, alignment: { vertical: 'center', wrapText: true }, border: { bottom: { style: 'thin', color: { rgb: '8A9199' } } } },
-    sec: { font: { bold: true, sz: 11, color: { rgb: 'FFFFFF' } }, fill: { patternType: 'solid', fgColor: { rgb: '195128' } }, alignment: { vertical: 'center' } },
-    th: { font: { bold: true, sz: 9 }, fill: { patternType: 'solid', fgColor: { rgb: 'EEEFF1' } }, border: BORDA_DOC, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
+    valor: { font: { sz: 10 }, alignment: { vertical: 'center', wrapText: true }, border: { bottom: { style: 'thin', color: { rgb: '000000' } } } },
+    sec: { font: { bold: true, sz: 11, color: { rgb: '000000' } }, alignment: { vertical: 'center' } },
+    th: { font: { bold: true, sz: 9 }, fill: { patternType: 'solid', fgColor: { rgb: 'D9D9D9' } }, border: BORDA_DOC, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
     td: { font: { sz: 10 }, border: BORDA_DOC, alignment: { vertical: 'center', wrapText: true } },
     tdn: { font: { sz: 10 }, border: BORDA_DOC, alignment: { horizontal: 'center', vertical: 'center' } },
-    tot: { font: { bold: true, sz: 10 }, fill: { patternType: 'solid', fgColor: { rgb: 'F4F6F8' } }, border: BORDA_DOC, alignment: { horizontal: 'center', vertical: 'center' } },
-    totL: { font: { bold: true, sz: 10 }, fill: { patternType: 'solid', fgColor: { rgb: 'F4F6F8' } }, border: BORDA_DOC, alignment: { vertical: 'center' } },
+    tot: { font: { bold: true, sz: 10 }, border: BORDA_DOC, alignment: { horizontal: 'center', vertical: 'center' } },
+    totL: { font: { bold: true, sz: 10 }, border: BORDA_DOC, alignment: { vertical: 'center' } },
     nota: { font: { italic: true, sz: 9, color: { rgb: '555555' } }, alignment: { vertical: 'top', wrapText: true } },
     txt: { font: { sz: 10 }, alignment: { vertical: 'top', wrapText: true } },
-    assin: { font: { sz: 10 }, alignment: { horizontal: 'center', vertical: 'top', wrapText: true }, border: { top: { style: 'thin', color: { rgb: '000000' } } } },
+    assin: { font: { sz: 10 }, alignment: { horizontal: 'center', vertical: 'bottom', wrapText: true }, border: { top: { style: 'thin', color: { rgb: '000000' } } } },
+    assinrot: { font: { sz: 9 }, alignment: { horizontal: 'center', vertical: 'bottom', wrapText: true }, border: { top: { style: 'thin', color: { rgb: '000000' } } } },
     cent: { font: { sz: 9 }, alignment: { horizontal: 'center', vertical: 'top', wrapText: true } },
+    cab: { font: { sz: 10 }, border: BORDA_DOC, alignment: { vertical: 'center', wrapText: true } },
+    cabctot: { font: { bold: true, sz: 10 }, border: BORDA_DOC, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } },
     vazio: {},
   };
 
@@ -746,10 +751,8 @@
     L([{ v: titulo, st: 'titulo', span: 7 }], 26);
     L([{ v: '', st: 'vazio', span: 5 }, { v: 'Semestre', st: 'rotulo' }, { v: p.semestre || '', st: 'valor' }]);
     L([]);
-    L([{ v: 'CAMPUS:', st: 'rotulo' }, { v: p.campus || '', st: 'valor', span: 3 }, { v: 'COORDENAÇÃO:', st: 'rotulo' }, { v: p.coordenacao || '', st: 'valor', span: 2 }]);
-    L([]);
-    L([{ v: 'PROFESSOR (A):', st: 'rotulo' }, { v: '', st: 'vazio', span: 3 }, { v: 'GRUPO', st: 'rotulo' }, { v: 'REGIME DE TRABALHO:', st: 'rotulo', span: 2 }]);
-    L([{ v: p.professor || '', st: 'valor', span: 4 }, { v: p.grupo || '', st: 'tot' }, { v: regimeDoc(p.regime), st: 'valor', span: 2 }], 18);
+    L([{ v: 'CAMPUS: ' + (p.campus || ''), st: 'cab', span: 4 }, { v: 'COORDENAÇÃO: ' + (p.coordenacao || ''), st: 'cab', span: 3 }]);
+    L([{ v: 'PROFESSOR (A): ' + (p.professor || ''), st: 'cab', span: 4 }, { v: (p.grupo || ''), st: 'cabctot' }, { v: 'REGIME DE TRABALHO: ' + regimeDoc(p.regime), st: 'cab', span: 2 }]);
   }
 
   function docPit(p) {
@@ -846,9 +849,16 @@
   }
 
   function docAssinaturas(d, grupos) {
+    // Uma linha por grupo: acima, a linha de assinatura; abaixo, o rótulo.
+    // Manter juntas evita que a quebra de página separe a linha do rótulo (PDF/ODT/impressão).
     grupos.forEach((rot) => {
-      d.linha([{ v: '', st: 'assin', span: 2 }, { v: '', st: 'vazio' }, { v: '', st: 'assin', span: 2 }, { v: '', st: 'vazio' }, { v: '', st: 'assin' }], 30);
-      d.linha([{ v: rot[0], st: 'cent', span: 2 }, { v: '', st: 'vazio' }, { v: rot[1], st: 'cent', span: 2 }, { v: '', st: 'vazio' }, { v: rot[2], st: 'cent' }]);
+      d.linha([
+        { v: rot[0], st: 'assinrot', span: 2 },
+        { v: '', st: 'vazio' },
+        { v: rot[1], st: 'assinrot', span: 2 },
+        { v: '', st: 'vazio' },
+        { v: rot[2], st: 'assinrot' },
+      ], 30);
       d.linha([]);
     });
   }
@@ -920,11 +930,248 @@
     const p = pit();
     if (!p) return '<section class="bloco"><p>Abra um PIT para visualizar o documento.</p></section>';
     return `<section class="bloco nao-imprimir"><h2>Documento (layout da planilha PIT/RAD)</h2>
-      <p class="pequeno">Mesmo formato das planilhas de entrada. Para PDF, use “Imprimir / salvar em PDF” e escolha “Salvar como PDF”.</p>
-      <button class="primario" data-act="xlsx" data-id="${p.id}">Baixar planilha (.xlsx)</button>
-      <button data-act="print">Imprimir / salvar em PDF</button></section>
-      <section class="bloco doc-wrap"><h3>PLANO INDIVIDUAL DE TRABALHO</h3>${paraHtml(docPit(p))}</section>
-      <section class="bloco doc-wrap" style="page-break-before:always"><h3>RELATÓRIO DE ATIVIDADES DESENVOLVIDAS</h3>${paraHtml(docRad(p))}</section>`;
+      <p class="pequeno">Mesmo formato das planilhas de entrada. O PDF e o .odt abrem em qualquer leitor de texto e de PDF.</p>
+      <div class="botoes">
+        <button class="primario" data-act="xlsx" data-id="${p.id}">Baixar planilha (.xlsx)</button>
+        <button class="primario" data-act="odt" data-id="${p.id}">Baixar texto (.odt)</button>
+        <button class="primario" data-act="pdf" data-id="${p.id}">Baixar PDF</button>
+        <button data-act="print">Imprimir</button>
+      </div></section>
+      <section class="bloco doc-wrap"><div class="doc-cab"><img class="doc-logo" src="img/logo-anexoii.png" alt="IFPE" width="91" height="110"><h3>PLANO INDIVIDUAL DE TRABALHO</h3></div>${paraHtml(docPit(p))}</section>
+      <section class="bloco doc-wrap" style="page-break-before:always"><div class="doc-cab"><img class="doc-logo" src="img/logo-anexoii.png" alt="IFPE" width="91" height="110"><h3>RELATÓRIO DE ATIVIDADES DESENVOLVIDAS</h3></div>${paraHtml(docRad(p))}</section>`;
+  }
+
+  // ---------- ODT (LibreOffice/OpenOffice) a partir do mesmo modelo do documento ----------
+  const CRC_TAB = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+    return t;
+  })();
+  function crc32(u8) { let crc = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) crc = CRC_TAB[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8); return (crc ^ 0xFFFFFFFF) >>> 0; }
+  function u16(v) { return [v & 0xFF, (v >>> 8) & 0xFF]; }
+  function u32(v) { return [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]; }
+  // ZIP sem compressão (método 0): exigido para o arquivo "mimetype" do ODT
+  function zipSemCompressao(arquivos) {
+    const enc = new TextEncoder(), partes = [], central = [];
+    let offset = 0;
+    const junta = (arrs) => { const n = arrs.reduce((a, b) => a + b.length, 0), out = new Uint8Array(n); let p = 0; arrs.forEach((a) => { out.set(a, p); p += a.length; }); return out; };
+    arquivos.forEach((a) => {
+      const nome = enc.encode(a.nome), dados = enc.encode(a.texto), crc = crc32(dados);
+      const cab = new Uint8Array([0x50, 0x4b, 0x03, 0x04, ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(dados.length), ...u32(dados.length), ...u16(nome.length), ...u16(0)]);
+      partes.push(cab, nome, dados);
+      const cen = new Uint8Array([0x50, 0x4b, 0x01, 0x02, ...u16(20), ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(dados.length), ...u32(dados.length), ...u16(nome.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset)]);
+      central.push(cen, nome);
+      offset += cab.length + nome.length + dados.length;
+    });
+    const cenTam = central.reduce((a, b) => a + b.length, 0);
+    const fim = new Uint8Array([0x50, 0x4b, 0x05, 0x06, ...u16(0), ...u16(0), ...u16(arquivos.length), ...u16(arquivos.length), ...u32(cenTam), ...u32(offset), ...u16(0)]);
+    return junta([...partes, ...central, fim]);
+  }
+
+  const ESC_XML = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // Estilos ODT por tipo de célula (mesma convenção do .xlsx e da tela)
+  const ODT_ESTILO = {
+    titulo: { cel: 'cNone', par: 'pTitulo' }, rotulo: { cel: 'cNone', par: 'pNegrito' }, valor: { cel: 'cValor', par: 'pNormal' },
+    sec: { cel: 'cSec', par: 'pSec' }, th: { cel: 'cTh', par: 'pTh' }, td: { cel: 'cBorda', par: 'pNormal' },
+    tdn: { cel: 'cBorda', par: 'pCentro' }, tot: { cel: 'cTot', par: 'pTotC' }, totL: { cel: 'cTot', par: 'pNegrito' },
+    nota: { cel: 'cNone', par: 'pNota' }, txt: { cel: 'cBorda', par: 'pNormal' }, assin: { cel: 'cAssin', par: 'pCentro' },
+    cent: { cel: 'cNone', par: 'pCentro' }, cab: { cel: 'cBorda', par: 'pNormal' }, cabctot: { cel: 'cBorda', par: 'pTotC' }, assinrot: { cel: 'cAssin', par: 'pCentro' }, vazio: { cel: 'cNone', par: 'pNormal' },
+  };
+  function odtConteudo(d) {
+    const soma = LARG_DOC.reduce((a, b) => a + b, 0);
+    const colunas = LARG_DOC.map((w, i) => `<style:style style:name="col${i}" style:family="table-column"><style:table-column-properties style:column-width="${(w / soma * 17).toFixed(3)}cm"/></style:style>`).join('');
+    const estilos = `
+<style:style style:name="tabela" style:family="table"><style:table-properties style:width="17cm" table:align="left"/></style:style>
+${colunas}
+<style:style style:name="cNone" style:family="table-cell"><style:table-cell-properties fo:padding="0.1cm" style:vertical-align="middle"/></style:style>
+<style:style style:name="cBorda" style:family="table-cell"><style:table-cell-properties fo:padding="0.1cm" fo:border="0.5pt solid #000000" style:vertical-align="middle"/></style:style>
+<style:style style:name="cValor" style:family="table-cell"><style:table-cell-properties fo:padding="0.1cm" fo:border-bottom="0.5pt solid #8a9199" style:vertical-align="middle"/></style:style>
+<style:style style:name="cSec" style:family="table-cell"><style:table-cell-properties fo:padding="0.12cm" fo:border="0.5pt solid #000000" style:vertical-align="middle"/></style:style>
+<style:style style:name="cTh" style:family="table-cell"><style:table-cell-properties fo:padding="0.1cm" fo:background-color="#d9d9d9" fo:border="0.5pt solid #000000" style:vertical-align="middle"/></style:style>
+<style:style style:name="cTot" style:family="table-cell"><style:table-cell-properties fo:padding="0.1cm" fo:border="0.5pt solid #000000" style:vertical-align="middle"/></style:style>
+<style:style style:name="cAssin" style:family="table-cell"><style:table-cell-properties fo:padding="0.1cm" fo:border-top="0.75pt solid #000000" style:vertical-align="top"/></style:style>
+<style:style style:name="pTitulo" style:family="paragraph"><style:paragraph-properties fo:text-align="center"/><style:text-properties fo:font-size="14pt" fo:font-weight="bold" fo:color="#000000"/></style:style>
+<style:style style:name="pNegrito" style:family="paragraph"><style:text-properties fo:font-weight="bold"/></style:style>
+<style:style style:name="pNormal" style:family="paragraph"><style:text-properties fo:font-size="10pt"/></style:style>
+<style:style style:name="pCentro" style:family="paragraph"><style:paragraph-properties fo:text-align="center"/><style:text-properties fo:font-size="10pt"/></style:style>
+<style:style style:name="pSec" style:family="paragraph"><style:text-properties fo:font-size="11pt" fo:font-weight="bold" fo:color="#000000"/></style:style>
+<style:style style:name="pTh" style:family="paragraph"><style:paragraph-properties fo:text-align="center"/><style:text-properties fo:font-size="9pt" fo:font-weight="bold"/></style:style>
+<style:style style:name="pTotC" style:family="paragraph"><style:paragraph-properties fo:text-align="center"/><style:text-properties fo:font-size="10pt" fo:font-weight="bold"/></style:style>
+<style:style style:name="pNota" style:family="paragraph"><style:text-properties fo:font-size="9pt" fo:font-style="italic" fo:color="#555555"/></style:style>
+<style:style style:name="pQuebra" style:family="paragraph" style:parent-style-name="pNormal"><style:paragraph-properties fo:break-before="page"/></style:style>`;
+    const linhas = d.rows.map((cells) => {
+      if (!cells.length) return `<table:table-row>${'<table:table-cell/>'.repeat(COLS_DOC)}</table:table-row>`;
+      let xml = '<table:table-row>';
+      cells.forEach((cl) => {
+        const e = ODT_ESTILO[cl.st] || ODT_ESTILO.td;
+        const sp = cl.span > 1 ? ` table:number-columns-spanned="${cl.span}"` : '';
+        const isNum = typeof cl.v === 'number';
+        const val = isNum ? fmt(cl.v) : ESC_XML(cl.v);
+        const tipo = isNum ? ` office:value-type="float" office:value="${cl.v}"` : ' office:value-type="string"';
+        xml += `<table:table-cell table:style-name="${e.cel}"${sp}${tipo}><text:p text:style-name="${e.par}">${val}</text:p></table:table-cell>`;
+        for (let k = 1; k < cl.span; k++) xml += '<table:covered-table-cell/>';
+      });
+      return xml + '</table:table-row>';
+    }).join('\n');
+    const colDefs = LARG_DOC.map((_, i) => `<table:table-column table:style-name="col${i}"/>`).join('');
+    return { estilos, corpo: `<table:table table:name="Documento" table:style-name="tabela">${colDefs}${linhas}</table:table>` };
+  }
+  function odtArquivo(modelos) {
+    const conts = modelos.map((m) => odtConteudo(m));
+    const cont = { estilos: conts[0].estilos, corpo: conts.map((c) => c.corpo).join('<text:p text:style-name="pQuebra"/>') };
+    const ns = 'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.2"';
+    const content = `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-content ${ns}><office:automatic-styles>${cont.estilos}</office:automatic-styles><office:body><office:text>${cont.corpo}</office:text></office:body></office:document-content>`;
+    const styles = `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-styles ${ns}><office:styles><style:default-style style:family="paragraph"><style:text-properties style:font-name="Liberation Sans" fo:font-size="10pt" fo:language="pt" fo:country="BR"/></style:default-style></office:styles><office:automatic-styles><style:page-layout style:name="pm1"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" fo:margin-top="1.5cm" fo:margin-bottom="1.5cm" fo:margin-left="1.5cm" fo:margin-right="1.5cm"/></style:page-layout></office:automatic-styles><office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm1"/></office:master-styles></office:document-styles>`;
+    const meta = `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-meta ${ns}><office:meta><dc:title>${ESC_XML('PIT e RAD')}</dc:title><dc:language>pt-BR</dc:language></office:meta></office:document-meta>`;
+    const manifest = `<?xml version="1.0" encoding="UTF-8"?>\n<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:version="1.2" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="meta.xml" manifest:media-type="text/xml"/></manifest:manifest>`;
+    return zipSemCompressao([
+      { nome: 'mimetype', texto: 'application/vnd.oasis.opendocument.text' },
+      { nome: 'content.xml', texto: content },
+      { nome: 'styles.xml', texto: styles },
+      { nome: 'meta.xml', texto: meta },
+      { nome: 'META-INF/manifest.xml', texto: manifest },
+    ]);
+  }
+  function exportOdt(p) {
+    if (!p) return;
+    // PIT e RAD em um único arquivo: RAD começa em nova página
+    const bytes = odtArquivo([docPit(p), docRad(p)]);
+    baixar(new Blob([bytes], { type: 'application/vnd.oasis.opendocument.text' }), nomeArquivo(p, 'PIT_RAD').replace(/\.xlsx$/, '.odt'));
+  }
+
+  // ---------- PDF com tabelas (jsPDF + AutoTable) ----------
+  const ESTILO_PDF = {
+    titulo: { halign: 'center', fontStyle: 'bold', fontSize: 13, textColor: 0, lineWidth: 0 },
+    rotulo: { fontStyle: 'bold', lineWidth: 0 }, valor: { lineWidth: 0.1 },
+    sec: { textColor: 0, fontStyle: 'bold', fontSize: 10 },
+    th: { fillColor: [217, 217, 217], textColor: 0, fontStyle: 'bold', halign: 'center', fontSize: 7.5 },
+    td: {}, tdn: { halign: 'center' },
+    tot: { fontStyle: 'bold', halign: 'center' },
+    totL: { fontStyle: 'bold' },
+    nota: { fontStyle: 'italic', fontSize: 8, lineWidth: 0 }, txt: { valign: 'top' },
+    assin: { lineWidth: { top: 0.3, left: 0, right: 0, bottom: 0 }, halign: 'center', valign: 'bottom', fontSize: 8 },
+    assinrot: { lineWidth: { top: 0.3, left: 0, right: 0, bottom: 0 }, halign: 'center', valign: 'bottom', fontSize: 7.5 },
+    cent: { halign: 'center', fontSize: 8, lineWidth: 0 }, vazio: { lineWidth: 0 }, cab: { fontSize: 9 }, cabctot: { fontStyle: 'bold', halign: 'center', fontSize: 9 },
+  };
+  function tabelaPdf(pdf, d, inicioY) {
+    const corpo = d.rows.map((cells) => {
+      if (!cells.length) return [{ content: '', colSpan: COLS_DOC, styles: { lineWidth: 0, minCellHeight: 2 } }];
+      return cells.map((cl) => ({
+        content: typeof cl.v === 'number' ? fmt(cl.v) : String(cl.v),
+        colSpan: cl.span,
+        styles: Object.assign({ fontSize: 9 }, ESTILO_PDF[cl.st] || {}),
+      }));
+    });
+    const larguras = {};
+    PDF_LARG.forEach((w, i) => { larguras[i] = { cellWidth: w }; });
+    // Tabela contínua: o jsPDF quebra entre linhas. Como cada grupo de assinatura
+    // é UMA linha (docAssinaturas), linha e rótulo nunca se separam.
+    pdf.autoTable({
+      body: corpo, startY: inicioY, theme: 'grid', margin: { left: 12, right: 12 },
+      styles: { font: 'helvetica', fontSize: 9, cellPadding: 1.6, lineColor: [0, 0, 0], lineWidth: 0.1, textColor: 0, overflow: 'linebreak' },
+      columnStyles: larguras,
+    });
+    return pdf.lastAutoTable ? pdf.lastAutoTable.finalY : undefined;
+  }
+  // Larguras (mm) das 7 colunas do PDF (A4 retrato, margens 12+12mm => 186mm úteis).
+  const PDF_LARG = [48, 17, 17, 32, 20, 20, 32];
+
+  function exportPdf(p) {
+    if (!p) return;
+    const jsPDFLib = window.jspdf && window.jspdf.jsPDF;
+    if (!jsPDFLib) { alert('Biblioteca de PDF não carregada. Use "Imprimir / salvar em PDF".'); return; }
+    const pdf = new jsPDFLib({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    pdf.setProperties({ title: 'PIT e RAD - ' + (p.professor || '') + ' ' + (p.semestre || ''), subject: 'Plano Individual de Trabalho e Relatório de Atividades Desenvolvidas', author: p.professor || '', keywords: 'PIT, RAD, IFPE', creator: 'PIT e RAD IFPE' });
+    // Logo do Anexo II no topo de cada documento (carregada uma única vez).
+    let logoData = null;
+    try {
+      const img = new Image();
+      img.src = 'img/logo-anexoii.png';
+      // sincronia imperfeita: se ainda não carregou, o PDF sai sem o logo (aceitável)
+      if (img.complete && img.naturalWidth) {
+        const cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+        cv.getContext('2d').drawImage(img, 0, 0); logoData = cv.toDataURL('image/png');
+      }
+    } catch (e) { /* noop */ }
+    const desenhaLogo = (pdfDoc) => { if (logoData) { try { pdfDoc.addImage(logoData, 'PNG', 12, 8, 22, 26.5); } catch (e) { /* noop */ } } };
+    desenhaLogo(pdf);
+    const yPit = tabelaPdf(pdf, docPit(p), 36);
+    pdf.addPage();
+    desenhaLogo(pdf);
+    const yRad = tabelaPdf(pdf, docRad(p), 36);
+    // Remove SOMENTE a última página se estiver em branco (yRad == início e só há ela além da esperada).
+    // Nunca apaga página com conteúdo: yRad > 12 indica que algo foi desenhado.
+    try {
+      const paginas = pdf.getNumberOfPages();
+      if (paginas > 2 && typeof yRad === 'number' && yRad <= 12.5) {
+        pdf.deletePage(paginas);
+      }
+    } catch (e) { /* noop */ }
+    pdf.save(nomeArquivo(p, 'PIT_RAD').replace(/\.xlsx$/, '.pdf'));
+  }
+
+  // ---------- acessibilidade: tamanho do texto, alto contraste, rótulos e avisos ----------
+  const PREF_KEY = 'pitrad.prefs';
+  let prefs = { fonte: 1, contraste: false };
+  try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREF_KEY) || '{}')); } catch (e) { /* ignora */ }
+  function aplicarPrefs() {
+    const h = document.documentElement;
+    h.classList.toggle('fonte-g', prefs.fonte === 2);
+    h.classList.toggle('fonte-xg', prefs.fonte === 3);
+    h.classList.toggle('contraste', !!prefs.contraste);
+    const bt = document.querySelector('[data-pref="contraste"]');
+    if (bt) bt.setAttribute('aria-pressed', prefs.contraste ? 'true' : 'false');
+    const txt = document.querySelector('[data-pref-fonte-rotulo]');
+    if (txt) txt.textContent = ['Texto normal', 'Texto grande', 'Texto muito grande'][prefs.fonte - 1];
+  }
+  function salvarPrefs() { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); aplicarPrefs(); }
+  function prefAcao(acao) {
+    if (acao === 'fonte+') prefs.fonte = Math.min(3, prefs.fonte + 1);
+    else if (acao === 'fonte-') prefs.fonte = Math.max(1, prefs.fonte - 1);
+    else if (acao === 'contraste') prefs.contraste = !prefs.contraste;
+    salvarPrefs();
+  }
+
+  // Rótulos para leitores de tela em campos sem <label> visível (tabelas de atividades)
+  const ROTULOS_CAMPO = {
+    chSemanal: 'C.H. semanal em horas-relógio', chTotal: 'C.H. total do componente', chPrep: 'C.H. de preparação de aulas',
+    inicio: 'Data de início', fim: 'Data de término', portaria: 'Portaria', atividade: 'Atividade', local: 'Local ou horário',
+    descricao: 'Descrição', tipoParticipacao: 'Tipo de participação', nEstudantes: 'Número de estudantes',
+    comprovacao: 'Comprovação', relato: 'Relato e comprovação', status: 'Status do RAD', componente: 'Componente curricular',
+    ppcId: 'Curso (PPC)', texto: 'Texto da portaria', semestre: 'Semestre', professor: 'Nome do(a) professor(a)',
+    identificadorHorario: 'Nome no horário', campus: 'Campus', coordenacao: 'Coordenação', regime: 'Regime de trabalho',
+    grupo: 'Grupo', observacoes: 'Observações', funcaoDirecao: 'Exerce função de coordenação ou direção (grupo V)',
+    funcaoReitoria: 'Exerce função de reitoria ou direção geral (grupo VI)',
+  };
+  const NOME_LISTA = { aulas: 'aula', apoio: 'apoio ao ensino', pesquisa: 'pesquisa', extensao: 'extensão', adm: 'administrativo' };
+  function rotularCampos() {
+    document.querySelectorAll('#app input, #app select, #app textarea').forEach((el) => {
+      if (el.getAttribute('aria-label')) return;
+      const f = el.dataset.f || el.dataset.k || '';
+      let rot = ROTULOS_CAMPO[f];
+      const acao = el.dataset.act;
+      if (!rot) {
+        rot = { setCat: 'Atividade do Anexo I', setPpc: 'Curso (PPC)', setComp: 'Componente curricular', portaria: 'Portaria cadastrada', importXlsx: 'Arquivo PIT (.xlsx)', importJson: 'Arquivo de backup (.json)', importHorario: 'Planilha de horário (.xlsx)' }[acao] || 'Campo';
+      }
+      if (el.dataset.rad) rot = el.dataset.f === 'status' ? 'Status do RAD' : 'Relato e comprovação';
+      const n = el.dataset.i !== undefined ? ` ${(+el.dataset.i) + 1}` : (el.dataset.np !== undefined ? ` ${(+el.dataset.np) + 1}` : '');
+      const lista = NOME_LISTA[el.dataset.lista] ? ` (${NOME_LISTA[el.dataset.lista]}${n})` : (el.dataset.port !== undefined ? ` (portaria ${(+el.dataset.port) + 1})` : '');
+      el.setAttribute('aria-label', rot + lista);
+    });
+  }
+  // Ícone + palavra + cor: a informação não depende só da cor (daltonismo)
+  const AVISO = { erro: { ico: '✖', rot: 'Erro' }, alerta: { ico: '⚠', rot: 'Atenção' }, info: { ico: 'ℹ', rot: 'Informação' }, ok: { ico: '✔', rot: 'OK' } };
+  function msgs(lista) {
+    return lista.map((m) => {
+      const a = AVISO[m.nivel] || AVISO.info;
+      return `<div class="msg ${m.nivel}" role="${m.nivel === 'erro' ? 'alert' : 'status'}"><span aria-hidden="true" class="ico">${a.ico}</span> <strong>${a.rot}:</strong> ${esc(m.msg)}</div>`;
+    }).join('');
+  }
+  function acaoAcessibilidade(e) {
+    const b = e.target.closest('[data-pref]');
+    if (!b) return false;
+    prefAcao(b.dataset.pref === 'fonte+' ? 'fonte+' : b.dataset.pref === 'fonte-' ? 'fonte-' : b.dataset.pref);
+    return true;
   }
 
   // ---------- início ----------

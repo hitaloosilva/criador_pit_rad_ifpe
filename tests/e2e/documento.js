@@ -81,12 +81,13 @@ fills=re.findall(r'<fill>.*?</fill>', re.search(r'<fills.*?</fills>',st,re.S).gr
 bords=re.findall(r'<border>.*?</border>', re.search(r'<borders.*?</borders>',st,re.S).group(0), re.S)
 fid=int(re.search(r'fillId="(\\d+)"', xf).group(1)); bid=int(re.search(r'borderId="(\\d+)"', xf).group(1))
 cor=re.search(r'fgColor rgb="([0-9A-Fa-f]{6,8})"', fills[fid]); b=bords[bid]
-print(json.dumps({'achou': True, 'cor': cor.group(1)[-6:].upper() if cor else None, 'bordaFina': b.count('style="thin"')==4}))
+fundo = cor.group(1)[-6:].upper() if cor else None
+print(json.dumps({'achou': True, 'cor': fundo, 'semFundo': fundo is None, 'bordaPreta': ('000000' in b), 'bordaFina': b.count('style="thin"')==4}))
 `, xlsxPath, texto]).toString());
   const secaoXml = estiloDe('>AULAS<');
   const compXml = estiloDe('Redes de Computadores II');
-  assert.ok(secaoXml.achou && secaoXml.cor === '195128', 'seção AULAS sem cor de fundo do IFPE: ' + JSON.stringify(secaoXml));
-  assert.ok(compXml.achou && compXml.bordaFina, 'célula de componente sem bordas finas: ' + JSON.stringify(compXml));
+  assert.ok(secaoXml.achou && secaoXml.semFundo, 'seção AULAS deve ser monocromática (sem fundo colorido, padrão Anexo II): ' + JSON.stringify(secaoXml));
+  assert.ok(compXml.achou && compXml.bordaPreta, 'célula de componente sem borda preta (padrão Anexo II): ' + JSON.stringify(compXml));
   assert.ok(info.temRAD, 'relato não aparece no RAD exportado');
   assert.equal(erros.length, 0, erros.join(' | '));
   console.log('DOCUMENTO OK');

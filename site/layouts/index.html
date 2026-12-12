@@ -5,34 +5,101 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Site.Title }}</title>
   <meta name="description" content="{{ .Site.Params.descricao }}">
+  <meta name="theme-color" content="#0b6623">
   <link rel="icon" type="image/png" href="{{ "img/favicon-32x32.png" | relURL }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ "css/app.css" | relURL }}">
 </head>
 <body>
-<header class="topo">
-  <div class="marca">
-    <img src="{{ "img/ifpe.png" | relURL }}" alt="IFPE – Instituto Federal de Educação, Ciência e Tecnologia de Pernambuco">
-    <h1>PIT e RAD <small>Docentes · Campus Belo Jardim</small></h1>
+<a class="pular" href="#app">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="ifpe-bar">
+    <div class="container ifpe-bar__inner">
+      <span class="ifpe-bar__title">Campus Belo Jardim <span class="ifpe-bar__campus">· Agreste Central de Pernambuco</span></span>
+      <div class="ifpe-bar__links">
+        <a href="https://portal.ifpe.edu.br/belojardim/cursos/">Portal do campus</a>
+        <a href="https://portal.ifpe.edu.br/belojardim/editais/">Editais do IFPE</a>
+      </div>
+    </div>
   </div>
-  <nav id="nav">
-    <button data-view="inicio" class="ativo">Início</button>
-    <button data-view="editor">PIT</button>
-    <button data-view="validacao">Validação</button>
-    <button data-view="rad">RAD</button>
-    <button data-view="documento">Documento</button>
-    <button data-view="ppc">PPCs</button>
-    <button data-view="portarias">Portarias</button>
-    <button data-view="horario">Horário</button>
-  </nav>
+  <div class="site-head">
+    <div class="container site-head__inner">
+      <div class="site-brand">
+        <a class="ifpe-logo-link" href="{{ "" | relURL }}" aria-label="IFPE — Instituto Federal de Pernambuco — página inicial">
+          <img class="ifpe-logo" src="{{ "img/ifpe.png" | relURL }}" alt="IFPE — Instituto Federal de Pernambuco" width="569" height="117">
+        </a>
+        <span class="site-brand__divider" aria-hidden="true"></span>
+        <div class="site-id">
+          <span class="eyebrow">Ensino público, gratuito e de qualidade</span>
+          <span class="site-name">PIT e RAD — Docentes</span>
+          <span class="site-resolution">Plano Individual de Trabalho · Relatório de Atividades Desenvolvidas · Campus Belo Jardim</span>
+        </div>
+      </div>
+      <div class="acess" role="group" aria-label="Opções de leitura">
+        <button type="button" class="btn btn--secondary btn--sm" data-pref="fonte-" aria-label="Diminuir o tamanho do texto">A−</button>
+        <span data-pref-fonte-rotulo class="acess-rotulo">Texto normal</span>
+        <button type="button" class="btn btn--secondary btn--sm" data-pref="fonte+" aria-label="Aumentar o tamanho do texto">A+</button>
+        <button type="button" class="btn btn--secondary btn--sm" data-pref="contraste" aria-pressed="false">Alto contraste</button>
+      </div>
+      <nav class="site-nav" aria-label="Principal">
+        <ul class="site-nav__list" id="nav">
+          <li><button type="button" data-view="inicio" class="ativo">Início</button></li>
+          <li><button type="button" data-view="editor">PIT</button></li>
+          <li><button type="button" data-view="validacao">Validação</button></li>
+          <li><button type="button" data-view="rad">RAD</button></li>
+          <li><button type="button" data-view="documento">Documento</button></li>
+          <li><button type="button" data-view="ppc">PPCs</button></li>
+          <li><button type="button" data-view="portarias">Portarias</button></li>
+          <li><button type="button" data-view="horario">Horário</button></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
 </header>
-<main id="app">
+<main id="app" class="container" tabindex="-1">
   <noscript>Esta aplicação precisa de JavaScript habilitado.</noscript>
 </main>
-<footer class="rodape">Dados armazenados somente neste navegador. Exporte o backup regularmente.</footer>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo-card" href="{{ "" | relURL }}" aria-label="IFPE — Instituto Federal de Pernambuco — página inicial">
+          <img class="footer-logo" src="{{ "img/ifpe.png" | relURL }}" alt="IFPE — Instituto Federal de Pernambuco" width="569" height="117" loading="lazy">
+        </a>
+        <p class="footer-brand__campus">Campus Belo Jardim · Agreste Central de Pernambuco</p>
+        <p class="footer-brand__address">Av. Sebastião Rodrigues da Costa, s/n — São Pedro, Belo Jardim – PE</p>
+      </div>
+      <nav class="footer-col" aria-label="Seções da aplicação">
+        <h2>Nesta aplicação</h2>
+        <ul>
+          <li><a href="{{ "" | relURL }}">Início</a></li>
+          <li><a href="https://portal.ifpe.edu.br/belojardim/cursos/">Cursos do campus</a></li>
+          <li><a href="https://portal.ifpe.edu.br/belojardim/editais/">Editais do IFPE</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>Dados</h2>
+        <ul>
+          <li>Normatização do Trabalho Docente — Res. CONSUP/IFPE nº 8/2020</li>
+          <li>Dados salvos somente neste navegador.</li>
+          <li>Exporte o backup (.json) regularmente.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Aplicação para preenchimento do PIT e do RAD dos docentes do IFPE.</p>
+      <p class="footer-bottom__note">IFPE · Ministério da Educação · Governo Federal</p>
+    </div>
+  </div>
+</footer>
 
 <script id="ppc-data" type="application/json">{{ .Site.Data.ppc | jsonify | safeJS }}</script>
 <script id="norm-data" type="application/json">{{ .Site.Data.normatizacao | jsonify | safeJS }}</script>
 <script src="{{ "vendor/xlsx-js-style.min.js" | relURL }}"></script>
+<script src="{{ "vendor/jspdf.umd.min.js" | relURL }}"></script>
+<script src="{{ "vendor/jspdf.plugin.autotable.min.js" | relURL }}"></script>
 <script src="{{ "js/app.js" | relURL }}"></script>
 </body>
 </html>
