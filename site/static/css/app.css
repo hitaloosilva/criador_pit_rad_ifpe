@@ -238,3 +238,7 @@ table.t-aulas th.w-ch, table.t-aulas td.w-ch { width: 11%; }
 table.t-aulas th.w-x, table.t-aulas td.w-x { width: 5%; }
 table.t-aulas td.w-comp select, table.t-aulas td.w-comp input { width: 100%; }
 table.t-aulas td.w-per { text-align: center; }
+
+/* Textos longos editáveis (descrição/local/portaria): área multilinha */
+textarea.txt-desc { width: 100%; min-height: 4.5rem; line-height: 1.45; resize: vertical; }
+td textarea.txt-desc { min-width: 12rem; }

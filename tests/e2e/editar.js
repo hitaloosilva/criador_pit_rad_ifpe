@@ -104,7 +104,7 @@ async function pit(page) {
 
   // 6. extensão (texto livre, sem catálogo)
   await click(page, '[data-act="add"][data-lista="extensao"]');
-  await setVal(page, 'input[data-lista="extensao"][data-i="0"][data-f="atividade"]', 'Projeto Robótica Escolar');
+  await setVal(page, 'textarea[data-lista="extensao"][data-i="0"][data-f="atividade"]', 'Projeto Robótica Escolar');
   await setVal(page, 'input[data-lista="extensao"][data-i="0"][data-f="chSemanal"]', '2');
   p = await pit(page);
   ok('extensão em texto livre', () => {
@@ -115,7 +115,7 @@ async function pit(page) {
   // 7. administrativo com portaria: cadastrar portaria e usar no item
   await click(page, '[data-act="add"][data-lista="adm"]');
   await setVal(page, 'select[data-act="setCat"][data-lista="adm"][data-i="0"]', 'adm_comissao');
-  await setVal(page, 'input[data-lista="adm"][data-i="0"][data-f="portaria"]', 'Portaria CBLJ/IFPE nº 999, de 1º de março de 2026');
+  await setVal(page, 'textarea[data-lista="adm"][data-i="0"][data-f="portaria"]', 'Portaria CBLJ/IFPE nº 999, de 1º de março de 2026');
   await setVal(page, 'input[data-lista="adm"][data-i="0"][data-f="chSemanal"]', '1');
   p = await pit(page);
   ok('administrativo com portaria', () => {

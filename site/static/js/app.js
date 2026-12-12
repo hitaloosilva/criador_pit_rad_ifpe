@@ -446,7 +446,7 @@
     p.apoio.forEach((it, i) => {
       const c = CATID[it.atividadeId];
       html += `<tr><td>${selectCat('apoio', it.atividadeId).replace('data-act="setCat"', `data-act="setCat" data-lista="apoio" data-i="${i}"`)}<div class="pequeno">${c ? esc(c.nome) + (c.max != null ? ` · máx ${c.max} h/sem` : '') + (c.por_estudante ? ` · ${c.por_estudante} h por estudante` : '') : esc(it.atividade || '')}</div></td>
-        <td>${portariaSelect('apoio', i, it.portaria || it.local)}<input data-lista="apoio" data-i="${i}" data-f="local" value="${esc(it.local || '')}" style="width:100%"></td>
+        <td>${portariaSelect('apoio', i, it.portaria || it.local)}<textarea class="txt-desc" rows="3" data-lista="apoio" data-i="${i}" data-f="local" placeholder="Local, horário ou portaria">${esc(it.local || '')}</textarea></td>
         <td><input class="num" data-lista="apoio" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(it.chSemanal)}"></td>
         <td><input class="num" data-lista="apoio" data-i="${i}" data-f="nEstudantes" data-num="1" value="${it.nEstudantes || ''}"></td>
         <td><button class="perigo" data-act="del" data-lista="apoio" data-i="${i}">×</button></td></tr>`;
@@ -507,7 +507,7 @@
       const c = CATID[it.atividadeId];
       h += `<tr><td>${selectCat(lista, it.atividadeId).replace('data-act="setCat"', `data-act="setCat" data-lista="${lista}" data-i="${i}"`)}
           <div class="pequeno">${c && c.max != null ? `máx ${c.max} h/sem` : ''} ${c && c.nota ? esc(c.nota) : ''}</div></td>
-        <td>${adm ? `${portariaSelect(lista, i, it.portaria)}<input data-lista="${lista}" data-i="${i}" data-f="portaria" value="${esc(it.portaria || '')}" style="width:100%">` : `<input data-lista="${lista}" data-i="${i}" data-f="atividade" value="${esc(it.atividade || '')}" style="width:100%">`}</td>
+        <td>${adm ? `${portariaSelect(lista, i, it.portaria)}<textarea class="txt-desc" rows="3" data-lista="${lista}" data-i="${i}" data-f="portaria" placeholder="Portaria / ato de designação">${esc(it.portaria || '')}</textarea>` : `<textarea class="txt-desc" rows="3" data-lista="${lista}" data-i="${i}" data-f="atividade" placeholder="Descrição da atividade">${esc(it.atividade || '')}</textarea>`}</td>
         <td><input type="date" data-lista="${lista}" data-i="${i}" data-f="inicio" value="${esc(it.inicio || '')}"></td>
         <td><input type="date" data-lista="${lista}" data-i="${i}" data-f="fim" value="${esc(it.fim || '')}"></td>
         <td><input class="num" data-lista="${lista}" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(it.chSemanal)}"></td>
@@ -586,8 +586,8 @@
       <p class="pequeno">Cadastre aqui as portarias usadas como comprovação no RAD. As mesmas portarias aparecem nos campos do PIT e são criadas automaticamente a partir do PIT importado.</p>
       <table><thead><tr><th>Portaria (texto)</th><th>Atividade</th><th>Início</th><th>Término</th><th>C.H semanal</th><th></th></tr></thead><tbody>`;
     db.portarias.forEach((x, i) => {
-      h += `<tr><td><input data-port="${i}" data-f="texto" value="${esc(x.texto)}" style="width:100%"></td>
-        <td><input data-port="${i}" data-f="atividade" value="${esc(x.atividade || '')}"></td>
+      h += `<tr><td><textarea class="txt-desc" rows="3" data-port="${i}" data-f="texto" placeholder="Texto da portaria">${esc(x.texto)}</textarea></td>
+        <td><textarea class="txt-desc" rows="3" data-port="${i}" data-f="atividade" placeholder="Atividade">${esc(x.atividade || '')}</textarea></td>
         <td><input type="date" data-port="${i}" data-f="inicio" value="${esc(x.inicio || '')}"></td>
         <td><input type="date" data-port="${i}" data-f="fim" value="${esc(x.fim || '')}"></td>
         <td><input class="num" data-port="${i}" data-f="chSemanal" value="${esc(x.chSemanal || '')}"></td>
