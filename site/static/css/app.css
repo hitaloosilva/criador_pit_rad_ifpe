@@ -279,6 +279,3 @@ table.t-apoio th.tw-ch, table.t-apoio td.tw-ch { width: 10%; }
 table.t-apoio th.tw-x, table.t-apoio td.tw-x { width: 6%; }
 
 /* Busca de portarias (fontes públicas): campo + botão na mesma linha */
-.busca-portaria { margin-top: var(--space-3); }
-.busca-linha { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: stretch; }
-.busca-linha input[type="search"] { flex: 1 1 16rem; }
