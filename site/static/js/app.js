@@ -342,7 +342,11 @@
     return lista.map((x) => `<option value="${esc(x[0])}" ${String(x[0]) === String(sel) ? 'selected' : ''}>${esc(x[1])}</option>`).join('');
   }
   function selectCat(cat, sel) {
-    const lista = CAT.filter((c) => c.categoria === cat).map((c) => [c.id, c.nome]);
+    // Atividades (Anexo I) em ordem alfabética por categoria. Componentes curriculares NÃO entram aqui
+    // (mantêm a ordem do PPC).
+    const lista = CAT.filter((c) => c.categoria === cat)
+      .map((c) => [c.id, c.nome])
+      .sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
     return `<select data-cat="${cat}" data-act="setCat"><option value="">— escolha —</option>${opts(lista, sel)}</select>`;
   }
 
