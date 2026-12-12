@@ -379,7 +379,10 @@
         <button data-act="exportJson">Exportar backup (.json)</button>
         <label class="btn nao-imprimir" for="imp-horario-inicio">Importar horário (.xlsx)</label>
         <input id="imp-horario-inicio" class="sr-only" type="file" accept=".xlsx" data-act="importHorario">
+        <label class="btn nao-imprimir" for="imp-portarias">Importar portarias (.pdf/.txt)</label>
+        <input id="imp-portarias" class="sr-only" type="file" accept=".pdf,.txt,application/pdf,text/plain" multiple data-act="importPortarias">
       </div>
+      <p class="pequeno">${(db.portarias || []).length} portaria(s) cadastrada(s). Elas alimentam os campos do PIT e são conferidas no RAD (<button type="button" class="linkbtn" data-act="go" data-view="rad">RAD</button>).</p>
       <p class="pequeno">${(db.horario && db.horario.slots ? db.horario.slots.length : 0)} horários importados. As sugestões por docente continuam em <button type="button" class="linkbtn" data-act="go" data-view="horario">Horário</button> (a partir do PIT aberto).</p>
       <p class="pequeno">Ao importar o PIT do semestre anterior, o RAD do semestre é gerado automaticamente a partir dele.</p>
     </section>`;
@@ -429,7 +432,7 @@
 
     // aulas
     html += `<section class="bloco"><h2>Aulas (componentes curriculares dos PPCs)</h2>
-      <div class="table-wrap"><table><thead><tr><th>Curso / PPC (ano de aprovação)</th><th>Componente</th><th>Período</th><th>CH total (h-relógio)</th><th>CH semanal (h-relógio)</th><th>Preparação</th><th></th></tr></thead><tbody>`;
+      <div class="table-wrap"><table class="t-aulas"><thead><tr><th class="w-ppc">Curso / PPC (ano de aprovação)</th><th class="w-comp">Componente</th><th class="w-per">Período</th><th class="w-ch">CH total (h-relógio)</th><th class="w-ch">CH semanal (h-relógio)</th><th class="w-ch">Preparação</th><th class="w-x"><span class="sr-only">Excluir</span></th></tr></thead><tbody>`;
     p.aulas.forEach((a, i) => { html += aulaRow(a, i); });
     html += `</tbody></table></div>
       <div class="botoes"><button data-act="addAula">+ Aula</button> <button data-act="sugerirHorario">Sugerir do horário</button></div></section>`;
@@ -478,15 +481,15 @@
       compSel = `<input data-lista="aulas" data-i="${i}" data-f="componente" value="${esc(a.componente)}" placeholder="componente">`;
     }
     return `<tr>
-      <td><select data-lista="aulas" data-i="${i}" data-f="ppcId" data-act="setPpc"><option value="">— PPC —</option>${ppcSel}</select>
+      <td class="w-ppc"><select data-lista="aulas" data-i="${i}" data-f="ppcId" data-act="setPpc"><option value="">— PPC —</option>${ppcSel}</select>
           <div class="pequeno">${esc(a.curso || '')}</div></td>
-      <td>${compSel}</td>
-      <td>${a.periodo === '' || a.periodo == null ? 'optativo' : esc(a.periodo) + 'º'}</td>
-      <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chTotal" data-num="1" value="${a.chTotal ? fmt(a.chTotal) : ''}"></td>
-      <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(a.chSemanal)}">
+      <td class="w-comp">${compSel}</td>
+      <td class="w-per">${a.periodo === '' || a.periodo == null ? 'optativo' : esc(a.periodo) + 'º'}</td>
+      <td class="w-ch"><input class="num" data-lista="aulas" data-i="${i}" data-f="chTotal" data-num="1" value="${a.chTotal ? fmt(a.chTotal) : ''}"></td>
+      <td class="w-ch"><input class="num" data-lista="aulas" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(a.chSemanal)}">
           <div class="pequeno">${a.aulasSemana != null ? fmt(a.aulasSemana) + ' aula(s)/sem de ' + (a.minutosHoraAula || '?') + ' min' : 'hora-relógio/sem'}${a.anoPPC ? ' · PPC ' + a.anoPPC : ''}</div>${a.obs ? `<div class="pequeno">${esc(a.obs)}</div>` : ''}</td>
-      <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chPrep" data-num="1" value="${fmt(a.chPrep)}"></td>
-      <td><button class="perigo" data-act="del" data-lista="aulas" data-i="${i}">×</button></td></tr>`;
+      <td class="w-ch"><input class="num" data-lista="aulas" data-i="${i}" data-f="chPrep" data-num="1" value="${fmt(a.chPrep)}"></td>
+      <td class="w-x"><button class="perigo" data-act="del" data-lista="aulas" data-i="${i}">×</button></td></tr>`;
   }
 
   function portariaSelect(lista, i, atual) {
@@ -757,6 +760,7 @@
       if (t.dataset.act === 'importXlsx') return importXlsx(t.files[0]);
       if (t.dataset.act === 'importJson') return importJson(t.files[0]);
       if (t.dataset.act === 'importHorario') return importHorario(t.files[0]);
+      if (t.dataset.act === 'importPortarias') return importPortarias(t.files);
       if (!p && !t.dataset.port) return;
       const val = t.type === 'checkbox' ? t.checked : (t.dataset.num ? num(t.value) : t.value);
 
@@ -812,6 +816,63 @@
         go('rad');
       } catch (err) { alert('Não foi possível ler o arquivo: ' + err.message); }
     });
+  }
+
+  // Lê o texto de um .txt/.pdf de portaria (pdf.js carregado como módulo em vendor/).
+  async function textoDoArquivoPortaria(file) {
+    const ehPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+    if (!ehPdf) return await file.text();
+    const pdfjs = await window.__pitPdfReady;
+    if (!pdfjs) throw new Error('Biblioteca de PDF não carregada. Use .txt ou tente novamente.');
+    try { pdfjs.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.mjs'; } catch (e) { /* noop */ }
+    const buf = await file.arrayBuffer();
+    const doc = await pdfjs.getDocument({ data: buf }).promise;
+    const partes = [];
+    for (let pg = 1; pg <= doc.numPages; pg++) {
+      const conteudo = await (await doc.getPage(pg)).getTextContent();
+      let linha = '';
+      conteudo.items.forEach((it) => {
+        linha += it.str;
+        if (it.hasEOL) { linha += '\n'; }
+        else linha += ' ';
+      });
+      partes.push(linha);
+    }
+    return partes.join('\n');
+  }
+  // Extrai nº/data/atividade de uma portaria a partir do texto.
+  function extrairPortaria(texto, nomeArquivo) {
+    const limpo = String(texto || '').replace(/\s+/g, ' ').trim();
+    if (!limpo) return null;
+    const mNum = limpo.match(/portaria[^.]{0,60}?n[º°o]\.?\s*([0-9]+(?:[./][0-9]+)*)/i)
+      || limpo.match(/portaria\s+([0-9]+(?:[./][0-9]+)*)/i);
+    const mData = limpo.match(/(\d{1,2})\s+de\s+(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+(\d{4})/i);
+    const MESES = { janeiro: 1, fevereiro: 2, marco: 3, abril: 4, maio: 5, junho: 6, julho: 7, agosto: 8, setembro: 9, outubro: 10, novembro: 11, dezembro: 12 };
+    let inicio = '';
+    if (mData) { const mm = MESES[nt(mData[2])] || 1; inicio = `${mData[3]}-${String(mm).padStart(2, '0')}-${String(+mData[1]).padStart(2, '0')}`; }
+    const mAtiv = limpo.match(/(?:designa|institui|nomeia|constitui)[^.]{0,120}/i);
+    const atividade = mAtiv ? mAtiv[0].trim().slice(0, 120) : '';
+    const cab = mNum ? `Portaria nº ${mNum[1]}` : (nomeArquivo || 'Portaria');
+    const textoPort = (cab + (mData ? `, de ${mData[1]} de ${mData[2]} de ${mData[3]}` : '')).trim();
+    return { texto: textoPort, atividade, inicio, fim: '' };
+  }
+  async function importPortarias(files) {
+    const lista = Array.from(files || []);
+    if (!lista.length) return;
+    let novas = 0, jaTinham = 0;
+    for (const f of lista) {
+      try {
+        const txt = await textoDoArquivoPortaria(f);
+        const ex = extrairPortaria(txt, f.name.replace(/\.[^.]+$/, ''));
+        if (!ex) continue;
+        if (db.portarias.some((x) => x.texto === ex.texto)) { jaTinham++; continue; }
+        db.portarias.push({ id: uid(), texto: ex.texto, atividade: ex.atividade, inicio: ex.inicio, fim: ex.fim || '', chSemanal: '' });
+        novas++;
+      } catch (e) { alert('Não foi possível ler ' + f.name + ': ' + e.message); }
+    }
+    save();
+    msgGlobal = novas ? `${novas} portaria(s) importada(s)${jaTinham ? `, ${jaTinham} já cadastrada(s)` : ''}. Confira no RAD.` : 'Nenhuma portaria nova importada.';
+    render();
   }
 
   function importHorario(file) {
@@ -1389,6 +1450,13 @@ ${colunas}
     prefAcao(b.dataset.pref === 'fonte+' ? 'fonte+' : b.dataset.pref === 'fonte-' ? 'fonte-' : b.dataset.pref);
     return true;
   }
+
+  // Expõe o pdf.js (módulo) para o restante do app clássico.
+  window.__pitPdfReady = new Promise((resolve) => {
+    const tenta = () => { const m = document.getElementById('pdfjs-lib'); if (m && m.pdfjs) { resolve(m.pdfjs); return; } setTimeout(tenta, 50); };
+    tenta();
+    setTimeout(() => resolve(null), 8000);
+  });
 
   // ---------- início ----------
   attachEvents();

@@ -228,3 +228,13 @@ tr.linha-adicionada td { background: var(--ifpe-green-tint); color: var(--ink-2)
 .sug-check { width: 1.35rem; height: 1.35rem; accent-color: var(--ifpe-green-dark); }
 html.contraste tr.linha-adicionada td { background: #ffd400; color: #000; }
 html.contraste .badge-ok { background: #000; color: #ffd400; border-color: #000; }
+
+/* Tabela de aulas: componente com o máximo de espaço; período/CH mínimos */
+table.t-aulas { min-width: 44rem; }
+table.t-aulas th.w-ppc, table.t-aulas td.w-ppc { width: 17%; }
+table.t-aulas th.w-comp, table.t-aulas td.w-comp { width: 38%; }
+table.t-aulas th.w-per, table.t-aulas td.w-per { width: 7%; white-space: nowrap; }
+table.t-aulas th.w-ch, table.t-aulas td.w-ch { width: 11%; }
+table.t-aulas th.w-x, table.t-aulas td.w-x { width: 5%; }
+table.t-aulas td.w-comp select, table.t-aulas td.w-comp input { width: 100%; }
+table.t-aulas td.w-per { text-align: center; }

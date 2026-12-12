@@ -98,6 +98,7 @@
 <script src="{{ "vendor/xlsx-js-style.min.js" | relURL }}"></script>
 <script src="{{ "vendor/jspdf.umd.min.js" | relURL }}"></script>
 <script src="{{ "vendor/jspdf.plugin.autotable.min.js" | relURL }}"></script>
+<span id="pdfjs-lib" hidden></span><script type="module">import * as pdfjsMod from "{{ "vendor/pdf.min.mjs" | relURL }}"; const el = document.getElementById("pdfjs-lib"); if (el) { el.pdfjs = pdfjsMod; el.dataset.ready = "1"; }</script>
 <script src="{{ "js/app.js" | relURL }}"></script>
 </body>
 </html>
