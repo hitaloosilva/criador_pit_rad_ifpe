@@ -151,7 +151,7 @@
       const v = num(it.chSemanal);
       if (!c) { if (v > 0) add('alerta', `Atividade fora do Anexo I: "${it.atividade}".`); return; }
       if (c.max != null && v > c.max) add('erro', `"${c.nome}": ${fmt(v)} h/sem acima do máximo ${c.max} h/sem (Anexo I).`);
-      if (c.por_estudante) add('info', `"${c.nome}": limite de ${c.por_estudante} h por estudante; confira o número de estudantes.`);
+      if (c.por_estudante) add('info', `"${c.nome}": limite de ${c.por_estudante} h por estudante (Anexo I).`);
       if (g === 'adm' && !it.portaria) add('alerta', `"${c.nome}" sem portaria/ato de designação (Art. 15 I).`);
       if (it.inicio && it.fim && it.fim < it.inicio) add('erro', `"${c.nome}": término anterior ao início.`);
     }));
@@ -447,13 +447,12 @@
       <div class="botoes"><button data-act="addAula">+ Aula</button> <button data-act="sugerirHorario">Sugerir do horário</button></div></section>`;
 
     // apoio
-    html += `<section class="bloco"><h2>Atividades de apoio ao ensino</h2><div class="table-wrap"><table class="t-ativ"><thead><tr><th class="tw-atv">Atividade (Anexo I)</th><th class="tw-desc">Local / portaria</th><th class="tw-ch">C.H. semanal</th><th class="tw-n">Estudantes</th><th class="tw-x"><span class="sr-only">Excluir</span></th></tr></thead><tbody>`;
+    html += `<section class="bloco"><h2>Atividades de apoio ao ensino</h2><div class="table-wrap"><table class="t-ativ t-apoio"><thead><tr><th class="tw-atv">Atividade (Anexo I)</th><th class="tw-desc">Local / portaria</th><th class="tw-ch">C.H. semanal</th><th class="tw-x"><span class="sr-only">Excluir</span></th></tr></thead><tbody>`;
     p.apoio.forEach((it, i) => {
       const c = CATID[it.atividadeId];
       html += `<tr><td class="tw-atv">${selectCat('apoio', it.atividadeId).replace('data-act="setCat"', `data-act="setCat" data-lista="apoio" data-i="${i}"`)}<div class="pequeno">${c ? esc(c.nome) + (c.max != null ? ` · máx ${c.max} h/sem` : '') + (c.por_estudante ? ` · ${c.por_estudante} h por estudante` : '') : esc(it.atividade || '')}</div></td>
         <td class="tw-desc">${portariaSelect('apoio', i, it.portaria || it.local)}<textarea class="txt-desc" rows="3" data-lista="apoio" data-i="${i}" data-f="local" placeholder="Local, horário ou portaria">${esc(it.local || '')}</textarea></td>
         <td class="tw-ch"><input class="num" data-lista="apoio" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(it.chSemanal)}"></td>
-        <td class="tw-n"><input class="num" data-lista="apoio" data-i="${i}" data-f="nEstudantes" data-num="1" value="${it.nEstudantes || ''}" inputmode="numeric"></td>
         <td class="tw-x"><button class="perigo" data-act="del" data-lista="apoio" data-i="${i}">×</button></td></tr>`;
     });
     html += `</tbody></table></div><div class="botoes"><button data-act="add" data-lista="apoio">+ Apoio ao ensino</button></div></section>`;
@@ -739,7 +738,7 @@
       else if (act === 'go') go(b.dataset.view);
       else if (act === 'print') window.print();
       else if (act === 'exportJson') exportJson();
-      else if (act === 'add' && p) { const l = b.dataset.lista; const novo = l === 'aulas' ? { id: uid(), ppcId: '', curso: '', componente: '', periodo: '', chTotal: 0, chSemanal: 0, chPrep: 0 } : l === 'apoio' ? { id: uid(), atividadeId: '', atividade: '', local: '', portaria: '', chSemanal: 0, nEstudantes: 0 } : { id: uid(), atividadeId: '', atividade: '', portaria: '', inicio: '', fim: '', chSemanal: 0, status: '', relato: '' }; if (l === 'pesquisa' || l === 'extensao') novo.atividade = ''; p[l].push(novo); save(); render(); }
+      else if (act === 'add' && p) { const l = b.dataset.lista; const novo = l === 'aulas' ? { id: uid(), ppcId: '', curso: '', componente: '', periodo: '', chTotal: 0, chSemanal: 0, chPrep: 0 } : l === 'apoio' ? { id: uid(), atividadeId: '', atividade: '', local: '', portaria: '', chSemanal: 0 } : { id: uid(), atividadeId: '', atividade: '', portaria: '', inicio: '', fim: '', chSemanal: 0, status: '', relato: '' }; if (l === 'pesquisa' || l === 'extensao') novo.atividade = ''; p[l].push(novo); save(); render(); }
       else if (act === 'addAula' && p) { p.aulas.push({ id: uid(), ppcId: '', curso: '', componente: '', periodo: '', chTotal: 0, chSemanal: 0, chPrep: 0 }); save(); render(); }
       else if (act === 'del' && p) { p[b.dataset.lista].splice(+b.dataset.i, 1); save(); render(); }
       else if (act === 'addNP' && p) { p.naoPrevistas.push({ descricao: '', chSemanal: 0, comprovacao: '' }); save(); render(); }
@@ -1421,7 +1420,7 @@ ${colunas}
   const ROTULOS_CAMPO = {
     chSemanal: 'C.H. semanal em horas-relógio', chTotal: 'C.H. total do componente', chPrep: 'C.H. de preparação de aulas',
     inicio: 'Data de início', fim: 'Data de término', portaria: 'Portaria', atividade: 'Atividade', local: 'Local ou horário',
-    descricao: 'Descrição', tipoParticipacao: 'Tipo de participação', nEstudantes: 'Número de estudantes',
+    descricao: 'Descrição', tipoParticipacao: 'Tipo de participação',
     comprovacao: 'Comprovação', relato: 'Relato e comprovação', status: 'Status do RAD', componente: 'Componente curricular',
     ppcId: 'Curso (PPC)', texto: 'Texto da portaria', semestre: 'Semestre', professor: 'Nome do(a) professor(a)',
     identificadorHorario: 'Nome no horário', campus: 'Campus', coordenacao: 'Coordenação', regime: 'Regime de trabalho',
