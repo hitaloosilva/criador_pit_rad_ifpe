@@ -387,14 +387,16 @@
 
   function vInicio() {
     const lista = Object.values(db.pits).sort((a, b) => (b.semestre || '').localeCompare(a.semestre || ''));
-    let html = `<section class="bloco"><h2>Como usar</h2>
+    let html = `<section class="bloco"><h2 class="como-usar-cab"><button type="button" class="como-usar-btn" data-act="comoUsarToggle" aria-expanded="${comoUsarAberto ? 'true' : 'false'}" aria-controls="como-usar-corpo"><span class="como-usar-seta" aria-hidden="true">${comoUsarAberto ? '▾' : '▸'}</span> Como usar</button></h2>
+      <div id="como-usar-corpo" ${comoUsarAberto ? '' : 'hidden'}>
       <ol class="pequeno">
         <li><b>Importar</b> o PIT do semestre anterior (.xlsx). O RAD desse semestre é gerado automaticamente.</li>
         <li><b>Editar</b> o PIT: aulas (componentes do PPC), apoio ao ensino, pesquisa, extensão e administrativo-pedagógico (Anexo I). Use <i>PIT</i> no menu.</li>
         <li><b>Validar</b> o grupo docente e os limites da Res. 8/2020 em <i>Validação</i>.</li>
         <li><b>Preencher o RAD</b> em <i>RAD</i>: relato, comprovação e status de cada atividade.</li>
         <li><b>Gerar o PIT do próximo semestre</b> com <i>Novo PIT a partir deste</i>, ou exportar .xlsx / backup .json.</li>
-      </ol></section>
+      </ol>
+      </div></section>
       <section class="bloco"><h2>PITs e RADs salvos (${lista.length})</h2>`;
     if (!lista.length) html += '<p>Nenhum PIT salvo. Importe um PIT .xlsx ou crie um em branco (em Ações, abaixo).</p>';
     html += '<div class="cards">' + lista.map((p) => {
@@ -807,7 +809,12 @@
       if (!b) return;
       const act = b.dataset.act;
       const p = pit();
-      if (act === 'novoPit') { const q = novoPit(null); db.pits[q.id] = q; cur = q.id; save(); go('editor'); }
+      if (act === 'comoUsarToggle') {
+        comoUsarAberto = !comoUsarAberto;
+        try { localStorage.setItem(COLAPSO_KEY, comoUsarAberto ? '1' : '0'); } catch (e) { /* ignora */ }
+        render();
+      }
+      else if (act === 'novoPit') { const q = novoPit(null); db.pits[q.id] = q; cur = q.id; save(); go('editor'); }
       else if (act === 'abrir') { cur = b.dataset.id; save(); go('editor'); }
       else if (act === 'radAbrir') { cur = b.dataset.id; save(); go('rad'); }
       else if (act === 'copiar') {
@@ -1718,6 +1725,9 @@ ${colunas}
   function exportPdf(p) { exportPdfUm(p, 'pit'); }
 
   // ---------- acessibilidade: tamanho do texto, alto contraste, rótulos e avisos ----------
+  const COLAPSO_KEY = 'pitrad.comousar';
+  let comoUsarAberto = true;
+  try { if (localStorage.getItem(COLAPSO_KEY) === '0') comoUsarAberto = false; } catch (e) { /* ignora */ }
   const PREF_KEY = 'pitrad.prefs';
   let prefs = { fonte: 1, contraste: false };
   try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREF_KEY) || '{}')); } catch (e) { /* ignora */ }

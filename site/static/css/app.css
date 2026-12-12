@@ -288,3 +288,10 @@ fieldset.acao-grupo--perigo { border-color: #e5b4b0; }
 fieldset.acao-grupo--perigo legend { color: var(--red); }
 .limpar-painel { margin-top: var(--space-3); border-top: 1px dashed var(--line-strong); padding-top: var(--space-3); }
 html.contraste fieldset.acao-grupo { border: 2px solid #000; }
+
+/* Como usar colapsável */
+.como-usar-cab { margin-bottom: 0; }
+.como-usar-btn { display: flex; align-items: center; gap: .5rem; width: 100%; min-height: 44px; padding: .2rem 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.como-usar-btn:hover { color: var(--ifpe-green-dark); }
+.como-usar-seta { font-size: .85rem; color: var(--ifpe-green-dark); }
+#como-usar-corpo[hidden] { display: none; }
