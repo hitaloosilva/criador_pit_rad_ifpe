@@ -18,7 +18,7 @@ const URL = process.env.PIT_URL || 'http://127.0.0.1:1313/';
   await page.reload({ waitUntil: 'load' });
 
   // importa o PIT
-  const input = await page.waitForSelector('input[data-act="importXlsx"]');
+  const input = await page.waitForSelector('input[data-act="importPit"]');
   await input.uploadFile(PIT);
   await new Promise((r) => setTimeout(r, 1500));
 

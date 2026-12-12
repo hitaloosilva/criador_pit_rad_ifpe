@@ -398,10 +398,8 @@
       <section class="bloco"><h2>Ações</h2>
       <div class="botoes acoes-inicio">
         <button class="primario" data-act="novoPit">+ PIT em branco</button>
-        <label class="btn nao-imprimir" for="imp-pit">Importar PIT (.xlsx)</label>
-        <input id="imp-pit" class="sr-only" type="file" accept=".xlsx" data-act="importXlsx">
-        <label class="btn nao-imprimir" for="imp-pit-odt">Importar PIT (.odt)</label>
-        <input id="imp-pit-odt" class="sr-only" type="file" accept=".odt,application/vnd.oasis.opendocument.text" data-act="importOdt">
+        <label class="btn nao-imprimir" for="imp-pit">Importar PIT (.xlsx/.odt/.docx/.md)</label>
+        <input id="imp-pit" class="sr-only" type="file" accept=".xlsx,.odt,.docx,.md,.markdown,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.oasis.opendocument.text,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/markdown,text/plain" data-act="importPit">
         <label class="btn nao-imprimir" for="imp-json">Importar backup (.json)</label>
         <input id="imp-json" class="sr-only" type="file" accept=".json" data-act="importJson">
         <button data-act="exportJson">Exportar backup (.json)</button>
@@ -828,8 +826,7 @@
     app.addEventListener('change', (e) => {
       const t = e.target;
       const p = pit();
-      if (t.dataset.act === 'importXlsx') return importXlsx(t.files[0]);
-      if (t.dataset.act === 'importOdt') return importOdt(t.files[0]);
+      if (t.dataset.act === 'importPit') return importPit(t.files[0]);
       if (t.dataset.act === 'importJson') return importJson(t.files[0]);
       if (t.dataset.act === 'importHorario') return importHorario(t.files[0]);
       if (t.dataset.act === 'importPortarias') return importPortarias(t.files);
@@ -1027,6 +1024,95 @@
         go('rad');
       } catch (err) { alert('Não foi possível ler o ODT: ' + err.message); }
     });
+  }
+
+  // ---------- importação de PIT em DOCX / MD ----------
+  // DOCX: word/document.xml com tabelas w:tbl (uma célula física por entrada, como no ODT).
+  function linhasDoDocx(xmlStr) {
+    const doc = new DOMParser().parseFromString(xmlStr, 'text/xml');
+    const NS_W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+    const tabelas = Array.from(doc.getElementsByTagNameNS(NS_W, 'tbl'));
+    let tabela = null;
+    tabelas.forEach((t) => { const txt = t.textContent || ''; if (!tabela && (/PLANO INDIVIDUAL/i.test(txt) || /COMPONENTES CURRICULARES/i.test(txt))) tabela = t; });
+    if (!tabela && tabelas.length) tabela = tabelas[0];
+    if (!tabela) throw new Error('Nenhuma tabela encontrada no DOCX.');
+    const linhas = [];
+    Array.from(tabela.children).filter((n) => n.localName === 'tr').forEach((tr) => {
+      const cells = [];
+      Array.from(tr.children).filter((n) => n.localName === 'tc').forEach((tc) => {
+        const ps = [];
+        Array.from(tc.childNodes).forEach((no) => {
+          if (no.localName === 'p') { const t = String(no.textContent || '').replace(/\s+/g, ' ').trim(); if (t) ps.push(t); }
+          else if (no.localName === 'tbl') { /* tabela aninhada: ignora o conteúdo interno */ }
+        });
+        cells.push(ps.join(' '));
+      });
+      linhas.push(cells);
+    });
+    return linhas;
+  }
+  // MD: tabelas Markdown (| a | b |) ou texto com seções "## AULAS" etc.
+  function linhasDoMd(texto) {
+    const linhas = [];
+    let secao = '';
+    String(texto || '').split(/\r?\n/).forEach((raw) => {
+      const linha = raw.trim();
+      if (!linha) return;
+      if (/^#{1,6}\s+/.test(linha)) { secao = nt(linha.replace(/^#+\s+/, '')); linhas.push([linha.replace(/^#+\s+/, '')]); return; }
+      if (/^\|.*\|\s*$/.test(linha)) {
+        if (/^\|[\s:|-]+\|$/.test(linha)) return; // separador da tabela
+        const celulas = linha.replace(/^\|/, '').replace(/\|\s*$/, '').split('|').map((c) => c.replace(/\s+/g, ' ').trim());
+        if (/^[-: ]+$/.test(celulas.join(''))) return;
+        linhas.push(celulas);
+        return;
+      }
+      // Linhas de texto "Chave: valor" do cabeçalho de documentos simples em MD
+      const mk = linha.match(/^([^:|]{2,40})\s*:\s*(.+)$/);
+      if (mk && linhas.length < 12) linhas.push([mk[1].trim(), mk[2].trim()]);
+    });
+    return linhas;
+  }
+  // Importador unificado: detecta o formato e reaproveita parsePitRows.
+  async function importPit(file) {
+    if (!file) return;
+    const nome = String(file.name || '');
+    const ehMd = /\.(md|markdown|txt)$/i.test(nome) || /text\/(markdown|plain)/.test(file.type || '');
+    if (ehMd) {
+      try {
+        const texto = await file.text();
+        const linhas = linhasDoMd(texto).map((r) => r.map((c) => serialDeData(c)));
+        const p = parsePitRows(linhas, nome);
+        p.origem = 'md';
+        db.pits[p.id] = p; cur = p.id; p.rad = {};
+        save();
+        msgGlobal = `PIT ${p.semestre || ''} importado do Markdown (${p.aulas.length} aulas, ${p.apoio.length + p.pesquisa.length + p.extensao.length + p.adm.length} atividades). RAD gerado a partir dele.`;
+        go('rad');
+      } catch (err) { alert('Não foi possível ler o Markdown: ' + err.message); }
+      return;
+    }
+    const ehDocx = /\.docx$/i.test(nome);
+    if (ehDocx) {
+      lerArquivo(file, async (bytes) => {
+        try {
+          if (typeof JSZip === 'undefined') throw new Error('Biblioteca de leitura (JSZip) não carregada.');
+          const zip = await JSZip.loadAsync(bytes);
+          const arq = zip.file('word/document.xml');
+          if (!arq) throw new Error('word/document.xml não encontrado (arquivo .docx inválido?).');
+          const xml = await arq.async('string');
+          const linhas = linhasDoDocx(xml).map((r) => r.map((c) => serialDeData(c)));
+          const p = parsePitRows(linhas, nome);
+          p.origem = 'docx';
+          db.pits[p.id] = p; cur = p.id; p.rad = {};
+          save();
+          msgGlobal = `PIT ${p.semestre || ''} importado do Word (${p.aulas.length} aulas, ${p.apoio.length + p.pesquisa.length + p.extensao.length + p.adm.length} atividades). RAD gerado a partir dele.`;
+          go('rad');
+        } catch (err) { alert('Não foi possível ler o Word: ' + err.message); }
+      });
+      return;
+    }
+    // XLSX ou ODT (pela extensão; .odt já tinha importador próprio)
+    if (/\.odt$/i.test(nome)) return importOdt(file);
+    return importXlsx(file);
   }
 
   function importHorario(file) {
