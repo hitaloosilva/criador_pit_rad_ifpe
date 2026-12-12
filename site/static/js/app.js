@@ -165,20 +165,38 @@
     p.origem = 'xlsx';
     const m = String(fileName || '').match(/(\d{4})\.([12])/);
     if (m) p.semestre = m[1] + '.' + m[2];
+    if (!p.semestre) { const ms = (rows.slice(0, 6).map((r) => (r || []).join(' ')).join(' ').match(/(\d{4})\.([12])/) || []); if (ms[1]) p.semestre = ms[1] + '.' + ms[2]; }
     const tx = (c) => String(c == null ? '' : c).trim();
     const findRow = (fn, from) => { for (let i = from || 0; i < rows.length; i++) if (fn(rows[i] || [], i)) return i; return -1; };
     const celulaComTexto = (row, re) => row.findIndex((c) => re.test(nt(c)));
-    // cabeçalho
-    let i = findRow((r) => celulaComTexto(r, /^campus:?$/) >= 0);
-    if (i >= 0) { const c = celulaComTexto(rows[i], /^campus:?$/); p.campus = tx(rows[i][c + 1]) || p.campus; }
-    i = findRow((r) => celulaComTexto(r, /^coordenacao:?$/) >= 0 || celulaComTexto(r, /^coordenação:?$/) >= 0);
-    if (i >= 0) { const c = Math.max(celulaComTexto(rows[i], /^coordena/), 0); p.coordenacao = tx(rows[i][c + 1]) || p.coordenacao; }
-    i = findRow((r) => celulaComTexto(r, /^professor/) >= 0);
-    if (i >= 0) { const c = celulaComTexto(rows[i], /^professor/); p.professor = tx((rows[i + 1] || [])[c]); }
+    // cabeçalho: aceita (a) rótulo numa célula e valor na seguinte (planilha antiga) e
+    // (b) "RÓTULO: valor" na MESMA célula (caixa do Anexo II / ODT exportado).
+    const valorDoCab = (reRotulo) => {
+      const re = new RegExp('^' + reRotulo + '\\s*:?\\s*(.*)$', 'i');
+      for (let r = 0; r < rows.length; r++) {
+        const row = rows[r] || [];
+        for (let c = 0; c < row.length; c++) {
+          const m = tx(row[c]).match(re);
+          if (m) {
+            if (m[1].trim()) return m[1].trim();
+            const prox = tx(row[c + 1] || '');
+            if (prox) return prox;
+          }
+        }
+      }
+      return '';
+    };
+    const vCampus = valorDoCab('campus'); if (vCampus) p.campus = vCampus;
+    const vCoord = valorDoCab('coordena[çc][ãa]o'); if (vCoord) p.coordenacao = vCoord;
+    const vProf = valorDoCab('professor ?\\(a\\)'); if (vProf) p.professor = vProf;
     // Na grade, o docente aparece como ÚLTIMA palavra da célula (ex.: "SISTEMAS DIGITAIS HÍTALO")
     // e nem sempre é o sobrenome — pode ser o primeiro nome ou nome consagrado (ex.: SAMARONE).
     // Por isso NÃO derivamos daqui: a busca usa o nome completo do PIT; o campo fica editável.
-    i = findRow((r) => celulaComTexto(r, /^grupo$/) >= 0);
+    // Grupo: célula isolada com o roman numeral (caixa) ou rótulo seguido do valor (planilha).
+    const txtCab = rows.slice(0, 12).map((r) => r.map(tx).join(' ')).join(' ');
+    const mg = txtCab.match(/\b(IV|III|II|V|VI|I)\b\s+(?:REGIME|\()/i) || txtCab.match(/GRUPO\s+([IV]{1,3}|V|VI)?/i);
+    if (mg && mg[1] && /^([IV]+)$/i.test(mg[1])) { const g = mg[1].toUpperCase(); if (GRUPOS.some((x) => x.id === g)) p.grupo = g; }
+    let i = findRow((r) => celulaComTexto(r, /^grupo$/) >= 0);
     if (i >= 0) { const c = celulaComTexto(rows[i], /^grupo$/); const g = tx((rows[i + 1] || [])[c]).toUpperCase(); if (GRUPOS.some((x) => x.id === g)) p.grupo = g; }
     const txtReg = rows.slice(0, 12).map((r) => r.map(tx).join(' ')).join(' ');
     const mr = txtReg.match(/\(\s*[xX]\s*\)\s*(20h|40h|DE)/);
@@ -231,12 +249,16 @@
     linhas(idxExt).forEach((r) => {
       const d = tx(r[0]); const v = num(r[6]);
       if (!d || v <= 0) return;
-      p.extensao.push({ id: uid(), atividadeId: matchCat(d, 'extensao'), atividade: d, tipoParticipacao: tx(r[3]), inicio: serialToISO(r[4]), fim: serialToISO(r[5]), chSemanal: v, status: '', relato: '' });
+      const iniE = serialToISO(r[4]) || (/^\d{4}-\d{2}-\d{2}$/.test(tx(r[4])) ? tx(r[4]) : '');
+      const fimE = serialToISO(r[5]) || (/^\d{4}-\d{2}-\d{2}$/.test(tx(r[5])) ? tx(r[5]) : '');
+      p.extensao.push({ id: uid(), atividadeId: matchCat(d, 'extensao'), atividade: d, tipoParticipacao: tx(r[3]), inicio: iniE, fim: fimE, chSemanal: v, status: '', relato: '' });
     });
     linhas(idxAdm).forEach((r) => {
       const at = tx(r[0]); const v = num(r[6]);
       if (!at || v <= 0) return;
-      p.adm.push({ id: uid(), atividadeId: matchCat(at, 'adm'), atividade: at, portaria: tx(r[3]), inicio: serialToISO(r[4]), fim: serialToISO(r[5]), chSemanal: v, status: '', relato: '' });
+      const iniIso = serialToISO(r[4]) || (/^\d{4}-\d{2}-\d{2}$/.test(tx(r[4])) ? tx(r[4]) : '');
+      const fimIso = serialToISO(r[5]) || (/^\d{4}-\d{2}-\d{2}$/.test(tx(r[5])) ? tx(r[5]) : '');
+      p.adm.push({ id: uid(), atividadeId: matchCat(at, 'adm'), atividade: at, portaria: tx(r[3]), inicio: iniIso, fim: fimIso, chSemanal: v, status: '', relato: '' });
       registrarPortaria(tx(r[3]), at);
     });
     p.grupo = p.grupo || grupoSugerido(p);
@@ -378,6 +400,8 @@
         <button class="primario" data-act="novoPit">+ PIT em branco</button>
         <label class="btn nao-imprimir" for="imp-pit">Importar PIT (.xlsx)</label>
         <input id="imp-pit" class="sr-only" type="file" accept=".xlsx" data-act="importXlsx">
+        <label class="btn nao-imprimir" for="imp-pit-odt">Importar PIT (.odt)</label>
+        <input id="imp-pit-odt" class="sr-only" type="file" accept=".odt,application/vnd.oasis.opendocument.text" data-act="importOdt">
         <label class="btn nao-imprimir" for="imp-json">Importar backup (.json)</label>
         <input id="imp-json" class="sr-only" type="file" accept=".json" data-act="importJson">
         <button data-act="exportJson">Exportar backup (.json)</button>
@@ -805,6 +829,7 @@
       const t = e.target;
       const p = pit();
       if (t.dataset.act === 'importXlsx') return importXlsx(t.files[0]);
+      if (t.dataset.act === 'importOdt') return importOdt(t.files[0]);
       if (t.dataset.act === 'importJson') return importJson(t.files[0]);
       if (t.dataset.act === 'importHorario') return importHorario(t.files[0]);
       if (t.dataset.act === 'importPortarias') return importPortarias(t.files);
@@ -921,6 +946,87 @@
     save();
     msgGlobal = novas ? `${novas} portaria(s) importada(s)${jaTinham ? `, ${jaTinham} já cadastrada(s)` : ''}. Confira no RAD.` : 'Nenhuma portaria nova importada.';
     render();
+  }
+
+  // ---------- importação de PIT em ODT ----------
+  // Lê content.xml (via JSZip), monta as linhas NO MESMO formato aceito por parsePitRows
+  // e reaproveita toda a lógica de seções/casamento de PPC. Aceita também ODTs do
+  // LibreOffice/Word com tabelas semelhantes (cabeçalho + seções por nome).
+  function odtTextoCelula(cell) {
+    const ps = [];
+    Array.from(cell.childNodes).forEach((no) => {
+      if (no.localName === 'p' || no.localName === 'h') {
+        const t = String(no.textContent || '').replace(/\s+/g, ' ').trim();
+        if (t) ps.push(t);
+      }
+    });
+    if (ps.length) return ps.join(' ');
+    return String(cell.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function linhasDoOdt(xmlStr) {
+    const doc = new DOMParser().parseFromString(xmlStr, 'text/xml');
+    const NS_T = 'urn:oasis:names:tc:opendocument:xmlns:table:1.0';
+    const NS_O = 'urn:oasis:names:tc:opendocument:xmlns:office:1.0';
+    const tabelas = Array.from(doc.getElementsByTagNameNS(NS_T, 'table'));
+    // Escolhe a tabela do PIT (a que contém "PLANO INDIVIDUAL" ou "COMPONENTES CURRICULARES");
+    // arquivos do nosso exportador têm uma tabela só.
+    let tabela = null;
+    tabelas.forEach((t) => {
+      const txt = t.textContent || '';
+      if (!tabela && (/PLANO INDIVIDUAL/i.test(txt) || /COMPONENTES CURRICULARES/i.test(txt))) tabela = t;
+    });
+    if (!tabela && tabelas.length) tabela = tabelas[0];
+    if (!tabela) throw new Error('Nenhuma tabela encontrada no ODT.');
+    const linhas = [];
+    Array.from(tabela.children).filter((n) => n.localName === 'table-row').forEach((tr) => {
+      const cells = [];
+      Array.from(tr.children).filter((n) => n.localName === 'table-cell' || n.localName === 'covered-table-cell').forEach((cell) => {
+        const span = parseInt(cell.getAttribute('table:number-columns-spanned') || '1', 10) || 1;
+        let val = (cell.localName === 'covered-table-cell') ? '' : odtTextoCelula(cell);
+        // Números do nosso exportador: o texto visível vem formatado ("60"), mas o valor
+        // canônico está em office:value — prefira-o (e datas já vêm como texto dd/mm/aaaa).
+        const vt = cell.getAttributeNS(NS_O, 'value-type');
+        let ov = cell.getAttributeNS(NS_O, 'value');
+        if (ov == null) { const m2 = String(cell.outerHTML || '').match(/office:value="([^"]+)"/); if (m2) ov = m2[1]; }
+        if (vt === 'float' && ov != null) val = ov;
+        // Texto formatado em pt-BR ("2,49", "1.234") pode virar número também:
+        if (vt === 'float' && val === '') val = ov;
+        // Se o texto visível já é numérico puro, preserva só dígitos (remove pontos de milhar).
+        if (/^-?[0-9][0-9.,]*$/.test(String(val).trim()) && vt === 'float') val = String(val).trim().replace(/\.(?=[0-9]{3}(\D|$))/g, '').replace(',', '.');
+        cells.push(val);
+      });
+      linhas.push(cells);
+    });
+    return linhas;
+  }
+  // Datas do ODT (dd/mm/aaaa ou aaaa-mm-dd) -> serial de planilha, p/ reusar parsePitRows.
+  function serialDeData(v) {
+    const t = String(v || '').trim();
+    let m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    let iso = m ? `${m[3]}-${String(+m[2]).padStart(2, '0')}-${String(+m[1]).padStart(2, '0')}` : t;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return v;
+    const dt = new Date(iso + 'T00:00:00Z');
+    if (isNaN(dt)) return v;
+    return String(Math.round((dt - Date.UTC(1899, 11, 30)) / 86400000));
+  }
+  function importOdt(file) {
+    if (!file) return;
+    lerArquivo(file, async (bytes) => {
+      try {
+        if (typeof JSZip === 'undefined') throw new Error('Biblioteca de leitura (JSZip) não carregada.');
+        const zip = await JSZip.loadAsync(bytes);
+        const arq = zip.file('content.xml');
+        if (!arq) throw new Error('content.xml não encontrado (arquivo .odt inválido?).');
+        const xml = await arq.async('string');
+        const linhas = linhasDoOdt(xml).map((r) => r.map((c) => serialDeData(c)));
+        const p = parsePitRows(linhas, file.name);
+        p.origem = 'odt';
+        db.pits[p.id] = p; cur = p.id; p.rad = {};
+        save();
+        msgGlobal = `PIT ${p.semestre || ''} importado do ODT (${p.aulas.length} aulas, ${p.apoio.length + p.pesquisa.length + p.extensao.length + p.adm.length} atividades). RAD gerado a partir dele.`;
+        go('rad');
+      } catch (err) { alert('Não foi possível ler o ODT: ' + err.message); }
+    });
   }
 
   function importHorario(file) {
