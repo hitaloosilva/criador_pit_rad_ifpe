@@ -387,7 +387,7 @@
 
   function vInicio() {
     const lista = Object.values(db.pits).sort((a, b) => (b.semestre || '').localeCompare(a.semestre || ''));
-    let html = `<section class="bloco como-usar${comoUsarAberto ? '' : ' colapsado'}"><h2 class="como-usar-cab"><button type="button" class="como-usar-btn" data-act="comoUsarToggle" aria-expanded="${comoUsarAberto ? 'true' : 'false'}" aria-controls="como-usar-corpo"><span class="como-usar-seta" aria-hidden="true">${comoUsarAberto ? '▾' : '▸'}</span> Como usar</button></h2>
+    let html = `<section class="bloco como-usar${comoUsarAberto ? '' : ' colapsado'}"><h2 class="como-usar-cab"><button type="button" class="como-usar-btn" data-act="comoUsarToggle" aria-expanded="${comoUsarAberto ? 'true' : 'false'}" aria-controls="como-usar-corpo">Como usar <span class="como-usar-seta" aria-hidden="true">${comoUsarAberto ? '▾' : '▸'}</span></button></h2>
       <div id="como-usar-corpo" ${comoUsarAberto ? '' : 'hidden'}>
       <ol class="pequeno">
         <li><b>Importar</b> o PIT do semestre anterior (.xlsx). O RAD desse semestre é gerado automaticamente.</li>
