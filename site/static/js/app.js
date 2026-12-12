@@ -407,7 +407,9 @@
         <input id="imp-horario-inicio" class="sr-only" type="file" accept=".xlsx" data-act="importHorario">
         <label class="btn nao-imprimir" for="imp-portarias">Importar portarias (.pdf/.txt)</label>
         <input id="imp-portarias" class="sr-only" type="file" accept=".pdf,.txt,application/pdf,text/plain" multiple data-act="importPortarias">
+        <button class="perigo" data-act="limparTudo">Limpar tudo</button>
       </div>
+      <p class="pequeno">“Limpar tudo” apaga PITs, RADs, anexos, portarias, o horário importado e suas preferências de leitura deste navegador. Faça backup (.json) antes, se precisar.</p>
       <p class="pequeno">${(db.portarias || []).length} portaria(s) cadastrada(s). Elas alimentam os campos do PIT e são conferidas no RAD (<button type="button" class="linkbtn" data-act="go" data-view="rad">RAD</button>).</p>
       <p class="pequeno">Buscar portarias online (fontes públicas oficiais): <a href="https://portal.ifpe.edu.br/servidor/boletins-de-servico/" target="_blank" rel="noopener">Boletins de Serviço do IFPE</a> · <a href="https://portal.ifpe.edu.br/belo-jardim/o-campus/documentos/" target="_blank" rel="noopener">Documentos do campus</a> · <a href="https://www.in.gov.br/servicos/diario-oficial-da-uniao" target="_blank" rel="noopener">Diário Oficial da União (IN)</a> · <a href="https://boletim.sigepe.gov.br/" target="_blank" rel="noopener">SIGEPE Publicação</a>. Baixe o PDF e importe acima.</p>
 
@@ -798,6 +800,17 @@
       else if (act === 'go') go(b.dataset.view);
       else if (act === 'print') window.print();
       else if (act === 'exportJson') exportJson();
+      else if (act === 'limparTudo') {
+        if (!confirm('Apagar TODOS os dados deste navegador?\n\nSerão removidos: PITs e RADs salvos, anexos, portarias cadastradas, o horário importado e suas preferências (tamanho do texto/contraste).\n\nEsta ação NÃO pode ser desfeita. Faça backup (.json) antes, se precisar.')) return;
+        if (!confirm('Tem certeza? Todos os PITs, portarias e o horário serão apagados agora.')) return;
+        try { localStorage.removeItem(KEY); } catch (e) { /* ignora */ }
+        try { localStorage.removeItem(PREF_KEY); } catch (e) { /* ignora */ }
+        db = { pits: {}, portarias: [], horario: null, atual: null };
+        cur = null; sugestoes = [];
+        prefs = { fonte: 1, contraste: false };
+        msgGlobal = 'Tudo apagado deste navegador. Importe um PIT para recomeçar.';
+        save(); aplicarPrefs(); go('inicio');
+      }
       else if (act === 'add' && p) { const l = b.dataset.lista; const novo = l === 'aulas' ? { id: uid(), ppcId: '', curso: '', componente: '', periodo: '', chTotal: 0, chSemanal: 0, chPrep: 0 } : l === 'apoio' ? { id: uid(), atividadeId: '', atividade: '', local: '', portaria: '', chSemanal: 0 } : { id: uid(), atividadeId: '', atividade: '', portaria: '', inicio: '', fim: '', chSemanal: 0, status: '', relato: '' }; if (l === 'pesquisa' || l === 'extensao') novo.atividade = ''; p[l].push(novo); save(); render(); }
       else if (act === 'addAula' && p) { p.aulas.push({ id: uid(), ppcId: '', curso: '', componente: '', periodo: '', chTotal: 0, chSemanal: 0, chPrep: 0 }); save(); render(); }
       else if (act === 'del' && p) { p[b.dataset.lista].splice(+b.dataset.i, 1); save(); render(); }
