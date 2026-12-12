@@ -290,15 +290,12 @@ fieldset.acao-grupo--perigo legend { color: var(--red); }
 html.contraste fieldset.acao-grupo { border: 2px solid #000; }
 
 /* Como usar colapsável */
-.como-usar-linha { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .como-usar-cab { margin: 0; text-align: left; }
 .como-usar-btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .2rem 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .como-usar-btn:hover { color: var(--ifpe-green-dark); }
 .como-usar-seta { font-size: .85rem; color: var(--ifpe-green-dark); }
-.breadcrumb ol { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
-.breadcrumb li + li::before { content: "›"; margin-right: .35rem; color: var(--line-strong); }
-.breadcrumb [aria-current="page"] { color: var(--ifpe-green-dark); font-weight: 700; }
 #como-usar-corpo[hidden] { display: none; }
 /* Colapsado: a div encolhe para a altura de UMA linha (título + trilha), sem o espaço do corpo */
-section.bloco.como-usar.colapsado { padding-block: .55rem; margin-bottom: .9rem; }
-section.bloco.como-usar.colapsado .como-usar-linha { min-height: 44px; }
+section.bloco.como-usar.colapsado { padding-block: .15rem; margin-bottom: .6rem; }
+section.bloco.como-usar.colapsado .como-usar-cab { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+section.bloco.como-usar.colapsado .como-usar-btn { min-height: 44px; padding-block: 0; }
