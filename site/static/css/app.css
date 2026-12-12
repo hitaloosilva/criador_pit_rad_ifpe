@@ -221,3 +221,10 @@ td .pequeno { overflow-wrap: anywhere; }
 
 .linkbtn { display:inline; min-height:0; padding:0; border:0; background:none; color:var(--ifpe-green-dark); font:inherit; font-weight:600; text-decoration:underline; cursor:pointer; }
 .linkbtn:hover { color:var(--ifpe-green-darker); }
+
+/* Sugestões do horário: já adicionada + seleção múltipla */
+tr.linha-adicionada td { background: var(--ifpe-green-tint); color: var(--ink-2); }
+.badge-ok { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .55rem; border-radius: 999px; border: 1px solid var(--ifpe-green-dark); background: var(--ifpe-green-soft); color: var(--ifpe-green-darker); font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.sug-check { width: 1.35rem; height: 1.35rem; accent-color: var(--ifpe-green-dark); }
+html.contraste tr.linha-adicionada td { background: #ffd400; color: #000; }
+html.contraste .badge-ok { background: #000; color: #ffd400; border-color: #000; }

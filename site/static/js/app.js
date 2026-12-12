@@ -432,7 +432,7 @@
       <div class="table-wrap"><table><thead><tr><th>Curso / PPC (ano de aprovação)</th><th>Componente</th><th>Período</th><th>CH total (h-relógio)</th><th>CH semanal (h-relógio)</th><th>Preparação</th><th></th></tr></thead><tbody>`;
     p.aulas.forEach((a, i) => { html += aulaRow(a, i); });
     html += `</tbody></table></div>
-      <div class="botoes"><button data-act="addAula">+ Aula</button></div></section>`;
+      <div class="botoes"><button data-act="addAula">+ Aula</button> <button data-act="sugerirHorario">Sugerir do horário</button></div></section>`;
 
     // apoio
     html += `<section class="bloco"><h2>Atividades de apoio ao ensino</h2><div class="table-wrap"><table><thead><tr><th>Atividade (Anexo I)</th><th>Local / portaria</th><th>C.H. semanal</th><th>Estudantes</th><th></th></tr></thead><tbody>`;
@@ -455,8 +455,7 @@
       <textarea data-k="observacoes">${esc(p.observacoes)}</textarea></section>`;
     html += `<section class="bloco"><h2>Validação rápida</h2>${msgs(validar(p).filter((m) => m.nivel !== 'ok').slice(0, 12))}
       <button data-act="go" data-view="validacao">Ver validação completa</button>
-      <button data-act="go" data-view="rad">Ver RAD</button>
-      <button data-act="sugerirHorario">Sugestões do horário</button></section>`;
+      <button data-act="go" data-view="rad">Ver RAD</button></section>`;
     return html;
   }
 
@@ -657,18 +656,45 @@
       cur.n++; cur.dias.add(sl.dia);
     });
     const lista = Object.values(agreg).sort((x, y) => x.disciplina.localeCompare(y.disciplina, 'pt-BR'));
+    // Marca o que já está no PIT (mesmo PPC + componente, ou mesma turma+disciplina sem PPC).
+    // Já adicionada: mesma disciplina já lançada no PIT (qualquer turma/PPC).
+    // Na sugestão, a "turma" da grade pode virar curso do PPC ao adicionar — por isso
+    // comparamos por componente (e, quando houver PPC único, também por ppcId).
+    const compsNoPit = new Set((p.aulas || []).map((a) => nt(a.componente)));
+    const turmasNoPit = new Set((p.aulas || []).map((a) => nt(a.curso || '') + '|' + nt(a.componente)));
+    lista.forEach((x) => {
+      x.jaAdicionada = turmasNoPit.has(nt(x.turma) + '|' + nt(x.disciplina)) || compsNoPit.has(nt(x.disciplina));
+    });
     const rotuloBusca = (p.identificadorHorario || p.professor || '').trim();
     h += `<section class="bloco"><h2>Sugestões para "${esc(rotuloBusca)}" (${lista.length})</h2>`;
     if (!lista.length) h += '<p>Nenhum horário encontrado com este nome. Confira se o nome na célula é uma das palavras do nome do professor (ex.: HÍTALO) ou ajuste “nome na grade” no PIT.</p>';
-    h += `<div class="table-wrap"><table><thead><tr><th>Turma</th><th>Disciplina</th><th>Docente na grade</th><th>Aulas/semana</th><th>C.H (h-relógio)</th><th></th></tr></thead><tbody>`;
+    const jaCount = lista.filter((x) => x.jaAdicionada).length;
+    h += `<p class="pequeno">${jaCount ? jaCount + ' sugestão(ões) já adicionada(s) ao PIT (marcadas abaixo).' : 'Marque uma ou várias disciplinas e adicione ao PIT.'}</p>`;
+    h += `<div class="table-wrap"><table><thead><tr><th><span class="sr-only">Selecionar</span></th><th>Turma</th><th>Disciplina</th><th>Docente na grade</th><th>Aulas/semana</th><th>C.H (h-relógio)</th><th></th></tr></thead><tbody>`;
     lista.forEach((x, i) => {
       const chs = r2(x.n * 50 / 60);
       const rotPpc = x.ppcs && x.ppcs.length ? x.ppcs.map((c) => 'PPC ' + c.ano + ' · ' + c.minutos + ' min').join(' ou ') : 'sem PPC';
-      h += `<tr><td>${esc(x.turma)}</td><td>${esc(x.disciplina)}<div class="pequeno">${esc(rotPpc)}</div></td><td>${esc(x.docente)}</td><td>${x.n}</td><td>${fmt(chs)}</td><td><button data-act="addSug" data-i="${i}">Adicionar como aula</button></td></tr>`;
+      const marca = x.jaAdicionada ? '<span class="badge-ok" title="Já está no PIT">✔ já no PIT</span>' : '';
+      h += `<tr${x.jaAdicionada ? ' class="linha-adicionada"' : ''}><td><input type="checkbox" class="sug-check" data-sug="${i}" ${x.jaAdicionada ? 'disabled' : ''} aria-label="Selecionar ${esc(x.disciplina)}"></td><td>${esc(x.turma)}</td><td>${esc(x.disciplina)}<div class="pequeno">${esc(rotPpc)}</div></td><td>${esc(x.docente)}</td><td>${x.n}</td><td>${fmt(chs)}</td><td>${x.jaAdicionada ? marca : `<button data-act="addSug" data-i="${i}">Adicionar</button>`}</td></tr>`;
     });
-    h += '</tbody></table></div></section>';
+    h += `</tbody></table></div><div class="botoes"><button class="primario" data-act="addSugSel">Adicionar selecionadas ao PIT</button> <button data-act="selSugTodas">Marcar todas</button> <button data-act="go" data-view="editor">Voltar ao PIT</button></div></section>`;
     sugestoes = lista.map((x) => ({ turma: x.turma, disciplina: x.disciplina, ppcId: x.ppcId || '', ppcs: x.ppcs || [], chSemanal: r2(x.n * 50 / 60) }));
     return h;
+  }
+
+  // Monta a aula a partir da sugestão, com CH/minutagem DO PPC casado (se único).
+  function montaAulaHorario(s) {
+    const nova = { id: uid(), ppcId: s.ppcId || '', curso: s.turma, componente: s.disciplina, periodo: '', chTotal: '', chSemanal: s.chSemanal, chPrep: s.chSemanal, obs: 'Horário' };
+    const cands = s.ppcs && s.ppcs.length ? s.ppcs : casarPpcsDaDisciplina(s.disciplina);
+    if (cands.length === 1) {
+      const v = autoCH(cands[0].comp, cands[0].ppc);
+      nova.ppcId = cands[0].ppcId; nova.curso = cands[0].ppc.curso_nome; nova.periodo = cands[0].comp.periodo == null ? '' : cands[0].comp.periodo;
+      nova.chTotal = v.chTotal; nova.chSemanal = v.chSemanal; nova.chPrep = v.chSemanal; nova.aulasSemana = v.aulas; nova.minutosHoraAula = v.minutos; nova.anoPPC = cands[0].ppc.ano_aprovacao;
+      nova.obs = 'Horário · PPC ' + cands[0].ppc.ano_aprovacao + ' (' + v.minutos + ' min/aula)';
+    } else if (cands.length > 1) {
+      nova.obs = 'Horário · existe em ' + cands.map((c) => 'PPC ' + c.ano).join(' e ') + ': escolha a versão';
+    }
+    return nova;
   }
 
   // ---------- eventos ----------
@@ -712,20 +738,16 @@
       else if (act === 'sugerirHorario') go('horario');
       else if (act === 'addSug' && p) {
         const s = sugestoes[+b.dataset.i];
-        if (s) {
-          const nova = { id: uid(), ppcId: s.ppcId || '', curso: s.turma, componente: s.disciplina, periodo: '', chTotal: '', chSemanal: s.chSemanal, chPrep: s.chSemanal, obs: 'Horário' };
-          // Horas pela minutagem DO PPC (não fixas em 50 min): CH total do PPC ÷ semanas, aulas pela minutagem dele.
-          const cands = s.ppcs && s.ppcs.length ? s.ppcs : casarPpcsDaDisciplina(s.disciplina);
-          if (cands.length === 1) {
-            const v = autoCH(cands[0].comp, cands[0].ppc);
-            nova.ppcId = cands[0].ppcId; nova.curso = cands[0].ppc.curso_nome; nova.periodo = cands[0].comp.periodo == null ? '' : cands[0].comp.periodo;
-            nova.chTotal = v.chTotal; nova.chSemanal = v.chSemanal; nova.chPrep = v.chSemanal; nova.aulasSemana = v.aulas; nova.minutosHoraAula = v.minutos; nova.anoPPC = cands[0].ppc.ano_aprovacao;
-            nova.obs = 'Horário · PPC ' + cands[0].ppc.ano_aprovacao + ' (' + v.minutos + ' min/aula)';
-          } else if (cands.length > 1) {
-            nova.obs = 'Horário · existe em ' + cands.map((c) => 'PPC ' + c.ano).join(' e ') + ': escolha a versão';
-          }
-          p.aulas.push(nova); save(); msgGlobal = 'Aula adicionada a partir do horário.'; go('editor');
-        }
+        if (s) { p.aulas.push(montaAulaHorario(s)); save(); msgGlobal = 'Aula adicionada a partir do horário.'; go('editor'); }
+      }
+      else if (act === 'addSugSel' && p) {
+        const marcadas = Array.from(document.querySelectorAll('.sug-check:checked')).map((el) => +el.dataset.sug).filter((i) => !isNaN(i));
+        if (!marcadas.length) { msgGlobal = 'Marque ao menos uma disciplina para adicionar.'; render(); return; }
+        marcadas.forEach((i) => { const s = sugestoes[i]; if (s) p.aulas.push(montaAulaHorario(s)); });
+        save(); msgGlobal = marcadas.length + ' aula(s) adicionada(s) a partir do horário.'; go('editor');
+      }
+      else if (act === 'selSugTodas') {
+        document.querySelectorAll('.sug-check:not(:disabled)').forEach((el) => { el.checked = true; });
       }
     });
 
