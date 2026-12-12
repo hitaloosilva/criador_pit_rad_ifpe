@@ -16,10 +16,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.click('[data-act="novoPit"]'); await sleep(200);
   await page.$eval('input[data-k="identificadorHorario"]', (el) => { el.value = 'SAMARONE'; el.dispatchEvent(new Event('change', { bubbles: true })); });
   await sleep(150);
-  await page.click('#nav button[data-view="horario"]'); await sleep(200);
+  // Horário é importado na tela inicial (sem sair dela); sugestões via link "Horário".
+  await page.click('#nav button[data-view="inicio"]'); await sleep(200);
   const input = await page.waitForSelector('input[data-act="importHorario"]');
   await input.uploadFile(HORARIO);
-  await sleep(2500);
+  await page.waitForFunction(() => document.body.innerText.includes('horários importados'), { timeout: 30000 });
+  await sleep(400);
+  await page.click('button[data-act="go"][data-view="horario"]'); await sleep(300);
   const txt = await page.$eval('#app', (el) => el.innerText);
   console.log(txt.slice(0, 600));
   const nSug = await page.$$eval('button[data-act="addSug"]', (els) => els.length);
@@ -32,8 +35,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   assert.equal(p.aulas.length, 1);
   assert.ok(p.aulas[0].chSemanal > 0);
   // exportação .xlsx a partir do RAD (não pode gerar erro de JavaScript)
-  await page.click('#nav button[data-view="rad"]'); await sleep(200);
-  await page.click('[data-act="xlsx"]'); await sleep(800);
+  await page.click('#nav button[data-view="documento"]'); await sleep(300);
+  await page.click('[data-act="xlsxPit"]'); await sleep(800);
   assert.equal(erros.length, 0, 'erro na exportação: ' + erros.join(' | '));
   console.log('EXPORTAÇÃO .xlsx OK');
   console.log('HORÁRIO OK');

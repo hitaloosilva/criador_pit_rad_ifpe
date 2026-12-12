@@ -112,7 +112,8 @@ button.perigo:hover { background: var(--red-soft); color: var(--red); border-col
 .resumo div { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--ifpe-green); padding: .5rem .75rem; font-size: .95rem; }
 .resumo b { font-size: 1.1rem; color: var(--ifpe-green-dark); }
 .pequeno { font-size: .85rem; color: var(--ink-2); }
-input, select, textarea { font: inherit; min-height: 44px; padding: .5rem .6rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--white); color: var(--ink); max-width: 100%; }
+input, select, textarea { font: inherit; min-height: 44px; padding: .5rem .6rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--white); color: var(--ink); max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+input[type="date"] { min-width: 8.5rem; }
 input:focus, select:focus, textarea:focus { border-color: var(--ifpe-green-dark); }
 input.num { width: 5.5rem; }
 input[type="checkbox"] { min-height: auto; width: 1.25rem; height: 1.25rem; accent-color: var(--ifpe-green-dark); }
@@ -121,8 +122,9 @@ select { max-width: 100%; }
 label.campo > span { display: flex; align-items: center; gap: .5rem; font-weight: 400; color: var(--ink); }
 
 /* tabelas de edição (acessíveis, com rolagem em telas estreitas) */
-.table-wrap { overflow-x: auto; margin-block: var(--space-3); }
-table { border-collapse: collapse; width: max-content; min-width: 100%; font-size: .95rem; background: var(--white); }
+.table-wrap { overflow-x: auto; margin-block: var(--space-3); max-width: 100%; }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+table { border-collapse: collapse; width: 100%; min-width: 0; font-size: .95rem; background: var(--white); table-layout: fixed; }
 th, td { padding: .55rem .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 thead th { background: var(--surface); font-family: var(--font-mono); font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); border-bottom: 2px solid var(--line-strong); }
 tbody tr:hover td { background: var(--ifpe-green-tint); }
@@ -201,3 +203,21 @@ html.contraste .eyebrow, html.contraste .site-resolution { color: #000; }
 .doc-cab { display: flex; align-items: center; gap: 1rem; margin-bottom: .5rem; }
 .doc-logo { height: 64px; width: auto; }
 .doc-cab h3 { margin: 0; color: #000; }
+
+/* Página do PIT: quebra de textos longos e larguras estáveis */
+main { overflow-x: hidden; }
+section.bloco { overflow-wrap: anywhere; min-width: 0; }
+.grid > * { min-width: 0; }
+.campo { min-width: 0; overflow-wrap: anywhere; }
+.campo input, .campo select { width: 100%; }
+.resumo { overflow-wrap: anywhere; }
+th, td { overflow-wrap: anywhere; min-width: 0; }
+td select, td input { width: 100%; min-width: 0; }
+td input[type="date"] { width: auto; }
+td .pequeno { overflow-wrap: anywhere; }
+.card-acoes { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.acoes-inicio { align-items: center; }
+.acoes-inicio .btn { cursor: pointer; }
+
+.linkbtn { display:inline; min-height:0; padding:0; border:0; background:none; color:var(--ifpe-green-dark); font:inherit; font-weight:600; text-decoration:underline; cursor:pointer; }
+.linkbtn:hover { color:var(--ifpe-green-darker); }

@@ -54,8 +54,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     URL.createObjectURL = (bl) => { window.__blobs.push(bl); return orig(bl); };
   });
   await page.click('#nav button[data-view="documento"]'); await sleep(300);
-  await page.click('[data-act="odt"]'); await sleep(500);
-  await page.click('[data-act="pdf"]'); await sleep(1500);
+  await page.click('[data-act="odtPit"]'); await sleep(600);
+  await page.click('[data-act="odtRad"]'); await sleep(600);
+  await page.click('[data-act="pdfPit"]'); await sleep(1200);
+  await page.click('[data-act="pdfRad"]'); await sleep(1200);
   const blobs = await page.evaluate(async () => {
     const out = [];
     for (const bl of window.__blobs) {
@@ -65,13 +67,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     }
     return out;
   });
-  assert.ok(blobs.length >= 2, 'exportação não gerou arquivos (' + blobs.length + ')');
-  const odtB = blobs.find((x) => x.tipo.includes('opendocument'));
+  assert.ok(blobs.length >= 4, 'exportação não gerou arquivos separados (' + blobs.length + ')');
+  const odtB = blobs.filter((x) => x.tipo.includes('opendocument'))[0]; // PIT separado
+  const odtRadB = blobs.filter((x) => x.tipo.includes('opendocument'))[1];
   const pdfB = blobs.find((x) => x.tipo.includes('pdf') || x.tipo === '');
   assert.ok(odtB, 'ODT não gerado');
   fs.writeFileSync(path.join(RUN, 'out.odt'), Buffer.from(odtB.b64, 'base64'));
   // PDF: o jsPDF pode gerar Blob sem tipo; aceita o segundo arquivo
-  const pdfCand = blobs.filter((x) => x !== odtB)[0];
+  const pdfCand = blobs.find((x) => x.tipo.includes('pdf')); // PDF PIT separado
   assert.ok(pdfCand, 'PDF não gerado');
   fs.writeFileSync(path.join(RUN, 'out-app.pdf'), Buffer.from(pdfCand.b64, 'base64'));
   console.log('arquivos gerados:', blobs.map((x) => x.tipo || '(sem tipo)').join(', '));
@@ -81,15 +84,31 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   execFileSync('soffice', ['-env:UserInstallation=file://' + path.join(RUN, 'lo-profile'), '--headless', '--convert-to', 'pdf', '--outdir', RUN, path.join(RUN, 'out.odt')], { stdio: 'ignore', timeout: 120000 });
   const txtOdt = execFileSync('pdftotext', ['-layout', path.join(RUN, 'out.pdf'), '-']).toString();
   const txtOdtN = txtPdfNorm(txtOdt);
-  for (const t of ['PLANO INDIVIDUAL DE TRABALHO', 'Redes de Computadores II', 'RELATÓRIO DE ATIVIDADES DESENVOLVIDAS', 'DISTRIBUIÇÃO DA CARGA HORÁRIA']) assert.ok(txtOdtN.includes(t), 'ODT sem: ' + t);
-  console.log('ODT aberto pelo LibreOffice: texto e tabelas OK');
+  for (const t of ['PLANO INDIVIDUAL DE TRABALHO', 'Redes de Computadores II', 'DISTRIBUIÇÃO DA CARGA HORÁRIA']) assert.ok(txtOdtN.includes(t), 'ODT PIT sem: ' + t);
+  assert.ok(odtRadB, 'ODT do RAD não gerado (arquivos separados)');
+  fs.writeFileSync(path.join(RUN, 'out-rad.odt'), Buffer.from(odtRadB.b64, 'base64'));
+  execFileSync('soffice', ['-env:UserInstallation=file://' + path.join(RUN, 'lo-profile'), '--headless', '--convert-to', 'pdf', '--outdir', RUN, path.join(RUN, 'out-rad.odt')], { stdio: 'ignore', timeout: 120000 });
+  const txtOdtRad = txtPdfNorm(execFileSync('pdftotext', ['-layout', path.join(RUN, 'out-rad.pdf'), '-']).toString());
+  assert.ok(txtOdtRad.includes('RELATÓRIO DE ATIVIDADES DESENVOLVIDAS'), 'ODT RAD sem: RELATÓRIO');
+  { const { execFileSync: ex } = require('child_process');
+    const lst = ex('python3', ['-c', "import zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); print('logo-ok' if 'Pictures/logo-ifpe.png' in z.namelist() else 'sem-logo:'+','.join(z.namelist()))", path.join(RUN,'out.odt')]).toString().trim();
+    assert.ok(lst === 'logo-ok', 'ODT sem logo embutida: ' + lst); }
+  console.log('ODT aberto pelo LibreOffice: texto, tabelas e logo OK');
 
   // valida o PDF gerado pela aplicação
   const txtPdf = txtPdfNorm(execFileSync('pdftotext', ['-layout', path.join(RUN, 'out-app.pdf'), '-']).toString());
-  for (const t of ['PLANO INDIVIDUAL DE TRABALHO', 'Redes de Computadores II', 'RELATÓRIO DE ATIVIDADES DESENVOLVIDAS', 'Aulas ministradas', 'Finalizado']) assert.ok(txtPdf.includes(t), 'PDF sem: ' + t);
+  for (const t of ['PLANO INDIVIDUAL DE TRABALHO', 'Redes de Computadores II']) assert.ok(txtPdf.includes(t), 'PDF PIT sem: ' + t);
+  const pdfRadB = blobs.filter((x) => x.tipo.includes('pdf'))[1];
+  assert.ok(pdfRadB, 'PDF do RAD não gerado (arquivos separados)');
+  fs.writeFileSync(path.join(RUN, 'out-rad-app.pdf'), Buffer.from(pdfRadB.b64, 'base64'));
+  const txtPdfRad = txtPdfNorm(execFileSync('pdftotext', ['-layout', path.join(RUN, 'out-rad-app.pdf'), '-']).toString());
+  for (const t of ['RELATÓRIO DE ATIVIDADES DESENVOLVIDAS', 'Aulas ministradas', 'Finalizado']) assert.ok(txtPdfRad.includes(t), 'PDF RAD sem: ' + t);
+  { const { execFileSync: ex2 } = require('child_process');
+    const temLogo = ex2('python3', ['-c', "import zipfile,sys; z=zipfile.ZipFile(sys.argv[1]); print('logo-ok' if any('media/image' in n for n in z.namelist()) else 'sem-logo:'+','.join(z.namelist()))", path.join(RUN, 'ultimo.xlsx')]).toString().trim();
+    console.log('logo no xlsx (do documento):', temLogo); }
   const info = execFileSync('pdfinfo', [path.join(RUN, 'out-app.pdf')]).toString();
-  assert.ok(/Pages:\s+[2-9]/.test(info), 'PDF deveria ter PIT e RAD em páginas separadas: ' + info);
-  console.log('PDF: texto, tabelas e 2 páginas OK');
+  assert.ok(/Pages:\s+[1-9]/.test(info), 'PDF PIT sem páginas: ' + info);
+  console.log('PDF PIT separado: texto e tabelas OK');
   assert.equal(erros.length, 0, erros.join(' | '));
   console.log('EXPORTAR E ACESSIBILIDADE OK');
   await b.close();

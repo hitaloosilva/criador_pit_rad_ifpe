@@ -129,9 +129,17 @@
     const optPorPeriodo = {};
     p.aulas.forEach((a) => { if (/^optativa\b/i.test(String(a.componente || '').trim())) { const k = String(a.periodo || '-'); optPorPeriodo[k] = (optPorPeriodo[k] || 0) + 1; } });
     Object.keys(optPorPeriodo).forEach((k) => { if (optPorPeriodo[k] > 1) add('erro', `Há ${optPorPeriodo[k]} disciplinas "Optativa" no mesmo período (${k}). Escolha o componente nomeado do catálogo.`); });
-    // componentes repetidos
+    // componentes repetidos (mesmo PPC + componente + período); PPCs diferentes coexistem
     const vistos = {};
-    p.aulas.forEach((a) => { const k = a.ppcId + '|' + nt(a.componente) + '|' + a.periodo; if (vistos[k]) add('alerta', `Componente repetido: ${a.componente}.`); vistos[k] = 1; });
+    p.aulas.forEach((a) => { const k = a.ppcId + '|' + nt(a.componente) + '|' + a.periodo; if (vistos[k]) add('alerta', `Componente repetido neste PPC: ${a.componente} (${a.ppcId || 'sem PPC'}).`); vistos[k] = 1; });
+    // divergência de CH em relação ao PPC escolhido (contabilização por versão)
+    p.aulas.forEach((a) => {
+      if (!a.ppcId) return;
+      const pp = PPC[a.ppcId]; if (!pp) return;
+      const c = pp.componentes.find((x) => nt(x.nome) === nt(a.componente) && String(x.periodo == null ? '' : x.periodo) === String(a.periodo == null ? '' : a.periodo));
+      if (!c) return;
+      if (a.chTotal != null && c.ch_total_horas != null && Math.abs(num(a.chTotal) - num(c.ch_total_horas)) > 0.51) add('alerta', `"${a.componente}" (PPC ${pp.ano_aprovacao}): C.H. total ${fmt(a.chTotal)} difere do PPC (${fmt(c.ch_total_horas)} h). Confira a versão.`);
+    });
     // total do PIT
     const total = regimeTotal(p.regime);
     if (Math.abs(T.total - total) > 0.01) add(T.total > total ? 'erro' : 'alerta', `Total do PIT ${fmt(T.total)} h/sem; o regime ${p.regime} exige ${total} h/sem (Art. 19 §1º).`);
@@ -167,6 +175,9 @@
     if (i >= 0) { const c = Math.max(celulaComTexto(rows[i], /^coordena/), 0); p.coordenacao = tx(rows[i][c + 1]) || p.coordenacao; }
     i = findRow((r) => celulaComTexto(r, /^professor/) >= 0);
     if (i >= 0) { const c = celulaComTexto(rows[i], /^professor/); p.professor = tx((rows[i + 1] || [])[c]); }
+    // Na grade, o docente aparece como ÚLTIMA palavra da célula (ex.: "SISTEMAS DIGITAIS HÍTALO")
+    // e nem sempre é o sobrenome — pode ser o primeiro nome ou nome consagrado (ex.: SAMARONE).
+    // Por isso NÃO derivamos daqui: a busca usa o nome completo do PIT; o campo fica editável.
     i = findRow((r) => celulaComTexto(r, /^grupo$/) >= 0);
     if (i >= 0) { const c = celulaComTexto(rows[i], /^grupo$/); const g = tx((rows[i + 1] || [])[c]).toUpperCase(); if (GRUPOS.some((x) => x.id === g)) p.grupo = g; }
     const txtReg = rows.slice(0, 12).map((r) => r.map(tx).join(' ')).join(' ');
@@ -195,8 +206,16 @@
     linhas(idxAulas).forEach((r) => {
       const comp = tx(r[0]); if (!comp) return;
       const curso = tx(r[3]);
-      const ppcItem = findPpcComponent(comp, curso);
-      p.aulas.push({ id: uid(), ppcId: ppcItem ? ppcItem.ppcId : '', curso: curso, componente: comp, periodo: ppcItem ? ppcItem.periodo : '', chTotal: num(r[4]), chSemanal: num(r[5]), chPrep: num(r[6]), obs: '' });
+      const chTot = num(r[4]), chSem = num(r[5]);
+      const ppcItem = findPpcComponent(comp, curso, chTot, chSem);
+      const aula = { id: uid(), ppcId: ppcItem ? ppcItem.ppcId : '', curso: curso, componente: comp, periodo: ppcItem ? ppcItem.periodo : '', chTotal: chTot, chSemanal: chSem, chPrep: num(r[6]), obs: '' };
+      if (ppcItem) {
+        const v = autoCH(ppcItem.comp, ppcItem.ppc);
+        aula.aulasSemana = v.aulas; aula.minutosHoraAula = v.minutos; aula.anoPPC = ppcItem.ppc.ano_aprovacao;
+        aula.curso = ppcItem.ppc.curso_nome;
+        if (ppcItem.ambiguo) aula.obs = 'PPC ambíguo: confira a versão';
+      }
+      p.aulas.push(aula);
     });
     linhas(idxApoio).forEach((r) => {
       const at = tx(r[0]); const local = tx(r[3]); const v = num(r[6]);
@@ -244,15 +263,30 @@
     return best || '';
   }
 
-  function findPpcComponent(nome, curso) {
+  // Casa o componente entre TODOS os PPCs (versões do mesmo curso podem coexistir).
+  // Desempate: curso + CH total + C.H. semanal da planilha conferem com o PPC.
+  function findPpcComponent(nome, curso, chTotalPlan, chSemPlan) {
     const n = nt(nome);
-    for (const k of Object.keys(PPC)) {
-      const p = PPC[k];
-      if (curso && nt(p.curso_chave) !== nt(curso) && nt(p.curso_nome) !== nt(curso)) continue;
-      const c = p.componentes.find((x) => nt(x.nome) === n);
-      if (c) return { ppcId: k, periodo: c.periodo };
-    }
-    return null;
+    const candidatos = [];
+    Object.keys(PPC).forEach((k) => {
+      const pp = PPC[k];
+      if (curso && nt(pp.curso_chave) !== nt(curso) && nt(pp.curso_nome) !== nt(curso)) return;
+      pp.componentes.forEach((c) => { if (nt(c.nome) === n) candidatos.push({ ppcId: k, ppc: pp, comp: c }); });
+    });
+    if (!candidatos.length) return null;
+    if (candidatos.length === 1) return { ppcId: candidatos[0].ppcId, periodo: candidatos[0].comp.periodo, comp: candidatos[0].comp, ppc: candidatos[0].ppc };
+    const pontua = (cand) => {
+      let sc = 0;
+      const v = autoCH(cand.comp, cand.ppc);
+      if (chTotalPlan != null && Math.abs(num(cand.comp.ch_total_horas) - num(chTotalPlan)) < 0.51) sc += 4;
+      if (chTotalPlan != null && cand.comp.ch_total_horas != null && Math.abs(num(cand.comp.ch_total_horas) - num(chTotalPlan)) > 0.51) sc -= 4;
+      if (chSemPlan != null && Math.abs(v.chSemanal - num(chSemPlan)) < 0.06) sc += 2;
+      else if (chSemPlan != null && Math.abs(v.chSemanal - num(chSemPlan)) > 0.11) sc -= 2;
+      return sc;
+    };
+    candidatos.sort((a, b) => pontua(b) - pontua(a));
+    const melhor = candidatos[0];
+    return { ppcId: melhor.ppcId, periodo: melhor.comp.periodo, comp: melhor.comp, ppc: melhor.ppc, ambiguo: pontua(melhor) === pontua(candidatos[1]) };
   }
 
   function registrarPortaria(texto, atividade) {
@@ -269,10 +303,17 @@
     wb.SheetNames.forEach((sn) => {
       const ws = wb.Sheets[sn];
       const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
-      const hdr = rows.findIndex((r) => r.filter((c) => /TURMA/i.test(String(c))).length >= 2);
-      if (hdr < 0) return;
+      let hdr = rows.findIndex((r) => r.filter((c) => /TURMA|PERÍODO|PERIODO/i.test(String(c))).length >= 2);
+      if (hdr < 0) hdr = rows.findIndex((r) => r.filter((c) => /\d/i.test(String(c)) && /ANOS?|PERÍODO|PERIODO|TURMA/i.test(String(c))).length >= 2);
       const turmas = {};
-      rows[hdr].forEach((c, col) => { if (/TURMA/i.test(String(c))) turmas[col] = String(c).replace(/\s+/g, ' ').trim(); });
+      if (hdr >= 0) {
+        rows[hdr].forEach((c, col) => { const t = String(c).replace(/\s+/g, ' ').trim(); if (t && !/DIAS|HORÁRIOS|HORARIOS|CURSO/i.test(t) && /\d/.test(t)) turmas[col] = t; });
+      }
+      if (!Object.keys(turmas).length) {
+        // Grade sem cabeçalho de turmas (ex.: abas por curso): usa cada aba como turma.
+        const maxCol = Math.max(0, ...rows.map((r) => r.length));
+        for (let col = 2; col < maxCol; col++) turmas[col] = sn + ' · coluna ' + String.fromCharCode(65 + col);
+      }
       let dia = '';
       let timeCol = -1;
       for (let i = hdr + 1; i < rows.length; i++) {
@@ -289,7 +330,7 @@
           let disc, prof;
           if (partes.length >= 2) { prof = partes[partes.length - 1]; disc = partes.slice(0, -1).join(' '); }
           else { const w = t.split(' '); prof = w[w.length - 1]; disc = w.slice(0, -1).join(' ') || t; }
-          slots.push({ sheet: sn, dia, horario: h, turma: turmas[col], disciplina: disc.trim(), professor: prof.trim() });
+          slots.push({ sheet: sn, dia, horario: h, turma: turmas[col], disciplina: disc.trim(), professor: prof.trim(), celula: t.replace(/\s+/g, ' ').trim() });
         });
       }
     });
@@ -329,10 +370,17 @@
         <li><b>Gerar o PIT do próximo semestre</b> com <i>Novo PIT a partir deste</i>, ou exportar .xlsx / backup .json.</li>
       </ol></section>
       <section class="bloco"><h2>Ações</h2>
-      <button class="primario" data-act="novoPit">+ PIT em branco</button>
-      <label class="nao-imprimir"> Importar PIT (.xlsx): <input type="file" accept=".xlsx" data-act="importXlsx"></label>
-      <label class="nao-imprimir"> Importar backup (.json): <input type="file" accept=".json" data-act="importJson"></label>
-      <button data-act="exportJson">Exportar backup (.json)</button>
+      <div class="botoes acoes-inicio">
+        <button class="primario" data-act="novoPit">+ PIT em branco</button>
+        <label class="btn nao-imprimir" for="imp-pit">Importar PIT (.xlsx)</label>
+        <input id="imp-pit" class="sr-only" type="file" accept=".xlsx" data-act="importXlsx">
+        <label class="btn nao-imprimir" for="imp-json">Importar backup (.json)</label>
+        <input id="imp-json" class="sr-only" type="file" accept=".json" data-act="importJson">
+        <button data-act="exportJson">Exportar backup (.json)</button>
+        <label class="btn nao-imprimir" for="imp-horario-inicio">Importar horário (.xlsx)</label>
+        <input id="imp-horario-inicio" class="sr-only" type="file" accept=".xlsx" data-act="importHorario">
+      </div>
+      <p class="pequeno">${(db.horario && db.horario.slots ? db.horario.slots.length : 0)} horários importados. As sugestões por docente continuam em <button type="button" class="linkbtn" data-act="go" data-view="horario">Horário</button> (a partir do PIT aberto).</p>
       <p class="pequeno">Ao importar o PIT do semestre anterior, o RAD do semestre é gerado automaticamente a partir dele.</p>
     </section>`;
     html += `<section class="bloco"><h2>PITs e RADs salvos (${lista.length})</h2>`;
@@ -343,11 +391,12 @@
       return `<div class="card"><b>${esc(p.semestre || 's/ semestre')}</b> — ${esc(p.professor || 'sem nome')}<br>
         <span class="pequeno">${esc(p.campus)} · ${esc(p.coordenacao)} · grupo ${esc(p.grupo)} · ${esc(p.regime)}</span><br>
         <span class="pequeno">Total ${fmt(T.total)} h/sem · ${erros ? `<span style="color:#c62828">${erros} erro(s)</span>` : 'sem erros'} · origem: ${esc(p.origem)}</span>
-        <div style="margin-top:6px">
+        <div class="card-acoes">
           <button data-act="abrir" data-id="${p.id}">Abrir</button>
-          <button data-act="copiar" data-id="${p.id}" title="Gera um PIT novo com base neste">Novo PIT a partir deste</button>
+          <button data-act="copiar" data-id="${p.id}" title="Gera um PIT novo com base neste">Novo a partir deste</button>
           <button data-act="radAbrir" data-id="${p.id}">RAD</button>
-          <button data-act="xlsx" data-id="${p.id}">Exportar .xlsx</button>
+          <button data-act="xlsxPit" data-id="${p.id}">PIT .xlsx</button>
+          <button data-act="xlsxRad" data-id="${p.id}">RAD .xlsx</button>
           <button class="perigo" data-act="excluir" data-id="${p.id}">Excluir</button>
         </div></div>`;
     }).join('') + '</div></section>';
@@ -363,7 +412,7 @@
     let html = `<section class="bloco"><h2>Identificação</h2><div class="grid">
       <label class="campo">Semestre<input data-k="semestre" value="${esc(p.semestre)}" placeholder="2026.2"></label>
       <label class="campo">Professor(a)<input data-k="professor" value="${esc(p.professor)}"></label>
-      <label class="campo">Nome no horário (para sugestões)<input data-k="identificadorHorario" value="${esc(p.identificadorHorario)}" placeholder="ex.: HÍTALO"></label>
+      <label class="campo">Nome na grade (opcional; ex.: HÍTALO)<input data-k="identificadorHorario" value="${esc(p.identificadorHorario)}" placeholder="como aparece na célula"></label>
       <label class="campo">Campus<input data-k="campus" value="${esc(p.campus)}"></label>
       <label class="campo">Coordenação<input data-k="coordenacao" value="${esc(p.coordenacao)}"></label>
       <label class="campo">Regime de trabalho<select data-k="regime">${regimes}</select></label>
@@ -380,13 +429,13 @@
 
     // aulas
     html += `<section class="bloco"><h2>Aulas (componentes curriculares dos PPCs)</h2>
-      <table><thead><tr><th>Curso / PPC (ano de aprovação)</th><th>Componente</th><th>Período</th><th>CH total (h-relógio)</th><th>CH semanal (h-relógio)</th><th>Preparação</th><th></th></tr></thead><tbody>`;
+      <div class="table-wrap"><table><thead><tr><th>Curso / PPC (ano de aprovação)</th><th>Componente</th><th>Período</th><th>CH total (h-relógio)</th><th>CH semanal (h-relógio)</th><th>Preparação</th><th></th></tr></thead><tbody>`;
     p.aulas.forEach((a, i) => { html += aulaRow(a, i); });
-    html += `</tbody></table>
-      <div style="margin-top:6px"><button data-act="addAula">+ Aula</button></div></section>`;
+    html += `</tbody></table></div>
+      <div class="botoes"><button data-act="addAula">+ Aula</button></div></section>`;
 
     // apoio
-    html += `<section class="bloco"><h2>Atividades de apoio ao ensino</h2><table><thead><tr><th>Atividade (Anexo I)</th><th>Local / portaria</th><th>C.H. semanal</th><th>Estudantes</th><th></th></tr></thead><tbody>`;
+    html += `<section class="bloco"><h2>Atividades de apoio ao ensino</h2><div class="table-wrap"><table><thead><tr><th>Atividade (Anexo I)</th><th>Local / portaria</th><th>C.H. semanal</th><th>Estudantes</th><th></th></tr></thead><tbody>`;
     p.apoio.forEach((it, i) => {
       const c = CATID[it.atividadeId];
       html += `<tr><td>${selectCat('apoio', it.atividadeId).replace('data-act="setCat"', `data-act="setCat" data-lista="apoio" data-i="${i}"`)}<div class="pequeno">${c ? esc(c.nome) + (c.max != null ? ` · máx ${c.max} h/sem` : '') + (c.por_estudante ? ` · ${c.por_estudante} h por estudante` : '') : esc(it.atividade || '')}</div></td>
@@ -395,7 +444,7 @@
         <td><input class="num" data-lista="apoio" data-i="${i}" data-f="nEstudantes" data-num="1" value="${it.nEstudantes || ''}"></td>
         <td><button class="perigo" data-act="del" data-lista="apoio" data-i="${i}">×</button></td></tr>`;
     });
-    html += `</tbody></table><div style="margin-top:6px"><button data-act="add" data-lista="apoio">+ Apoio ao ensino</button></div></section>`;
+    html += `</tbody></table></div><div class="botoes"><button data-act="add" data-lista="apoio">+ Apoio ao ensino</button></div></section>`;
 
     // pesquisa, extensão, adm
     html += bloco3('pesquisa', 'Atividades de pesquisa e inovação', p.pesquisa, ['Descrição (atividade)', 'Início', 'Término']);
@@ -420,7 +469,7 @@
   }
 
   function aulaRow(a, i) {
-    const ppcSel = ppcList().map((pp) => `<option value="${pp.ppc_id}" ${a.ppcId === pp.ppc_id ? 'selected' : ''}>${esc(pp.curso_nome)} — ${pp.ano_aprovacao} (${esc(pp.resolucao)})</option>`).join('');
+    const ppcSel = ppcList().map((pp) => `<option value="${pp.ppc_id}" ${a.ppcId === pp.ppc_id ? 'selected' : ''}>${esc(pp.curso_nome)} — PPC ${pp.ano_aprovacao} · hora-aula ${pp.minutos_hora_aula || '?'} min (${esc(pp.resolucao)})</option>`).join('');
     let compSel = '';
     const pp = ppcPorId(a.ppcId);
     if (pp) {
@@ -436,7 +485,7 @@
       <td>${a.periodo === '' || a.periodo == null ? 'optativo' : esc(a.periodo) + 'º'}</td>
       <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chTotal" data-num="1" value="${a.chTotal ? fmt(a.chTotal) : ''}"></td>
       <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(a.chSemanal)}">
-          <div class="pequeno">${a.aulasSemana != null ? fmt(a.aulasSemana) + ' aula(s)/sem de ' + (a.minutosHoraAula || '?') + ' min' : 'hora-relógio/sem'}</div></td>
+          <div class="pequeno">${a.aulasSemana != null ? fmt(a.aulasSemana) + ' aula(s)/sem de ' + (a.minutosHoraAula || '?') + ' min' : 'hora-relógio/sem'}${a.anoPPC ? ' · PPC ' + a.anoPPC : ''}</div>${a.obs ? `<div class="pequeno">${esc(a.obs)}</div>` : ''}</td>
       <td><input class="num" data-lista="aulas" data-i="${i}" data-f="chPrep" data-num="1" value="${fmt(a.chPrep)}"></td>
       <td><button class="perigo" data-act="del" data-lista="aulas" data-i="${i}">×</button></td></tr>`;
   }
@@ -447,7 +496,7 @@
   }
 
   function bloco3(lista, titulo, arr, cols, adm) {
-    let h = `<section class="bloco"><h2>${titulo}</h2><table><thead><tr><th>Atividade (Anexo I)</th>${adm ? '<th>Portaria</th>' : '<th>Descrição</th>'}<th>${cols[1]}</th><th>${cols[2]}</th><th>C.H. semanal</th><th></th></tr></thead><tbody>`;
+    let h = `<section class="bloco"><h2>${titulo}</h2><div class="table-wrap"><table><thead><tr><th>Atividade (Anexo I)</th>${adm ? '<th>Portaria</th>' : '<th>Descrição</th>'}<th>${cols[1]}</th><th>${cols[2]}</th><th>C.H. semanal</th><th></th></tr></thead><tbody>`;
     arr.forEach((it, i) => {
       const c = CATID[it.atividadeId];
       h += `<tr><td>${selectCat(lista, it.atividadeId).replace('data-act="setCat"', `data-act="setCat" data-lista="${lista}" data-i="${i}"`)}
@@ -458,7 +507,7 @@
         <td><input class="num" data-lista="${lista}" data-i="${i}" data-f="chSemanal" data-num="1" value="${fmt(it.chSemanal)}"></td>
         <td><button class="perigo" data-act="del" data-lista="${lista}" data-i="${i}">×</button></td></tr>`;
     });
-    h += `</tbody></table><div style="margin-top:6px"><button data-act="add" data-lista="${lista}">+ ${CATEGORIAS[lista]}</button></div></section>`;
+    h += `</tbody></table></div><div class="botoes"><button data-act="add" data-lista="${lista}">+ ${CATEGORIAS[lista]}</button></div></section>`;
     return h;
   }
 
@@ -499,7 +548,7 @@
       <p><b>Campus:</b> ${esc(p.campus)} · <b>Coordenação:</b> ${esc(p.coordenacao)} · <b>Professor(a):</b> ${esc(p.professor)}</p>
       <p><b>Grupo:</b> ${esc(p.grupo)} · <b>Regime:</b> ${esc(p.regime)}</p>
       <p class="pequeno">Todas as atividades desenvolvidas deverão ser comprovadas (Art. 21).</p></section>`;
-    h += `<section class="bloco rad"><h2>Atividades de ensino</h2>` + p.aulas.map((a) => linhaRad('aula:' + a.id, `${a.componente} - ${a.curso || ''} - C.H de ${fmt(a.chSemanal)}hr(s) por semana`, `Período ${a.periodo || '—'} · PPC ${esc(a.ppcId)}`)).join('') + `</section>`;
+    h += `<section class="bloco rad"><h2>Atividades de ensino</h2>` + p.aulas.map((a) => linhaRad('aula:' + a.id, `${a.componente} - ${a.curso || ''} - C.H de ${fmt(a.chSemanal)}hr(s) por semana`, `Período ${a.periodo === '' || a.periodo == null ? 'optativo' : a.periodo} · PPC ${esc(a.ppcId || '—')}${a.anoPPC ? ' (' + a.anoPPC + ')' : ''}`)).join('') + `</section>`;
     h += `<section class="bloco rad"><h2>Atividades de apoio ao ensino</h2>` + p.apoio.map((it) => linhaRad('apoio:' + it.id, `${(CATID[it.atividadeId] || {}).nome || it.atividade || ''} - ${it.local || ''} - C.H de ${fmt(it.chSemanal)}hr(s) por semana`, '')).join('') + `</section>`;
     h += `<section class="bloco rad"><h2>Atividades de pesquisa e inovação</h2>` + p.pesquisa.map((it) => linhaRad('pesquisa:' + it.id, `${it.atividade || (CATID[it.atividadeId] || {}).nome || ''} - C.H de ${fmt(it.chSemanal)}hr(s) por semana`, '')).join('') + `</section>`;
     h += `<section class="bloco rad"><h2>Atividades de extensão</h2>` + p.extensao.map((it) => linhaRad('extensao:' + it.id, `${it.atividade || ''} - ${it.tipoParticipacao || ''} - C.H de ${fmt(it.chSemanal)}hr(s) por semana`, `${dataBR(it.inicio)} a ${dataBR(it.fim)}`)).join('') + `</section>`;
@@ -509,7 +558,8 @@
       ${(p.naoPrevistas || []).map((x, i) => `<tr><td><input data-np="${i}" data-f="descricao" value="${esc(x.descricao)}" style="width:100%"></td><td><input class="num" data-np="${i}" data-f="chSemanal" value="${fmt(x.chSemanal)}"></td><td><input data-np="${i}" data-f="comprovacao" value="${esc(x.comprovacao || '')}"></td><td><button class="perigo" data-act="delNP" data-i="${i}">×</button></td></tr>`).join('')}
       </tbody></table><button data-act="addNP">+ Atividade não prevista</button></section>`;
     h += `<section class="bloco"><h2>Complemento / observações</h2><textarea data-k="observacoes">${esc(p.observacoes)}</textarea>
-      <div class="nao-imprimir" style="margin-top:8px"><button class="primario" data-act="print">Imprimir / salvar em PDF</button> <button data-act="xlsx" data-id="${p.id}">Exportar .xlsx</button></div></section>`;
+      <div class="nao-imprimir botoes"><button class="primario" data-act="pdfRad" data-id="${p.id}">RAD PDF</button> <button data-act="xlsxRad" data-id="${p.id}">RAD .xlsx</button> <button data-act="odtRad" data-id="${p.id}">RAD .odt</button> <button data-act="print">Imprimir</button></div></section>`;
+    h += vPortarias();
     return h;
   }
 
@@ -524,9 +574,10 @@
         </tbody></table></section>`).join('');
   }
 
+  // Portarias vivem no RAD (comprovação); também alimentam os selects do PIT.
   function vPortarias() {
-    let h = `<section class="bloco"><h2>Portarias cadastradas</h2>
-      <p class="pequeno">Atividades com portaria podem ser preenchidas automaticamente no PIT. Portarias são criadas a partir do PIT importado.</p>
+    let h = `<section class="bloco nao-imprimir"><h2>Portarias (comprovação do RAD)</h2>
+      <p class="pequeno">Cadastre aqui as portarias usadas como comprovação no RAD. As mesmas portarias aparecem nos campos do PIT e são criadas automaticamente a partir do PIT importado.</p>
       <table><thead><tr><th>Portaria (texto)</th><th>Atividade</th><th>Início</th><th>Término</th><th>C.H semanal</th><th></th></tr></thead><tbody>`;
     db.portarias.forEach((x, i) => {
       h += `<tr><td><input data-port="${i}" data-f="texto" value="${esc(x.texto)}" style="width:100%"></td>
@@ -540,28 +591,83 @@
     return h;
   }
 
+  // Separa "DISCIPLINA DOCENTE" da célula do horário pelo sufixo que casa com o nome do PIT.
+  // Ex.: célula "SISTEMAS DIGITAIS HITALO" + professor "Hítalo Oliveira da Silva"
+  //   -> sufixo "hitalo" (1ª palavra do nome) casa -> disciplina "SISTEMAS DIGITAIS", docente "HÍTALO".
+  // Também cobre nome consagrado no meio ("João SAMARONE Alves de Lima") e nome composto
+  // ("MECANIZAÇÃO AGRÍCOLA ROBERTO ARAGÃO" p/ "Roberto Aragão de Araújo").
+  function separarCelulaHorario(slot, profNt, identNt, termos) {
+    const celula = String(slot.celula || ((slot.disciplina || '') + ' ' + (slot.professor || ''))).replace(/\s+/g, ' ').trim();
+    if (!celula) return null;
+    const palavras = celula.split(' ').filter(Boolean);
+    if (palavras.length < 2) return null;
+    const norm = palavras.map((w) => nt(w));
+    const profWords = profNt ? profNt.split(/\s+/).filter(Boolean) : [];
+    const maxK = Math.min(3, palavras.length - 1);
+    for (let k = maxK; k >= 1; k--) {
+      const suf = norm.slice(norm.length - k).join(' ');
+      let casa = false;
+      for (let i = 0; i + k <= profWords.length; i++) {
+        if (profWords.slice(i, i + k).join(' ') === suf) { casa = true; break; }
+      }
+      if (!casa && k === 1 && termos.has(suf)) casa = true;
+      if (!casa && identNt && (suf === identNt)) casa = true;
+      if (casa) {
+        return { disciplina: palavras.slice(0, palavras.length - k).join(' '), docente: palavras.slice(palavras.length - k).join(' ') };
+      }
+    }
+    return null;
+  }
+
+  // PPCs (versões) em que a disciplina existe, com a minutagem de hora-aula de cada um.
+  function casarPpcsDaDisciplina(nome) {
+    const n = nt(nome);
+    const out = [];
+    Object.keys(PPC).forEach((k) => {
+      const pp = PPC[k];
+      const c = pp.componentes.find((x) => nt(x.nome) === n);
+      if (c) out.push({ ppcId: k, curso: pp.curso_nome, ano: pp.ano_aprovacao, minutos: pp.minutos_hora_aula || 60, chTotal: c.ch_total_horas, periodo: c.periodo, comp: c, ppc: pp });
+    });
+    out.sort((a, b) => (a.ano || 0) - (b.ano || 0));
+    return out;
+  }
+
   function vHorario() {
     const p = pit();
     const slots = db.horario && db.horario.slots ? db.horario.slots : [];
-    let h = `<section class="bloco"><h2>Horário de aulas (planilha HORÁRIO GERAL)</h2>
-      <p class="pequeno">Importe a planilha de horário. Os horários são procurados pelo "nome no horário" do PIT aberto. Cada aula é 50 min (hora-aula) = 0,83 h-relógio (Art. 4º §5º).</p>
-      <input type="file" accept=".xlsx" data-act="importHorario"> <span class="pequeno">${slots.length} horários importados</span></section>`;
+    let h = `<section class="bloco"><h2>Sugestões do horário</h2>
+      <p class="pequeno">Na célula, a disciplina vem primeiro e o nome do docente é a <b>última palavra</b> (ex.: “SISTEMAS DIGITAIS HÍTALO”). A busca usa o nome do professor no PIT e, se informado, o “nome na grade”. Cada aula é 50 min (hora-aula) = 0,83 h-relógio (Art. 4º §5º). <span class="pequeno">${slots.length} horários importados — para importar outro, use a tela inicial.</span></p></section>`;
     if (!p) return h + '<p>Abra um PIT para sugerir aulas.</p>';
-    const ident = nt(p.identificadorHorario);
-    if (!ident) return h + '<p>Informe "nome no horário" no PIT para filtrar.</p>';
-    const achados = slots.filter((s) => nt(s.professor).includes(ident));
+    const profNt = nt(p.professor);
+    const identNt = nt(p.identificadorHorario);
+    const PARTICULAS = new Set(['da', 'de', 'do', 'das', 'dos', 'e']);
+    const termos = new Set();
+    profNt.split(/\s+/).filter(Boolean).forEach((w) => { if (w.length >= 3 && !PARTICULAS.has(w)) termos.add(w); });
+    if (identNt) identNt.split(/\s+/).filter(Boolean).forEach((w) => { if (w.length >= 3) termos.add(w); });
+    if (!termos.size && !identNt) return h + '<p>Informe o nome do professor no PIT (ou “nome na grade”, como aparece na célula) para filtrar.</p>';
     const agreg = {};
-    achados.forEach((s) => { const k = s.turma + '|' + s.disciplina; agreg[k] = agreg[k] || { turma: s.turma, disciplina: s.disciplina, n: 0, dias: new Set() }; agreg[k].n++; agreg[k].dias.add(s.dia); });
-    const lista = Object.values(agreg);
-    h += `<section class="bloco"><h2>Sugestões para "${esc(p.identificadorHorario)}" (${lista.length})</h2>`;
-    if (!lista.length) h += '<p>Nenhum horário encontrado com este nome.</p>';
-    h += `<table><thead><tr><th>Turma</th><th>Disciplina</th><th>Aulas/semana</th><th>C.H (h-relógio)</th><th></th></tr></thead><tbody>`;
+    slots.forEach((sl) => {
+      const sep = separarCelulaHorario(sl, profNt, identNt, termos);
+      if (!sep) return;
+      // Agrupa por turma+disciplina E por PPC casado (turmas de dois PPCs coexistem).
+      const casamentos = casarPpcsDaDisciplina(sep.disciplina);
+      const chavePpc = casamentos.length ? casamentos.map((x) => x.ppcId).sort().join('+') : 'sem-ppc';
+      const k = sl.turma + '|' + sep.disciplina + '|' + chavePpc;
+      const cur = agreg[k] || (agreg[k] = { turma: sl.turma, disciplina: sep.disciplina, docente: sep.docente, n: 0, dias: new Set(), ppcId: casamentos.length === 1 ? casamentos[0].ppcId : '', ppcs: casamentos });
+      cur.n++; cur.dias.add(sl.dia);
+    });
+    const lista = Object.values(agreg).sort((x, y) => x.disciplina.localeCompare(y.disciplina, 'pt-BR'));
+    const rotuloBusca = (p.identificadorHorario || p.professor || '').trim();
+    h += `<section class="bloco"><h2>Sugestões para "${esc(rotuloBusca)}" (${lista.length})</h2>`;
+    if (!lista.length) h += '<p>Nenhum horário encontrado com este nome. Confira se o nome na célula é uma das palavras do nome do professor (ex.: HÍTALO) ou ajuste “nome na grade” no PIT.</p>';
+    h += `<div class="table-wrap"><table><thead><tr><th>Turma</th><th>Disciplina</th><th>Docente na grade</th><th>Aulas/semana</th><th>C.H (h-relógio)</th><th></th></tr></thead><tbody>`;
     lista.forEach((x, i) => {
       const chs = r2(x.n * 50 / 60);
-      h += `<tr><td>${esc(x.turma)}</td><td>${esc(x.disciplina)}</td><td>${x.n}</td><td>${fmt(chs)}</td><td><button data-act="addSug" data-i="${i}">Adicionar como aula</button></td></tr>`;
+      const rotPpc = x.ppcs && x.ppcs.length ? x.ppcs.map((c) => 'PPC ' + c.ano + ' · ' + c.minutos + ' min').join(' ou ') : 'sem PPC';
+      h += `<tr><td>${esc(x.turma)}</td><td>${esc(x.disciplina)}<div class="pequeno">${esc(rotPpc)}</div></td><td>${esc(x.docente)}</td><td>${x.n}</td><td>${fmt(chs)}</td><td><button data-act="addSug" data-i="${i}">Adicionar como aula</button></td></tr>`;
     });
-    h += '</tbody></table></section>';
-    sugestoes = lista.map((x) => ({ turma: x.turma, disciplina: x.disciplina, chSemanal: r2(x.n * 50 / 60) }));
+    h += '</tbody></table></div></section>';
+    sugestoes = lista.map((x) => ({ turma: x.turma, disciplina: x.disciplina, ppcId: x.ppcId || '', ppcs: x.ppcs || [], chSemanal: r2(x.n * 50 / 60) }));
     return h;
   }
 
@@ -587,9 +693,12 @@
         msgGlobal = `PIT ${q.semestre} criado a partir de ${base.semestre}. Revise aulas e atividades.`; go('editor');
       }
       else if (act === 'excluir') { if (confirm('Excluir este PIT e seu RAD?')) { delete db.pits[b.dataset.id]; if (cur === b.dataset.id) cur = null; save(); go('inicio'); } }
-      else if (act === 'xlsx') { cur = b.dataset.id || cur; save(); exportXlsx(db.pits[cur]); }
-      else if (act === 'odt') { cur = b.dataset.id || cur; save(); exportOdt(db.pits[cur]); }
-      else if (act === 'pdf') { cur = b.dataset.id || cur; save(); exportPdf(db.pits[cur]); }
+      else if (act === 'xlsx' || act === 'xlsxPit') { cur = b.dataset.id || cur; save(); exportXlsxUm(db.pits[cur], 'pit'); }
+      else if (act === 'xlsxRad') { cur = b.dataset.id || cur; save(); exportXlsxUm(db.pits[cur], 'rad'); }
+      else if (act === 'odt' || act === 'odtPit') { cur = b.dataset.id || cur; save(); exportOdtUm(db.pits[cur], 'pit'); }
+      else if (act === 'odtRad') { cur = b.dataset.id || cur; save(); exportOdtUm(db.pits[cur], 'rad'); }
+      else if (act === 'pdf' || act === 'pdfPit') { cur = b.dataset.id || cur; save(); exportPdfUm(db.pits[cur], 'pit'); }
+      else if (act === 'pdfRad') { cur = b.dataset.id || cur; save(); exportPdfUm(db.pits[cur], 'rad'); }
       else if (act === 'go') go(b.dataset.view);
       else if (act === 'print') window.print();
       else if (act === 'exportJson') exportJson();
@@ -603,7 +712,20 @@
       else if (act === 'sugerirHorario') go('horario');
       else if (act === 'addSug' && p) {
         const s = sugestoes[+b.dataset.i];
-        if (s) { p.aulas.push({ id: uid(), ppcId: '', curso: s.turma, componente: s.disciplina, periodo: '', chTotal: '', chSemanal: s.chSemanal, chPrep: s.chSemanal, obs: 'Horário' }); save(); msgGlobal = 'Aula adicionada a partir do horário.'; go('editor'); }
+        if (s) {
+          const nova = { id: uid(), ppcId: s.ppcId || '', curso: s.turma, componente: s.disciplina, periodo: '', chTotal: '', chSemanal: s.chSemanal, chPrep: s.chSemanal, obs: 'Horário' };
+          // Horas pela minutagem DO PPC (não fixas em 50 min): CH total do PPC ÷ semanas, aulas pela minutagem dele.
+          const cands = s.ppcs && s.ppcs.length ? s.ppcs : casarPpcsDaDisciplina(s.disciplina);
+          if (cands.length === 1) {
+            const v = autoCH(cands[0].comp, cands[0].ppc);
+            nova.ppcId = cands[0].ppcId; nova.curso = cands[0].ppc.curso_nome; nova.periodo = cands[0].comp.periodo == null ? '' : cands[0].comp.periodo;
+            nova.chTotal = v.chTotal; nova.chSemanal = v.chSemanal; nova.chPrep = v.chSemanal; nova.aulasSemana = v.aulas; nova.minutosHoraAula = v.minutos; nova.anoPPC = cands[0].ppc.ano_aprovacao;
+            nova.obs = 'Horário · PPC ' + cands[0].ppc.ano_aprovacao + ' (' + v.minutos + ' min/aula)';
+          } else if (cands.length > 1) {
+            nova.obs = 'Horário · existe em ' + cands.map((c) => 'PPC ' + c.ano).join(' e ') + ': escolha a versão';
+          }
+          p.aulas.push(nova); save(); msgGlobal = 'Aula adicionada a partir do horário.'; go('editor');
+        }
       }
     });
 
@@ -917,12 +1039,91 @@
     return `${tipo}_${(p.professor || 'docente').replace(/\s+/g, '_')}_${p.semestre || ''}.xlsx`;
   }
 
-  function exportXlsx(p) {
+  // Logo do IFPE embutida nos arquivos exportados (buscada uma vez, em cache).
+  let logoCache = null; // 'data:image/png;base64,...' ou null
+  function carregarLogo(cb) {
+    if (logoCache !== null) { cb(logoCache); return; }
+    fetch('img/logo-anexoii.png').then((r) => r.ok ? r.blob() : Promise.reject(new Error('logo ' + r.status)))
+      .then((bl) => { const fr = new FileReader(); fr.onload = () => { logoCache = fr.result; cb(logoCache); }; fr.readAsDataURL(bl); })
+      .catch(() => { logoCache = ''; cb(''); });
+  }
+  function zipCru(arquivos) {
+    // arquivos: [{nome, bytes(Uint8Array)}] — ZIP método 0, reutiliza crc32 acima
+    const enc = new TextEncoder(), partes = [], central = [];
+    let offset = 0;
+    const junta = (arrs) => { const n = arrs.reduce((a, b) => a + b.length, 0), out = new Uint8Array(n); let off = 0; arrs.forEach((a) => { out.set(a, off); off += a.length; }); return out; };
+    arquivos.forEach((a) => {
+      const nome = enc.encode(a.nome), dados = a.bytes, crc = crc32(dados);
+      const cab = new Uint8Array([0x50, 0x4b, 0x03, 0x04, ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(dados.length), ...u32(dados.length), ...u16(nome.length), ...u16(0)]);
+      partes.push(cab, nome, dados);
+      const cen = new Uint8Array([0x50, 0x4b, 0x01, 0x02, ...u16(20), ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(dados.length), ...u32(dados.length), ...u16(nome.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset)]);
+      central.push(cen, nome);
+      offset += cab.length + nome.length + dados.length;
+    });
+    const cenTam = central.reduce((a, b) => a + b.length, 0);
+    const fim = new Uint8Array([0x50, 0x4b, 0x05, 0x06, ...u16(0), ...u16(0), ...u16(arquivos.length), ...u16(arquivos.length), ...u32(cenTam), ...u32(offset), ...u16(0)]);
+    return junta([...partes, ...central, fim]);
+  }
+  function injetarLogoXlsx(bytes, dataUrl) {
+    // Acrescenta a imagem ao .xlsx (drawingML mínimo) sem recomprimir as partes existentes.
+    try {
+      const enc = new TextEncoder();
+      const b64 = dataUrl.split(',')[1] || '';
+      const bin = atob(b64), img = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) img[i] = bin.charCodeAt(i);
+      const desenho = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><xdr:twoCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>1</xdr:col><xdr:colOff>95250</xdr:colOff><xdr:row>2</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="1" name="logo-ifpe.png"/><xdr:cNvPicPr/></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId1" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="952500" cy="1143000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:twoCellAnchor></xdr:wsDr>`;
+      const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image1.png"/></Relationships>`;
+      const sheetRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/></Relationships>`;
+      // Lê o zip gerado e reconstrói com as partes novas (método 0, sem recomprimir via lib).
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      const entradas = [];
+      let idx = 0;
+      while (idx < bytes.length - 4 && !(bytes[idx] === 0x50 && bytes[idx + 1] === 0x4b && bytes[idx + 2] === 0x05 && bytes[idx + 3] === 0x06)) {
+        if (!(bytes[idx] === 0x50 && bytes[idx + 1] === 0x4b && bytes[idx + 2] === 0x03 && bytes[idx + 3] === 0x04)) break;
+        const metodo = view.getUint16(idx + 8, true);
+        const comp = view.getUint32(idx + 18, true), nomeLen = view.getUint16(idx + 26, true), extraLen = view.getUint16(idx + 28, true);
+        const nome = new TextDecoder().decode(bytes.subarray(idx + 30, idx + 30 + nomeLen));
+        const dados = bytes.subarray(idx + 30 + nomeLen + extraLen, idx + 30 + nomeLen + extraLen + comp);
+        entradas.push({ nome, bytes: new Uint8Array(dados), metodo });
+        idx += 30 + nomeLen + extraLen + comp;
+      }
+      // SheetJS grava tudo em método 0; se houver método 8 (deflate), desiste do logo.
+      if (entradas.some((e) => e.metodo === 8)) return bytes;
+      const temDrawingsContent = entradas.some((e) => e.nome === '[Content_Types].xml');
+      const novas = entradas.filter((e) => e.nome !== 'xl/worksheets/_rels/sheet1.xml.rels');
+      novas.push({ nome: 'xl/media/image1.png', bytes: img });
+      novas.push({ nome: 'xl/drawings/drawing1.xml', bytes: enc.encode(desenho) });
+      novas.push({ nome: 'xl/drawings/_rels/drawing1.xml.rels', bytes: enc.encode(rels) });
+      novas.push({ nome: 'xl/worksheets/_rels/sheet1.xml.rels', bytes: enc.encode(sheetRels) });
+      // [Content_Types].xml precisa declarar png + drawing
+      const ctIdx = novas.findIndex((e) => e.nome === '[Content_Types].xml');
+      if (ctIdx >= 0) {
+        let ct = new TextDecoder().decode(novas[ctIdx].bytes);
+        if (!ct.includes('png')) ct = ct.replace('</Types>', '<Default Extension="png" ContentType="image/png"/><Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>');
+        novas[ctIdx].bytes = enc.encode(ct);
+      }
+      return zipCru(novas);
+    } catch (e) { return bytes; }
+  }
+  function exportXlsxUm(p, qual, done) {
     if (!p) return;
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, paraXlsx(docPit(p), 'PIT'), 'PIT');
-    XLSX.utils.book_append_sheet(wb, paraXlsx(docRad(p), 'RAD'), 'RAD');
-    XLSX.writeFile(wb, nomeArquivo(p, 'PIT_RAD'), { cellStyles: true });
+    const aba = qual === 'pit' ? 'PIT' : 'RAD';
+    const modelo = qual === 'pit' ? docPit(p) : docRad(p);
+    XLSX.utils.book_append_sheet(wb, paraXlsx(modelo, aba), aba);
+    const bruto = XLSX.write(wb, { bookType: 'xlsx', type: 'array', cellStyles: true });
+    carregarLogo((logo) => {
+      let bytes = bruto instanceof ArrayBuffer ? new Uint8Array(bruto) : new Uint8Array(bruto);
+      if (logo) bytes = injetarLogoXlsx(bytes, logo);
+      baixar(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), nomeArquivo(p, aba === 'PIT' ? 'PIT' : 'RAD'));
+      if (done) done();
+    });
+  }
+  function exportXlsx(p) { // compatibilidade com testes antigos (gera PIT)
+    exportXlsxUm(p, 'pit');
   }
 
   // Tela "Documento": PIT e RAD no layout da planilha, para imprimir ou salvar em PDF
@@ -932,9 +1133,12 @@
     return `<section class="bloco nao-imprimir"><h2>Documento (layout da planilha PIT/RAD)</h2>
       <p class="pequeno">Mesmo formato das planilhas de entrada. O PDF e o .odt abrem em qualquer leitor de texto e de PDF.</p>
       <div class="botoes">
-        <button class="primario" data-act="xlsx" data-id="${p.id}">Baixar planilha (.xlsx)</button>
-        <button class="primario" data-act="odt" data-id="${p.id}">Baixar texto (.odt)</button>
-        <button class="primario" data-act="pdf" data-id="${p.id}">Baixar PDF</button>
+        <button class="primario" data-act="xlsxPit" data-id="${p.id}">PIT planilha (.xlsx)</button>
+        <button data-act="odtPit" data-id="${p.id}">PIT texto (.odt)</button>
+        <button data-act="pdfPit" data-id="${p.id}">PIT PDF</button>
+        <button class="primario" data-act="xlsxRad" data-id="${p.id}">RAD planilha (.xlsx)</button>
+        <button data-act="odtRad" data-id="${p.id}">RAD texto (.odt)</button>
+        <button data-act="pdfRad" data-id="${p.id}">RAD PDF</button>
         <button data-act="print">Imprimir</button>
       </div></section>
       <section class="bloco doc-wrap"><div class="doc-cab"><img class="doc-logo" src="img/logo-anexoii.png" alt="IFPE" width="91" height="110"><h3>PLANO INDIVIDUAL DE TRABALHO</h3></div>${paraHtml(docPit(p))}</section>
@@ -956,7 +1160,7 @@
     let offset = 0;
     const junta = (arrs) => { const n = arrs.reduce((a, b) => a + b.length, 0), out = new Uint8Array(n); let p = 0; arrs.forEach((a) => { out.set(a, p); p += a.length; }); return out; };
     arquivos.forEach((a) => {
-      const nome = enc.encode(a.nome), dados = enc.encode(a.texto), crc = crc32(dados);
+      const nome = enc.encode(a.nome), dados = a._bytes || enc.encode(a.texto), crc = crc32(dados);
       const cab = new Uint8Array([0x50, 0x4b, 0x03, 0x04, ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(dados.length), ...u32(dados.length), ...u16(nome.length), ...u16(0)]);
       partes.push(cab, nome, dados);
       const cen = new Uint8Array([0x50, 0x4b, 0x01, 0x02, ...u16(20), ...u16(20), ...u16(0), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(dados.length), ...u32(dados.length), ...u16(nome.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(offset)]);
@@ -1016,28 +1220,36 @@ ${colunas}
     const colDefs = LARG_DOC.map((_, i) => `<table:table-column table:style-name="col${i}"/>`).join('');
     return { estilos, corpo: `<table:table table:name="Documento" table:style-name="tabela">${colDefs}${linhas}</table:table>` };
   }
-  function odtArquivo(modelos) {
+  function odtArquivo(modelos, logoB64) {
     const conts = modelos.map((m) => odtConteudo(m));
-    const cont = { estilos: conts[0].estilos, corpo: conts.map((c) => c.corpo).join('<text:p text:style-name="pQuebra"/>') };
+    const cabLogo = logoB64 ? '<text:p text:style-name="pLogo"><draw:frame draw:name="logo-ifpe" draw:style-name="frLogo" draw:z-index="0" svg:width="2.2cm" svg:height="2.65cm"><draw:image xlink:href="Pictures/logo-ifpe.png" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame></text:p>' : '';
+    const cont = { estilos: conts[0].estilos + (logoB64 ? '<style:style style:name="frLogo" style:family="graphic"><style:graphic-properties style:vertical-pos="middle" style:vertical-rel="paragraph" style:horizontal-pos="left" style:horizontal-rel="paragraph"/></style:style><style:style style:name="pLogo" style:family="paragraph"><style:paragraph-properties fo:margin-bottom="0.3cm"/></style:style>' : ''), corpo: conts.map((c) => (cabLogo ? cabLogo + c.corpo : c.corpo)).join('<text:p text:style-name="pQuebra"/>') };
     const ns = 'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.2"';
     const content = `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-content ${ns}><office:automatic-styles>${cont.estilos}</office:automatic-styles><office:body><office:text>${cont.corpo}</office:text></office:body></office:document-content>`;
     const styles = `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-styles ${ns}><office:styles><style:default-style style:family="paragraph"><style:text-properties style:font-name="Liberation Sans" fo:font-size="10pt" fo:language="pt" fo:country="BR"/></style:default-style></office:styles><office:automatic-styles><style:page-layout style:name="pm1"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" fo:margin-top="1.5cm" fo:margin-bottom="1.5cm" fo:margin-left="1.5cm" fo:margin-right="1.5cm"/></style:page-layout></office:automatic-styles><office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm1"/></office:master-styles></office:document-styles>`;
     const meta = `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-meta ${ns}><office:meta><dc:title>${ESC_XML('PIT e RAD')}</dc:title><dc:language>pt-BR</dc:language></office:meta></office:document-meta>`;
-    const manifest = `<?xml version="1.0" encoding="UTF-8"?>\n<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:version="1.2" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="meta.xml" manifest:media-type="text/xml"/></manifest:manifest>`;
-    return zipSemCompressao([
+    const manifestoImg = logoB64 ? '<manifest:file-entry manifest:full-path="Pictures/logo-ifpe.png" manifest:media-type="image/png"/>' : '';
+    const manifest = `<?xml version="1.0" encoding="UTF-8"?>\n<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:version="1.2" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="meta.xml" manifest:media-type="text/xml"/>${manifestoImg}</manifest:manifest>`;
+    const arquivos = [
       { nome: 'mimetype', texto: 'application/vnd.oasis.opendocument.text' },
       { nome: 'content.xml', texto: content },
       { nome: 'styles.xml', texto: styles },
       { nome: 'meta.xml', texto: meta },
       { nome: 'META-INF/manifest.xml', texto: manifest },
-    ]);
+    ];
+    if (logoB64) { const bin = atob(logoB64); const arr = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); arquivos.push({ nome: 'Pictures/logo-ifpe.png', _bytes: arr }); }
+    return zipSemCompressao(arquivos);
   }
-  function exportOdt(p) {
+  function exportOdtUm(p, qual) {
     if (!p) return;
-    // PIT e RAD em um único arquivo: RAD começa em nova página
-    const bytes = odtArquivo([docPit(p), docRad(p)]);
-    baixar(new Blob([bytes], { type: 'application/vnd.oasis.opendocument.text' }), nomeArquivo(p, 'PIT_RAD').replace(/\.xlsx$/, '.odt'));
+    const aba = qual === 'pit' ? 'PIT' : 'RAD';
+    carregarLogo((logo) => {
+      const logoB64 = logo ? logo.split(',')[1] : null;
+      const bytes = odtArquivo([qual === 'pit' ? docPit(p) : docRad(p)], logoB64);
+      baixar(new Blob([bytes], { type: 'application/vnd.oasis.opendocument.text' }), nomeArquivo(p, aba).replace(/\.xlsx$/, '.odt'));
+    });
   }
+  function exportOdt(p) { exportOdtUm(p, 'pit'); }
 
   // ---------- PDF com tabelas (jsPDF + AutoTable) ----------
   const ESTILO_PDF = {
@@ -1076,39 +1288,21 @@ ${colunas}
   // Larguras (mm) das 7 colunas do PDF (A4 retrato, margens 12+12mm => 186mm úteis).
   const PDF_LARG = [48, 17, 17, 32, 20, 20, 32];
 
-  function exportPdf(p) {
+  function exportPdfUm(p, qual, done) {
     if (!p) return;
     const jsPDFLib = window.jspdf && window.jspdf.jsPDF;
     if (!jsPDFLib) { alert('Biblioteca de PDF não carregada. Use "Imprimir / salvar em PDF".'); return; }
+    const aba = qual === 'pit' ? 'PIT' : 'RAD';
     const pdf = new jsPDFLib({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-    pdf.setProperties({ title: 'PIT e RAD - ' + (p.professor || '') + ' ' + (p.semestre || ''), subject: 'Plano Individual de Trabalho e Relatório de Atividades Desenvolvidas', author: p.professor || '', keywords: 'PIT, RAD, IFPE', creator: 'PIT e RAD IFPE' });
-    // Logo do Anexo II no topo de cada documento (carregada uma única vez).
-    let logoData = null;
-    try {
-      const img = new Image();
-      img.src = 'img/logo-anexoii.png';
-      // sincronia imperfeita: se ainda não carregou, o PDF sai sem o logo (aceitável)
-      if (img.complete && img.naturalWidth) {
-        const cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
-        cv.getContext('2d').drawImage(img, 0, 0); logoData = cv.toDataURL('image/png');
-      }
-    } catch (e) { /* noop */ }
-    const desenhaLogo = (pdfDoc) => { if (logoData) { try { pdfDoc.addImage(logoData, 'PNG', 12, 8, 22, 26.5); } catch (e) { /* noop */ } } };
-    desenhaLogo(pdf);
-    const yPit = tabelaPdf(pdf, docPit(p), 36);
-    pdf.addPage();
-    desenhaLogo(pdf);
-    const yRad = tabelaPdf(pdf, docRad(p), 36);
-    // Remove SOMENTE a última página se estiver em branco (yRad == início e só há ela além da esperada).
-    // Nunca apaga página com conteúdo: yRad > 12 indica que algo foi desenhado.
-    try {
-      const paginas = pdf.getNumberOfPages();
-      if (paginas > 2 && typeof yRad === 'number' && yRad <= 12.5) {
-        pdf.deletePage(paginas);
-      }
-    } catch (e) { /* noop */ }
-    pdf.save(nomeArquivo(p, 'PIT_RAD').replace(/\.xlsx$/, '.pdf'));
+    pdf.setProperties({ title: aba + ' - ' + (p.professor || '') + ' ' + (p.semestre || ''), subject: aba === 'PIT' ? 'Plano Individual de Trabalho' : 'Relatório de Atividades Desenvolvidas', author: p.professor || '', keywords: 'PIT, RAD, IFPE', creator: 'PIT e RAD IFPE' });
+    carregarLogo((logo) => {
+      if (logo) { try { pdf.addImage(logo, 'PNG', 12, 8, 22, 26.5); } catch (e) { /* noop */ } }
+      tabelaPdf(pdf, qual === 'pit' ? docPit(p) : docRad(p), logo ? 36 : 12);
+      pdf.save(nomeArquivo(p, aba).replace(/\.xlsx$/, '.pdf'));
+      if (done) done();
+    });
   }
+  function exportPdf(p) { exportPdfUm(p, 'pit'); }
 
   // ---------- acessibilidade: tamanho do texto, alto contraste, rótulos e avisos ----------
   const PREF_KEY = 'pitrad.prefs';

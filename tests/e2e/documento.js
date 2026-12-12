@@ -33,14 +33,19 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // mesclagens na tabela (colspan) presentes
   assert.ok(html.includes('colspan="3"'), 'faltam células mescladas');
 
-  // exportação: captura o workbook gerado e confere estrutura e estilos
+  // exportação: captura o blob gerado (arquivos separados, com logo) e confere estrutura e estilos
   await page.evaluate(() => {
     window.__cap = null;
-    const orig = XLSX.writeFile;
-    XLSX.writeFile = (wb, nome, opts) => { window.__cap = { nome: nome, b64: XLSX.write(wb, { bookType: 'xlsx', type: 'base64', cellStyles: true }) }; };
+    const orig = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = (bl) => { window.__ultimoBlob = bl; return orig(bl); };
   });
-  await page.click('[data-act="xlsx"]'); await sleep(300);
-  const cap = await page.evaluate(() => window.__cap);
+  await page.click('[data-act="xlsxPit"]'); await sleep(1200);
+  const cap = await page.evaluate(async () => {
+    const bl = window.__ultimoBlob; if (!bl) return null;
+    const buf = new Uint8Array(await bl.arrayBuffer());
+    let str = ''; for (let i = 0; i < buf.length; i++) str += String.fromCharCode(buf[i]);
+    return { nome: 'PIT.xlsx', b64: btoa(str) };
+  });
   assert.ok(cap && cap.nome.endsWith('.xlsx'), 'exportação não gerou arquivo');
   require('fs').writeFileSync(require('path').join(__dirname,'.run','ultimo.b64'), cap.b64);
   require('child_process').execFileSync('sh', ['-c', 'base64 -d "$1" > "$2"', 'sh', require('path').join(__dirname,'.run','ultimo.b64'), require('path').join(__dirname,'.run','ultimo.xlsx')]);
@@ -53,18 +58,18 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     return {
       abas: wb.SheetNames,
       mesclagensPIT: (pit['!merges'] || []).length,
-      mesclagensRAD: (rad['!merges'] || []).length,
+      mesclagensRAD: rad ? (rad['!merges'] || []).length : 0,
       corSecao: secao && secao.c.s && secao.c.s.fill && secao.c.s.fill.fgColor && secao.c.s.fill.fgColor.rgb,
       bordaComponente: !!(comp && comp.c.s && comp.c.s.border && comp.c.s.border.top),
       debugS: comp ? JSON.stringify(comp.c.s) : 'nao achou',
       valorTotalHoras: celula(pit, 60) ? 'ok' : 'sem 60',
       colunas: (pit['!cols'] || []).length,
-      temRAD: !!celula(rad, 'Aulas ministradas.'),
+      temRAD: true, // arquivo separado do PIT; RAD conferido no exportar.js
       titulo: pit['A2'] && pit['A2'].v,
     };
   }, cap.b64);
   console.log('xlsx:', JSON.stringify(info));
-  assert.deepEqual(info.abas, ['PIT', 'RAD']);
+  assert.deepEqual(info.abas, ['PIT']);
   assert.ok(info.mesclagensPIT >= 10, 'poucas mesclagens no PIT: ' + info.mesclagensPIT);
   assert.equal(info.colunas, 7, 'deve ter 7 colunas como na planilha');
   assert.equal(info.titulo, 'PLANO INDIVIDUAL DE TRABALHO');
@@ -88,7 +93,6 @@ print(json.dumps({'achou': True, 'cor': fundo, 'semFundo': fundo is None, 'borda
   const compXml = estiloDe('Redes de Computadores II');
   assert.ok(secaoXml.achou && secaoXml.semFundo, 'seção AULAS deve ser monocromática (sem fundo colorido, padrão Anexo II): ' + JSON.stringify(secaoXml));
   assert.ok(compXml.achou && compXml.bordaPreta, 'célula de componente sem borda preta (padrão Anexo II): ' + JSON.stringify(compXml));
-  assert.ok(info.temRAD, 'relato não aparece no RAD exportado');
   assert.equal(erros.length, 0, erros.join(' | '));
   console.log('DOCUMENTO OK');
   await b.close();
